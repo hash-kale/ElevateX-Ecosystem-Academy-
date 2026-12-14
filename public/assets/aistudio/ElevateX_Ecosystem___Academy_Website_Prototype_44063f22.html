@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ElevateX — Learn. Build. Scale. | AI-First Marketing & Tech Ecosystem</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#040B1A',
+              900: '#081226',
+              800: '#0B162C',
+              700: '#122242',
+            },
+            tech: {
+              blue: '#0066FF',
+              cyan: '#00E5FF',
+            }
+          },
+          fontFamily: {
+            heading: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['Inter', 'sans-serif'],
+            mono: ['"Space Grotesk"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #040B1A;
+      color: #CBD5E1;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Subtle Geometric Tech Grid Overlay */
+    .tech-grid {
+      background-image:
+        linear-gradient(to right, rgba(0, 229, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 102, 255, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    /* Glassmorphic Card Styling */
+    .glass-card {
+      background: rgba(11, 22, 44, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 229, 255, 0.14);
+      transition: all 0.25s ease;
+    }
+    .glass-card:hover {
+      border-color: rgba(0, 229, 255, 0.42);
+      box-shadow: 0 12px 32px -8px rgba(0, 102, 255, 0.25);
+    }
+
+    .cyan-glow {
+      box-shadow: 0 0 28px rgba(0, 229, 255, 0.22);
+    }
+    .blue-glow {
+      box-shadow: 0 8px 24px rgba(0, 102, 255, 0.4);
+    }
+  </style>
+</head>
+<body class="tech-grid antialiased selection:bg-tech-cyan selection:text-navy-950">
+
+  <!-- Ambient Top Radial Glow -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+    <div class="absolute -top-40 left-1/4 w-[520px] h-[520px] rounded-full bg-tech-blue/15 blur-[130px]"></div>
+    <div class="absolute top-24 right-1/4 w-[420px] h-[420px] rounded-full bg-tech-cyan/10 blur-[120px]"></div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. STICKY NAVIGATION BAR & ECOSYSTEM SWITCHER                         -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 border-b border-cyan-500/15 bg-navy-950/90 backdrop-blur-md">
+    <!-- Top Ecosystem Sub-Brand Strip -->
+    <div class="border-b border-white/5 bg-navy-900/90">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto">
+          <span class="text-slate-400 font-mono uppercase tracking-wider hidden sm:inline">Ecosystem:</span>
+          <button onclick="switchEcosystem('all')" data-eco="all" class="eco-pill px-2.5 py-1 rounded-md font-mono font-bold bg-tech-cyan/15 text-tech-cyan border border-tech-cyan/40 transition">
+            Hub (elevatex.lk)
+          </button>
+          <button onclick="switchEcosystem('academy')" data-eco="academy" class="eco-pill px-2.5 py-1 rounded-md font-mono text-slate-300 hover:text-white transition">
+            Academy
+          </button>
+          <button onclick="switchEcosystem('digital')" data-eco="digital" class="eco-pill px-2.5 py-1 rounded-md font-mono text-slate-300 hover:text-white transition">
+            Digital Agency
+          </button>
+          <button onclick="switchEcosystem('talent')" data-eco="talent" class="eco-pill px-2.5 py-1 rounded-md font-mono text-slate-300 hover:text-white transition">
+            Talent &amp; Pods
+          </button>
+          <button onclick="switchEcosystem('advisory')" data-eco="advisory" class="eco-pill px-2.5 py-1 rounded-md font-mono text-slate-300 hover:text-white transition">
+            Advisory
+          </button>
+        </div>
+        <div class="hidden md:flex items-center gap-4 text-slate-400 font-mono">
+          <span><i class="fa-solid fa-circle text-[8px] text-emerald-400 mr-1.5"></i>Batch 01 Admissions Open</span>
+          <a href="https://wa.me/94771234567" target="_blank" rel="noopener" class="text-tech-cyan hover:underline">
+            <i class="fa-brands fa-whatsapp mr-1"></i>+94 77 123 4567
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Navbar -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between">
+      <!-- ElevateX SVG Brand Logo -->
+      <a href="#" class="flex flex-col group focus:outline-none">
+        <div class="flex items-center">
+          <span class="font-heading font-extrabold text-2xl sm:text-3xl tracking-tight text-white">Elevate</span>
+          <svg class="w-7 h-7 sm:w-8 sm:h-8 -ml-0.5 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="elevateXGrad" x1="4" y1="36" x2="36" y2="4" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#0066FF" />
+                <stop offset="100%" stop-color="#00E5FF" />
+              </linearGradient>
+            </defs>
+            <path d="M6 6H15L20 14.5L25 6H34L24.5 20L34.5 34H25.5L20 25L14.5 34H5.5L15.5 20L6 6Z" fill="url(#elevateXGrad)" />
+          </svg>
+        </div>
+        <span class="font-mono text-[9px] sm:text-[10px] tracking-[0.28em] text-slate-300 uppercase -mt-1">
+          LEARN. BUILD. SCALE.
+        </span>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#ecosystem" class="hover:text-tech-cyan transition">4-Pillar Ecosystem</a>
+        <a href="#syllabus" class="hover:text-tech-cyan transition">Academy Syllabus</a>
+        <a href="#tuition" class="hover:text-tech-cyan transition">Tuition &amp; Installments</a>
+        <a href="#agency-talent" class="hover:text-tech-cyan transition">Agency &amp; Pods</a>
+      </nav>
+
+      <!-- Primary CTA & Mobile Menu Button -->
+      <div class="flex items-center gap-3">
+        <a href="#enroll" class="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-xl bg-tech-blue hover:bg-blue-500 text-white font-heading font-bold text-xs sm:text-sm blue-glow transition">
+          <span>Reserve Batch 01 Seat</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </a>
+        <button id="mobileMenuBtn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl glass-card text-white">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-white/10 bg-navy-900 px-4 py-4 space-y-3">
+      <a href="#ecosystem" class="block py-2 text-slate-200 hover:text-tech-cyan font-medium">4-Pillar Ecosystem</a>
+      <a href="#syllabus" class="block py-2 text-slate-200 hover:text-tech-cyan font-medium">Academy Syllabus</a>
+      <a href="#tuition" class="block py-2 text-slate-200 hover:text-tech-cyan font-medium">Tuition &amp; Installments</a>
+      <a href="#agency-talent" class="block py-2 text-slate-200 hover:text-tech-cyan font-medium">Agency &amp; Remote Pods</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- 2. HERO SECTION                                                       -->
+  <!-- ===================================================================== -->
+  <section class="relative z-10 pt-12 pb-20 sm:pt-16 sm:pb-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+        <!-- Left Hero Copy -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-tech-cyan/10 border border-tech-cyan/30 text-tech-cyan font-mono text-xs font-bold tracking-wider uppercase">
+            <span class="w-2 h-2 rounded-full bg-tech-cyan animate-pulse"></span>
+            SRI LANKA'S 1ST AI-FIRST MARKETING &amp; TECH ECOSYSTEM • BATCH 01 OPEN
+          </div>
+
+          <h1 class="font-heading font-extrabold text-4xl sm:text-6xl lg:text-[64px] text-white leading-[1.08] tracking-tight">
+            DON'T JUST LEARN.<br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-tech-cyan via-sky-400 to-tech-blue">
+              EARN.
+            </span>
+          </h1>
+
+          <p class="text-base sm:text-xl text-slate-300 max-w-2xl leading-relaxed">
+            Master AI-powered Meta, Google &amp; TikTok performance marketing in <strong class="text-white">12 practical weeks</strong>. Run real campaigns using <strong class="text-tech-cyan">Academy-funded live ad budgets</strong>, graduate with <strong class="text-white">zero written exams</strong>, and transition directly into paid Agency Pods.
+          </p>
+
+          <!-- Bilingual Sinhala Micro-Hook -->
+          <div class="p-3.5 rounded-xl bg-navy-800/80 border-l-4 border-tech-cyan text-sm sm:text-base text-slate-200">
+            පොත්වල තියෙන පරණ Theory වෙනුවට, <strong>Academy එකෙන් දෙන සැබෑ Ad Budgets</strong> සහ <strong>AI Tools</strong> සමඟ ප්‍රායෝගිකව ඉගෙන ගෙන Paid Internship එකකට යොමු වන්න.
+          </div>
+
+          <!-- Hero CTA Row -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+            <a href="#enroll" class="inline-flex justify-center items-center gap-2.5 px-7 py-4 rounded-xl bg-tech-blue hover:bg-blue-500 text-white font-heading font-bold text-base blue-glow transition">
+              <span>Reserve Seat — LKR 10,000 Deposit</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+            <a href="#syllabus" class="inline-flex justify-center items-center gap-2.5 px-7 py-4 rounded-xl glass-card hover:bg-navy-800 text-white font-heading font-bold text-base transition">
+              <i class="fa-solid fa-layer-group text-tech-cyan"></i>
+              <span>Explore Syllabus</span>
+            </a>
+          </div>
+
+          <!-- Trust Metrics Strip -->
+          <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/10">
+            <div>
+              <p class="font-mono font-bold text-xl sm:text-2xl text-white">LKR 8,000</p>
+              <p class="text-xs sm:text-sm text-slate-400">Funded Live Ad Budget</p>
+            </div>
+            <div>
+              <p class="font-mono font-bold text-xl sm:text-2xl text-tech-cyan">0 Exams</p>
+              <p class="text-xs sm:text-sm text-slate-400">100% Live Portfolio</p>
+            </div>
+            <div>
+              <p class="font-mono font-bold text-xl sm:text-2xl text-white">20 Seats</p>
+              <p class="text-xs sm:text-sm text-slate-400">Founder's Batch Cap</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Student Flywheel & Live ROAS Card -->
+        <div class="lg:col-span-5">
+          <div class="glass-card rounded-2xl p-6 sm:p-7 cyan-glow relative">
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-white/10">
+              <div>
+                <p class="font-mono text-xs font-bold text-tech-cyan uppercase tracking-wider">LIVE STUDENT LAB PREVIEW</p>
+                <h2 class="font-heading font-bold text-lg text-white">Career &amp; Revenue Flywheel</h2>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 font-mono text-xs font-bold">
+                +3.8x ROAS
+              </span>
+            </div>
+
+            <!-- Interactive Stage Selector -->
+            <div class="space-y-3" id="flywheelPreview">
+              <div onclick="highlightFlywheelStep(1)" class="flywheel-step cursor-pointer p-4 rounded-xl bg-navy-950/90 border border-tech-cyan/50 transition">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs font-bold text-tech-cyan">STEP 01 • WEEKS 1–12</span>
+                  <span class="text-xs font-mono text-slate-400">Academy Lab</span>
+                </div>
+                <h3 class="font-heading font-bold text-white text-base mt-1">Run Real Ads With Our Budget</h3>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">Master Meta CAPI, Google PMax, AI creatives &amp; Looker Studio dashboards.</p>
+              </div>
+
+              <div onclick="highlightFlywheelStep(2)" class="flywheel-step cursor-pointer p-4 rounded-xl bg-navy-950/60 border border-white/10 hover:border-tech-cyan/40 transition">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs font-bold text-sky-400">STEP 02 • GRADUATION</span>
+                  <span class="text-xs font-mono text-slate-400">ElevateX Digital</span>
+                </div>
+                <h3 class="font-heading font-bold text-white text-base mt-1">Join a Paid 3-Person Agency Pod</h3>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">Work alongside Creative, Ads &amp; Tracking peers on real local &amp; global accounts.</p>
+              </div>
+
+              <div onclick="highlightFlywheelStep(3)" class="flywheel-step cursor-pointer p-4 rounded-xl bg-navy-950/60 border border-white/10 hover:border-tech-cyan/40 transition">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-xs font-bold text-emerald-400">STEP 03 • PLACEMENT</span>
+                  <span class="text-xs font-mono text-slate-400">ElevateX Talent</span>
+                </div>
+                <h3 class="font-heading font-bold text-white text-base mt-1">IT Firm Placement or Remote USD Pod</h3>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1">Get placed into top Sri Lankan IT companies or international SaaS growth pods.</p>
+              </div>
+            </div>
+
+            <!-- Bottom Quick Seat Counter -->
+            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between text-xs">
+              <span class="text-slate-300"><i class="fa-solid fa-fire text-amber-400 mr-1.5"></i>Founder's Early-Bird: <strong class="text-white">LKR 45,000</strong></span>
+              <a href="#tuition" class="font-mono font-bold text-tech-cyan hover:underline">Compare Plans →</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. THE 4-PILLAR ECOSYSTEM FLYWHEEL SECTION                            -->
+  <!-- ===================================================================== -->
+  <section id="ecosystem" class="relative z-10 py-16 sm:py-20 border-t border-white/10 bg-navy-900/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <p class="font-mono text-xs sm:text-sm font-bold text-tech-cyan uppercase tracking-widest mb-2">
+          INTEGRATED BUSINESS ARCHITECTURE
+        </p>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-white">
+          One Unified Ecosystem. Four Growth Engines.
+        </h2>
+        <p class="text-slate-300 mt-3 text-base sm:text-lg">
+          Unlike standalone institutes, ElevateX connects training directly to live agency execution, IT talent placement, and senior marketing advisory.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Pillar 1: Academy -->
+        <div id="pillar-academy" class="pillar-card glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-tech-cyan/15 border border-tech-cyan/30 flex items-center justify-center text-tech-cyan text-xl mb-5">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+            <span class="font-mono text-xs text-tech-cyan font-bold">01 • ACADEMY</span>
+            <h3 class="font-heading font-bold text-xl text-white mt-1 mb-2">ElevateX Academy</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              12-week AI-First Diploma &amp; 4-week Bootcamps. Bilingual Singlish/English delivery, live funded ad budgets, and zero written exams.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono">
+            <span class="text-slate-400">academy.elevatex.lk</span>
+            <a href="#syllabus" class="text-tech-cyan font-bold hover:underline">Syllabus →</a>
+          </div>
+        </div>
+
+        <!-- Pillar 2: Digital Agency -->
+        <div id="pillar-digital" class="pillar-card glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-tech-blue/20 border border-tech-blue/40 flex items-center justify-center text-sky-400 text-xl mb-5">
+              <i class="fa-solid fa-chart-line"></i>
+            </div>
+            <span class="font-mono text-xs text-sky-400 font-bold">02 • DIGITAL AGENCY</span>
+            <h3 class="font-heading font-bold text-xl text-white mt-1 mb-2">ElevateX Digital</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              High-conversion paid ads, AI creative velocity, CRO landing pages, and live Looker Studio reporting for local SMEs &amp; global brands.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono">
+            <span class="text-slate-400">digital.elevatex.lk</span>
+            <a href="#agency-talent" class="text-sky-400 font-bold hover:underline">Packages →</a>
+          </div>
+        </div>
+
+        <!-- Pillar 3: Talent -->
+        <div id="pillar-talent" class="pillar-card glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 text-xl mb-5">
+              <i class="fa-solid fa-users-gear"></i>
+            </div>
+            <span class="font-mono text-xs text-emerald-400 font-bold">03 • TALENT &amp; PODS</span>
+            <h3 class="font-heading font-bold text-xl text-white mt-1 mb-2">ElevateX Talent</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Pre-vetted digital marketers for Sri Lankan IT firms and dedicated remote USD Growth Pods saving overseas founders 50%–65%.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono">
+            <span class="text-slate-400">talent.elevatex.lk</span>
+            <a href="#agency-talent" class="text-emerald-400 font-bold hover:underline">Hire Pods →</a>
+          </div>
+        </div>
+
+        <!-- Pillar 4: Advisory -->
+        <div id="pillar-advisory" class="pillar-card glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-purple-500/15 border border-purple-400/30 flex items-center justify-center text-purple-400 text-xl mb-5">
+              <i class="fa-solid fa-compass"></i>
+            </div>
+            <span class="font-mono text-xs text-purple-400 font-bold">04 • ADVISORY</span>
+            <h3 class="font-heading font-bold text-xl text-white mt-1 mb-2">ElevateX Advisory</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Fractional CMO leadership, funnel teardowns, and senior strategic oversight for scaling startups and B2B corporate sponsors.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono">
+            <span class="text-slate-400">advisory.elevatex.lk</span>
+            <a href="#agency-talent" class="text-purple-400 font-bold hover:underline">Book Audit →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. INTERACTIVE CURRICULUM EXPLORER (TABS + ACCORDION)                 -->
+  <!-- ===================================================================== -->
+  <section id="syllabus" class="relative z-10 py-16 sm:py-20 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="font-mono text-xs sm:text-sm font-bold text-tech-cyan uppercase tracking-widest mb-2">
+            100% PRACTICAL • ZERO WRITTEN EXAMS
+          </p>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-white">
+            ElevateX Academy Curriculum Explorer
+          </h2>
+        </div>
+
+        <!-- Track Switcher Tabs -->
+        <div class="inline-flex flex-wrap gap-2 p-1.5 rounded-xl bg-navy-800 border border-white/10">
+          <button onclick="switchTrack('diploma')" id="tab-diploma" class="track-tab px-4 py-2.5 rounded-lg font-heading font-bold text-xs sm:text-sm bg-tech-blue text-white transition">
+            12-Week Flagship Diploma
+          </button>
+          <button onclick="switchTrack('bootcamps')" id="tab-bootcamps" class="track-tab px-4 py-2.5 rounded-lg font-heading font-bold text-xs sm:text-sm text-slate-300 hover:text-white transition">
+            4-Week Bootcamps (3 Tracks)
+          </button>
+          <button onclick="switchTrack('b2b')" id="tab-b2b" class="track-tab px-4 py-2.5 rounded-lg font-heading font-bold text-xs sm:text-sm text-slate-300 hover:text-white transition">
+            8-Week B2B Corporate
+          </button>
+        </div>
+      </div>
+
+      <!-- Track Container Rendered Dynamically via JS -->
+      <div id="curriculumContent" class="space-y-4"></div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. INTERACTIVE TUITION & INSTALLMENT CALCULATOR / COMPARISON GRID     -->
+  <!-- ===================================================================== -->
+  <section id="tuition" class="relative z-10 py-16 sm:py-20 border-t border-white/10 bg-navy-900/40">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+        <div>
+          <p class="font-mono text-xs sm:text-sm font-bold text-tech-cyan uppercase tracking-widest mb-2">
+            TRANSPARENT FEES &amp; STUDENT INSTALLMENTS
+          </p>
+          <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-white">
+            Batch 01 Tuition &amp; Payment Plans
+          </h2>
+          <p class="text-slate-300 mt-2 text-base">
+            Every Diploma plan includes <strong class="text-white">LKR 6,000–8,000 in Academy-funded live ad spend</strong>. Reserve with LKR 10,000 today.
+          </p>
+        </div>
+
+        <!-- Payment Method Discount Toggle -->
+        <div class="glass-card p-2 rounded-xl inline-flex items-center gap-2 self-start lg:self-auto">
+          <button onclick="setPaymentToggle('bank')" id="payToggleBank" class="px-4 py-2 rounded-lg font-mono text-xs font-bold bg-tech-cyan text-navy-950 transition">
+            Direct Bank Transfer (-LKR 1,500)
+          </button>
+          <button onclick="setPaymentToggle('payhere')" id="payTogglePayhere" class="px-4 py-2 rounded-lg font-mono text-xs font-bold text-slate-300 hover:text-white transition">
+            PayHere Card / Wallet
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Diploma Plan Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Plan 1: Founder's Early-Bird -->
+        <div class="glass-card rounded-2xl p-6 border-2 border-tech-cyan cyan-glow relative flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-tech-cyan text-navy-950 font-mono text-[11px] font-bold uppercase">
+                First 20 Seats Only
+              </span>
+              <span class="font-mono text-xs text-emerald-400 font-bold">Save LKR 10K</span>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-white">Founder's Early-Bird</h3>
+            <div class="mt-3 mb-1">
+              <span id="price-earlybird" class="font-mono font-bold text-3xl sm:text-4xl text-tech-cyan">LKR 43,500</span>
+            </div>
+            <p id="sub-earlybird" class="text-xs font-mono text-emerald-300 mb-5">
+              Includes LKR 1,500 Bank Transfer Discount (Reg: 45,000)
+            </p>
+            <ul class="space-y-2.5 text-sm text-slate-200 border-t border-white/10 pt-4">
+              <li><i class="fa-solid fa-check text-tech-cyan mr-2"></i>100% Upfront before Week 1</li>
+              <li><i class="fa-solid fa-check text-tech-cyan mr-2"></i>Priority Live Ad Budget</li>
+              <li><i class="fa-solid fa-check text-tech-cyan mr-2"></i>Direct Agency Pod Track</li>
+              <li><i class="fa-solid fa-check text-tech-cyan mr-2"></i>Verified Notion Portfolio</li>
+            </ul>
+          </div>
+          <button onclick="selectPlanForCheckout('Founder\'s Early-Bird (LKR 45,000)')" class="mt-6 w-full py-3 rounded-xl bg-tech-cyan hover:bg-cyan-300 text-navy-950 font-heading font-extrabold text-sm transition">
+            Select Early-Bird Plan
+          </button>
+        </div>
+
+        <!-- Plan 2: Standard Full Payment -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-white/10 text-slate-300 font-mono text-[11px] font-bold uppercase">
+                One-Time
+              </span>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-white">Standard Full Plan</h3>
+            <div class="mt-3 mb-1">
+              <span id="price-standard" class="font-mono font-bold text-3xl sm:text-4xl text-white">LKR 53,500</span>
+            </div>
+            <p id="sub-standard" class="text-xs font-mono text-emerald-300 mb-5">
+              Includes LKR 1,500 Bank Transfer Discount (Reg: 55,000)
+            </p>
+            <ul class="space-y-2.5 text-sm text-slate-300 border-t border-white/10 pt-4">
+              <li><i class="fa-solid fa-check text-tech-blue mr-2"></i>Single upfront enrollment</li>
+              <li><i class="fa-solid fa-check text-tech-blue mr-2"></i>Academy Live Ad Budget</li>
+              <li><i class="fa-solid fa-check text-tech-blue mr-2"></i>All 7 Diploma Modules</li>
+              <li><i class="fa-solid fa-check text-tech-blue mr-2"></i>Weekend Live Labs &amp; Q&amp;A</li>
+            </ul>
+          </div>
+          <button onclick="selectPlanForCheckout('Standard Full Payment (LKR 55,000)')" class="mt-6 w-full py-3 rounded-xl bg-navy-700 hover:bg-tech-blue text-white font-heading font-bold text-sm transition">
+            Select Standard Plan
+          </button>
+        </div>
+
+        <!-- Plan 3: 2-Installment Plan -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-tech-blue/20 text-sky-400 font-mono text-[11px] font-bold uppercase">
+                2 Splits
+              </span>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-white">2-Installment Plan</h3>
+            <div class="mt-3 mb-1">
+              <span id="price-split2" class="font-mono font-bold text-3xl sm:text-4xl text-white">LKR 56,500</span>
+            </div>
+            <p id="sub-split2" class="text-xs font-mono text-slate-300 mb-5">
+              LKR 28,500 Reg + LKR 28,000 at Week 5
+            </p>
+            <ul class="space-y-2.5 text-sm text-slate-300 border-t border-white/10 pt-4">
+              <li><i class="fa-solid fa-check text-tech-blue mr-2"></i>Split across 2 paychecks</li>
+              <li><i class="fa-solid fa-check text-tech-blue mr-2"></i>LKR 10K deposit holds seat</li>
+              <li><i class="fa-solid fa-check text-tech-blue mr-2"></i>Live Ad Budget at Week 7</li>
+              <li><i class="fa-solid fa-check text-tech-blue mr-2"></i>Full Pod &amp; Placement access</li>
+            </ul>
+          </div>
+          <button onclick="selectPlanForCheckout('2-Installment Plan (LKR 58,000)')" class="mt-6 w-full py-3 rounded-xl bg-navy-700 hover:bg-tech-blue text-white font-heading font-bold text-sm transition">
+            Select 2-Split Plan
+          </button>
+        </div>
+
+        <!-- Plan 4: 3-Month Easy Plan -->
+        <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="px-2.5 py-1 rounded-md bg-purple-500/20 text-purple-300 font-mono text-[11px] font-bold uppercase">
+                Student Easy
+              </span>
+            </div>
+            <h3 class="font-heading font-bold text-xl text-white">3-Month Easy Plan</h3>
+            <div class="mt-3 mb-1">
+              <span id="price-split3" class="font-mono font-bold text-3xl sm:text-4xl text-white">LKR 58,500</span>
+            </div>
+            <p id="sub-split3" class="text-xs font-mono text-slate-300 mb-5">
+              LKR 20,500 Reg + 19,000 Wk 5 + 19,000 Wk 9
+            </p>
+            <ul class="space-y-2.5 text-sm text-slate-300 border-t border-white/10 pt-4">
+              <li><i class="fa-solid fa-check text-tech-blue mr-2"></i>Lowest upfront entry</li>
+              <li><i class="fa-solid fa-check text-tech-blue mr-2"></i>Ideal for uni students</li>
+              <li><i class="fa-solid fa-check text-tech-blue mr-2"></i>Live Ad Budget at Week 7</li>
+              <li><i class="fa-solid fa-check text-tech-blue mr-2"></i>Full Diploma certification</li>
+            </ul>
+          </div>
+          <button onclick="selectPlanForCheckout('3-Month Easy Plan (LKR 60,000)')" class="mt-6 w-full py-3 rounded-xl bg-navy-700 hover:bg-tech-blue text-white font-heading font-bold text-sm transition">
+            Select 3-Month Plan
+          </button>
+        </div>
+      </div>
+
+      <!-- Bootcamps & B2B Strip -->
+      <div class="mt-8 glass-card rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <p class="font-mono text-xs font-bold text-tech-cyan uppercase">FAST-TRACK &amp; CORPORATE OPTIONS</p>
+          <p class="text-sm sm:text-base text-white">
+            <strong>4-Week Specialization Bootcamps:</strong> LKR 25,000 (or LKR 15K + 12K split) &nbsp;•&nbsp;
+            <strong>B2B Corporate Seat:</strong> LKR 45,000 / employee (LKR 40K for 2+ staff)
+          </p>
+        </div>
+        <button onclick="selectPlanForCheckout('4-Week Bootcamp (LKR 25,000)')" class="px-5 py-2.5 rounded-xl border border-tech-cyan/40 text-tech-cyan hover:bg-tech-cyan hover:text-navy-950 font-heading font-bold text-xs sm:text-sm transition shrink-0">
+          Enroll in Bootcamp →
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. AGENCY & REMOTE GROWTH PODS OVERVIEW (LOCAL LKR + GLOBAL USD)      -->
+  <!-- ===================================================================== -->
+  <section id="agency-talent" class="relative z-10 py-16 sm:py-20 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-10">
+        <p class="font-mono text-xs sm:text-sm font-bold text-tech-cyan uppercase tracking-widest mb-2">
+          FOR BUSINESSES, STARTUPS &amp; IT FIRMS
+        </p>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-white">
+          Scale Revenue With ElevateX Digital &amp; Talent
+        </h2>
+        <p class="text-slate-300 mt-2 text-base">
+          Powered by AI-trained specialists supervised by senior performance strategists.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Local Sri Lanka SME Packages -->
+        <div class="glass-card rounded-2xl p-6 sm:p-8">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <span class="font-mono text-xs font-bold text-sky-400 uppercase">SRI LANKA SME RETAINERS</span>
+              <h3 class="font-heading font-bold text-2xl text-white mt-1">ElevateX Digital (LKR)</h3>
+            </div>
+            <i class="fa-solid fa-rocket text-2xl text-sky-400"></i>
+          </div>
+          <div class="space-y-4">
+            <div class="p-4 rounded-xl bg-navy-950/80 border border-white/10 flex items-center justify-between gap-4">
+              <div>
+                <h4 class="font-heading font-bold text-white">Launch &amp; Lead Gen</h4>
+                <p class="text-xs sm:text-sm text-slate-400">Meta Ads (2 campaigns), 6 creatives, Pixel setup</p>
+              </div>
+              <span class="font-mono font-bold text-tech-cyan text-base sm:text-lg shrink-0">LKR 35,000/mo</span>
+            </div>
+            <div class="p-4 rounded-xl bg-navy-950/80 border border-tech-cyan/40 flex items-center justify-between gap-4">
+              <div>
+                <h4 class="font-heading font-bold text-white">Growth &amp; Scale <span class="text-xs text-tech-cyan font-mono ml-1">(Popular)</span></h4>
+                <p class="text-xs sm:text-sm text-slate-400">Meta + Google/TikTok, 4 Reels, 8 posts, Looker Studio</p>
+              </div>
+              <span class="font-mono font-bold text-tech-cyan text-base sm:text-lg shrink-0">LKR 65,000/mo</span>
+            </div>
+            <div class="p-4 rounded-xl bg-navy-950/80 border border-white/10 flex items-center justify-between gap-4">
+              <div>
+                <h4 class="font-heading font-bold text-white">Full-Stack Growth Partner</h4>
+                <p class="text-xs sm:text-sm text-slate-400">Omni-channel ads, SEO/content, CRM automation</p>
+              </div>
+              <span class="font-mono font-bold text-tech-cyan text-base sm:text-lg shrink-0">LKR 120,000+/mo</span>
+            </div>
+          </div>
+          <div class="mt-6">
+            <a href="https://wa.me/94771234567?text=Hi%20ElevateX,%20I%20would%20like%20a%20Free%203-Minute%20Loom%20Ad%20Audit%20for%20my%20business." target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm font-heading font-bold text-tech-cyan hover:underline">
+              <span>Request Free 3-Minute Loom Ad Audit</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- International USD Agency & Remote Pods -->
+        <div class="glass-card rounded-2xl p-6 sm:p-8">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <span class="font-mono text-xs font-bold text-emerald-400 uppercase">GLOBAL B2B &amp; REMOTE PODS (USD)</span>
+              <h3 class="font-heading font-bold text-2xl text-white mt-1">Agency &amp; Growth Pods</h3>
+            </div>
+            <i class="fa-solid fa-globe text-2xl text-emerald-400"></i>
+          </div>
+          <div class="space-y-4">
+            <div class="p-4 rounded-xl bg-navy-950/80 border border-white/10 flex items-center justify-between gap-4">
+              <div>
+                <h4 class="font-heading font-bold text-white">Growth Starter Agency</h4>
+                <p class="text-xs sm:text-sm text-slate-400">Single-channel ads + 8 AI creatives + GA4/Pixel</p>
+              </div>
+              <span class="font-mono font-bold text-emerald-400 text-base sm:text-lg shrink-0">$750/mo</span>
+            </div>
+            <div class="p-4 rounded-xl bg-navy-950/80 border border-emerald-400/40 flex items-center justify-between gap-4">
+              <div>
+                <h4 class="font-heading font-bold text-white">Scale Engine / Full-Time Pod</h4>
+                <p class="text-xs sm:text-sm text-slate-400">Multi-channel ads OR 40hr/wk AI marketer + senior review</p>
+              </div>
+              <span class="font-mono font-bold text-emerald-400 text-base sm:text-lg shrink-0">$1,450–$1,650/mo</span>
+            </div>
+            <div class="p-4 rounded-xl bg-navy-950/80 border border-white/10 flex items-center justify-between gap-4">
+              <div>
+                <h4 class="font-heading font-bold text-white">Full-Stack Pod + Fractional CMO</h4>
+                <p class="text-xs sm:text-sm text-slate-400">FT marketer + PT video/design + weekly CMO leadership</p>
+              </div>
+              <span class="font-mono font-bold text-emerald-400 text-base sm:text-lg shrink-0">$2,500–$2,800/mo</span>
+            </div>
+          </div>
+          <div class="mt-6">
+            <a href="https://wa.me/94771234567?text=Hi%20ElevateX,%20I%20would%20like%20to%20book%20a%2030-minute%20Global%20Growth%20Discovery%20Call." target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm font-heading font-bold text-emerald-400 hover:underline">
+              <span>Book 30-Min Discovery Call (20% Pilot Discount)</span>
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. INTERACTIVE REGISTRATION & PAYMENT CHECKOUT SECTION                -->
+  <!-- ===================================================================== -->
+  <section id="enroll" class="relative z-10 py-16 sm:py-24 border-t border-white/10 bg-navy-900/60">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <p class="font-mono text-xs sm:text-sm font-bold text-tech-cyan uppercase tracking-widest mb-2">
+          INSTANT SEAT RESERVATION • TALLY + PAYHERE / BANK TRANSFER
+        </p>
+        <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-white">
+          Reserve Your Batch 01 Seat
+        </h2>
+        <p class="text-slate-300 mt-2 text-base">
+          Lock in the <strong class="text-tech-cyan">Founder's Early-Bird rate</strong> with a LKR 10,000 deposit (deducted from your first payment) or pay in full.
+        </p>
+      </div>
+
+      <form id="enrollmentForm" class="glass-card rounded-2xl p-6 sm:p-10 space-y-6 cyan-glow">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <label for="fullName" class="block text-xs font-mono font-bold uppercase text-slate-300 mb-2">Full Name *</label>
+            <input type="text" id="fullName" required placeholder="e.g., Kasun Perera" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-tech-cyan" />
+          </div>
+          <div>
+            <label for="whatsapp" class="block text-xs font-mono font-bold uppercase text-slate-300 mb-2">WhatsApp Number (+94) *</label>
+            <input type="tel" id="whatsapp" required placeholder="+94 77 123 4567" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-tech-cyan" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div>
+            <label for="email" class="block text-xs font-mono font-bold uppercase text-slate-300 mb-2">Email Address *</label>
+            <input type="email" id="email" required placeholder="kasun@example.com" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-white/15 text-white placeholder-slate-500 focus:outline-none focus:border-tech-cyan" />
+          </div>
+          <div>
+            <label for="trackSelect" class="block text-xs font-mono font-bold uppercase text-slate-300 mb-2">Program Track *</label>
+            <select id="trackSelect" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-white/15 text-white focus:outline-none focus:border-tech-cyan">
+              <option value="12-Week AI-First Digital Marketing Diploma">12-Week AI-First Digital Marketing Diploma</option>
+              <option value="Bootcamp A: Meta & TikTok Paid Acquisition (4 Wks)">Bootcamp A: Meta &amp; TikTok Paid Acquisition (4 Wks)</option>
+              <option value="Bootcamp B: Google Ads, Technical SEO & GEO (4 Wks)">Bootcamp B: Google Ads, Technical SEO &amp; GEO (4 Wks)</option>
+              <option value="Bootcamp C: GA4, Tracking & Automation (4 Wks)">Bootcamp C: GA4, Tracking &amp; Automation (4 Wks)</option>
+              <option value="B2B Work & Learn Corporate Track (8 Wks)">B2B "Work &amp; Learn" Corporate Track (8 Wks)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="planSelect" class="block text-xs font-mono font-bold uppercase text-slate-300 mb-2">Selected Tuition / Payment Plan *</label>
+          <select id="planSelect" class="w-full px-4 py-3 rounded-xl bg-navy-950 border border-white/15 text-white focus:outline-none focus:border-tech-cyan">
+            <option value="Founder's Early-Bird (LKR 45,000)">Founder's Early-Bird (LKR 45,000 — Save LKR 10,000)</option>
+            <option value="Seat Reservation Deposit (LKR 10,000)">Seat Reservation Deposit Only (LKR 10,000)</option>
+            <option value="Standard Full Payment (LKR 55,000)">Standard Full Payment (LKR 55,000)</option>
+            <option value="2-Installment Plan (LKR 58,000)">2-Installment Plan (LKR 30,000 Reg + LKR 28,000 Wk 5)</option>
+            <option value="3-Month Easy Plan (LKR 60,000)">3-Month Easy Plan (LKR 22,000 Reg + 19K Wk 5 + 19K Wk 9)</option>
+            <option value="4-Week Bootcamp (LKR 25,000)">4-Week Specialization Bootcamp (LKR 25,000)</option>
+          </select>
+        </div>
+
+        <!-- Payment Method Radio Switch -->
+        <div>
+          <span class="block text-xs font-mono font-bold uppercase text-slate-300 mb-3">Payment Method *</span>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label class="cursor-pointer p-4 rounded-xl bg-navy-950 border border-tech-cyan/50 flex items-start gap-3">
+              <input type="radio" name="paymentMethod" value="Direct Bank Transfer" checked onchange="togglePaymentDetails('bank')" class="mt-1 accent-tech-cyan" />
+              <div>
+                <p class="font-heading font-bold text-white text-sm">Direct Bank Transfer</p>
+                <p class="text-xs text-emerald-400 font-mono">Instant LKR 1,500 Discount • 0% Fee</p>
+              </div>
+            </label>
+            <label class="cursor-pointer p-4 rounded-xl bg-navy-950 border border-white/15 flex items-start gap-3">
+              <input type="radio" name="paymentMethod" value="PayHere Online" onchange="togglePaymentDetails('payhere')" class="mt-1 accent-tech-cyan" />
+              <div>
+                <p class="font-heading font-bold text-white text-sm">PayHere Card / Mobile Wallet</p>
+                <p class="text-xs text-slate-400 font-mono">Visa, Mastercard, HelaPay, FriMi, eZ Cash</p>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Dynamic Bank Transfer Box -->
+        <div id="bankTransferBox" class="p-4 rounded-xl bg-navy-950/90 border border-white/10 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
+            <span class="text-tech-cyan font-bold">SAMPATH BANK PLC • CORPORATE ACCOUNT</span>
+            <span class="text-slate-400">Account Name: ElevateX Holdings (Pvt) Ltd</span>
+          </div>
+          <p class="text-xs text-slate-300">
+            Transfer your deposit or tuition fee and attach the receipt screenshot below for instant Google Classroom &amp; WhatsApp onboarding:
+          </p>
+          <div>
+            <label for="slipUpload" class="block text-xs font-mono text-slate-400 mb-1">Upload Transfer Slip (Optional during reservation)</label>
+            <input type="file" id="slipUpload" accept="image/*,.pdf" class="text-xs text-slate-300 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-mono file:font-bold file:bg-tech-blue file:text-white hover:file:bg-blue-500 cursor-pointer" />
+            <p id="filePreviewText" class="text-xs text-emerald-400 font-mono mt-1.5 hidden"></p>
+          </div>
+        </div>
+
+        <!-- PayHere Info Box -->
+        <div id="payhereBox" class="hidden p-4 rounded-xl bg-navy-950/90 border border-tech-blue/40 text-xs text-slate-300">
+          <p class="font-heading font-bold text-white text-sm mb-1">
+            <i class="fa-solid fa-shield-halved text-tech-cyan mr-1.5"></i>PayHere Secure Checkout Ready
+          </p>
+          <p>Supports local &amp; international Visa/Mastercard, HelaPay, FriMi, Genie, and eZ Cash with instant automated receipt generation.</p>
+        </div>
+
+        <!-- Terms Checkbox -->
+        <label class="flex items-start gap-3 text-xs sm:text-sm text-slate-300 cursor-pointer">
+          <input type="checkbox" required class="mt-1 accent-tech-cyan" />
+          <span>
+            I agree to the ElevateX Academy enrollment terms (80% lab attendance for certification, full refund available up to 7 days prior to Batch 01 kickoff).
+          </span>
+        </label>
+
+        <button type="submit" class="w-full py-4 rounded-xl bg-tech-blue hover:bg-blue-500 text-white font-heading font-extrabold text-base blue-glow transition flex items-center justify-center gap-2">
+          <span>Complete Batch 01 Registration</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 8. FOOTER & FLOATING WHATSAPP BUTTON                                  -->
+  <!-- ===================================================================== -->
+  <footer class="relative z-10 border-t border-white/10 bg-navy-950 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-8 border-b border-white/10">
+        <div class="md:col-span-2 space-y-3">
+          <div class="flex items-center">
+            <span class="font-heading font-extrabold text-2xl text-white">Elevate</span>
+            <span class="font-heading font-extrabold text-2xl text-tech-cyan">X</span>
+          </div>
+          <p class="font-mono text-xs tracking-[0.25em] text-slate-400">LEARN. BUILD. SCALE.</p>
+          <p class="text-sm text-slate-400 max-w-md">
+            Sri Lanka's AI-First Digital Marketing Academy, Performance Growth Agency, IT Talent Network, and Fractional CMO Advisory ecosystem.
+          </p>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-white text-sm mb-3">Ecosystem Portals</h4>
+          <ul class="space-y-2 text-xs font-mono text-slate-400">
+            <li><a href="#syllabus" class="hover:text-tech-cyan transition">academy.elevatex.lk</a></li>
+            <li><a href="#agency-talent" class="hover:text-tech-cyan transition">digital.elevatex.lk</a></li>
+            <li><a href="#agency-talent" class="hover:text-tech-cyan transition">talent.elevatex.lk</a></li>
+            <li><a href="#agency-talent" class="hover:text-tech-cyan transition">advisory.elevatex.lk</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-heading font-bold text-white text-sm mb-3">Admissions &amp; Desk</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><i class="fa-brands fa-whatsapp text-emerald-400 mr-1.5"></i>+94 77 123 4567</li>
+            <li><i class="fa-solid fa-envelope text-tech-cyan mr-1.5"></i>admissions@elevatex.lk</li>
+            <li><i class="fa-solid fa-globe text-sky-400 mr-1.5"></i>www.elevatex.lk</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-2">
+        <p>© 2026 ElevateX Ecosystem (elevatex.lk). All rights reserved.</p>
+        <p class="font-mono">Built for High-Conversion Performance</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp Quick-Chat Button -->
+  <a href="https://wa.me/94771234567?text=Hi%20ElevateX,%20I%20would%20like%20to%20get%20the%20Batch%2001%20Syllabus%20and%20enroll." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" class="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3.5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-heading font-extrabold text-sm shadow-xl transition transform hover:scale-105">
+    <i class="fa-brands fa-whatsapp text-xl"></i>
+    <span class="hidden sm:inline">WhatsApp Admissions</span>
+  </a>
+
+  <!-- Booking Confirmation Modal (Replaces alert()) -->
+  <div id="confirmationModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+    <div class="glass-card rounded-2xl max-w-md w-full p-6 sm:p-8 border-2 border-tech-cyan cyan-glow text-center space-y-4">
+      <div class="w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-400 text-emerald-400 flex items-center justify-center text-2xl mx-auto">
+        <i class="fa-solid fa-check"></i>
+      </div>
+      <p class="font-mono text-xs font-bold text-tech-cyan uppercase tracking-wider">RESERVATION LOGGED</p>
+      <h3 class="font-heading font-extrabold text-2xl text-white">Seat Reserved Successfully!</h3>
+      <p id="modalSummary" class="text-sm text-slate-300 leading-relaxed"></p>
+      <div class="p-3 rounded-xl bg-navy-950 border border-white/10 font-mono text-xs text-tech-cyan">
+        Reference ID: <span id="bookingRefId" class="font-bold">ELX-2026-01</span>
+      </div>
+      <div class="flex flex-col gap-2.5 pt-2">
+        <a id="modalWhatsappBtn" href="https://wa.me/94771234567" target="_blank" rel="noopener" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-heading font-extrabold text-sm transition">
+          <i class="fa-brands fa-whatsapp mr-1.5"></i>Send Confirmation on WhatsApp
+        </a>
+        <button onclick="closeModal()" class="w-full py-2.5 rounded-xl bg-navy-800 hover:bg-navy-700 text-slate-300 font-heading font-bold text-xs transition">
+          Close Window
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE JAVASCRIPT LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. Mobile Navigation Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // 2. Top Ecosystem Switcher Highlighting
+    function switchEcosystem(pillar) {
+      document.querySelectorAll('.eco-pill').forEach(btn => {
+        if (btn.dataset.eco === pillar) {
+          btn.className = 'eco-pill px-2.5 py-1 rounded-md font-mono font-bold bg-tech-cyan/15 text-tech-cyan border border-tech-cyan/40 transition';
+        } else {
+          btn.className = 'eco-pill px-2.5 py-1 rounded-md font-mono text-slate-300 hover:text-white transition';
+        }
+      });
+
+      const sectionMap = {
+        all: 'ecosystem',
+        academy: 'syllabus',
+        digital: 'agency-talent',
+        talent: 'agency-talent',
+        advisory: 'agency-talent'
+      };
+      const target = document.getElementById(sectionMap[pillar]);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // 3. Interactive Hero Flywheel Card Step Highlighter
+    function highlightFlywheelStep(stepIndex) {
+      const steps = document.querySelectorAll('.flywheel-step');
+      steps.forEach((el, idx) => {
+        if (idx + 1 === stepIndex) {
+          el.classList.remove('bg-navy-950/60', 'border-white/10');
+          el.classList.add('bg-navy-950/90', 'border-tech-cyan/50');
+        } else {
+          el.classList.remove('bg-navy-950/90', 'border-tech-cyan/50');
+          el.classList.add('bg-navy-950/60', 'border-white/10');
+        }
+      });
+    }
+
+    // 4. Curriculum Data & Interactive Tabs + Accordion
+    const curriculumData = {
+      diploma: [
+        {
+          badge: 'MODULE 1 • WEEKS 1–2',
+          title: 'Foundations of Modern Growth & Offer Engineering',
+          topics: 'Funnel architecture (TOFU/MOFU/BOFU), customer avatar mapping, why "boosting posts" fails vs. objective media buying, irresistible lead magnets & fast no-code landing pages.',
+          deliverable: 'Complete customer avatar sheet + live mobile-first conversion landing page.'
+        },
+        {
+          badge: 'MODULE 2 • WEEKS 3–4',
+          title: 'AI Creative Studio & Viral Content Production',
+          topics: 'Direct-response ad copywriting (PAS, AIDA, Hook-Story-Offer) in English & Singlish using LLMs; AI static creative generation; scripting & editing high-retention vertical Reels/TikToks in CapCut.',
+          deliverable: '6 AI static ad variations + 3 short-form vertical video ads ready for split testing.'
+        },
+        {
+          badge: 'MODULE 3 • WEEKS 5–7',
+          title: 'Meta Ads Mastery — Facebook & Instagram (Live Budget Lab)',
+          topics: 'Business Manager security, Domain Verification, Meta Pixel & Conversions API (CAPI); Advantage+ vs. manual CBO/ABO structures; launching & scaling real campaigns using Academy ad budget.',
+          deliverable: 'Live Meta Lead Gen or Sales campaign with a documented 7-day optimization log.'
+        },
+        {
+          badge: 'MODULE 4 • WEEKS 8–9',
+          title: 'Google Ads & High-Intent Search Capture',
+          topics: 'Commercial keyword research, match types, negative keyword lists, Quality Score, Responsive Search Ads (RSAs), Performance Max (PMax), YouTube lead ads & Google Business Profile local SEO.',
+          deliverable: 'Complete Google Search + Retargeting campaign structure with verified conversions.'
+        },
+        {
+          badge: 'MODULE 5 • WEEK 10',
+          title: 'TikTok Ads, LinkedIn B2B & Omnichannel Retargeting',
+          topics: 'Spark Ads & creative velocity on TikTok Ads Manager; LinkedIn Ads account-based targeting for B2B SaaS and IT firms; cross-channel retargeting ladders.',
+          deliverable: 'B2B LinkedIn campaign plan or TikTok Spark Ad creative brief.'
+        },
+        {
+          badge: 'MODULE 6 • WEEK 11',
+          title: 'Analytics, Attribution & Live Client Reporting',
+          topics: 'Installing Google Tag Manager (GTM), firing custom button/form/purchase events in GA4, UTM governance & building automated live Looker Studio client dashboards.',
+          deliverable: 'Live, shareable Looker Studio dashboard connected to real campaign metrics.'
+        },
+        {
+          badge: 'MODULE 7 • WEEK 12',
+          title: 'Capstone Pod Project, Freelancing & Career Launch',
+          topics: 'Working inside a 3-person Pod to audit a real local SME or global brand, recording a 3-minute Loom video audit, presenting a 30-day growth proposal & finalizing your verified portfolio.',
+          deliverable: 'Verified Notion Portfolio + 3-minute client Loom audit & ElevateX Pod placement review.'
+        }
+      ],
+      bootcamps: [
+        {
+          badge: 'BOOTCAMP A • 4 WEEKS',
+          title: 'Meta & TikTok Paid Acquisition Specialist',
+          topics: 'Week 1: BM security, Pixel + CAPI event deduplication & testing matrices. Week 2: AI UGC scripting & 3-second hook testing. Week 3: Live budget CBO scaling & bid caps. Week 4: Automated ROAS playbooks.',
+          deliverable: 'Live scaled Meta/TikTok ad account + creative testing matrix.'
+        },
+        {
+          badge: 'BOOTCAMP B • 4 WEEKS',
+          title: 'Google Ads, Technical SEO & Generative Engine Optimization (GEO)',
+          topics: 'Week 1: Search intent mapping & RSAs. Week 2: Performance Max & YouTube conversion funnels. Week 3: Technical SEO audits, Core Web Vitals & schema. Week 4: GEO — ranking inside ChatGPT, Gemini & Perplexity.',
+          deliverable: 'Technical SEO/GEO audit + live Google Search/PMax campaign.'
+        },
+        {
+          badge: 'BOOTCAMP C • 4 WEEKS',
+          title: 'Conversion Tracking, GA4 & Marketing Automation',
+          topics: 'Week 1: GTM containers, triggers & server-side tagging basics. Week 2: GA4 custom events & UTM governance. Week 3: Executive Looker Studio dashboards. Week 4: HubSpot, Brevo & WhatsApp/Zapier lead nurture flows.',
+          deliverable: 'End-to-end automated CRM lead pipeline + Looker Studio dashboard.'
+        }
+      ],
+      b2b: [
+        {
+          badge: 'WEEKS 1–2 • AUDIT',
+          title: 'Sponsoring Company Growth & Funnel Audit',
+          topics: 'Auditing the sponsoring SME\'s existing social pages, ad account history, conversion leaks, and competitor ad libraries.',
+          deliverable: 'Full company digital growth audit & 60-day execution roadmap.'
+        },
+        {
+          badge: 'WEEKS 3–4 • INFRASTRUCTURE',
+          title: 'Brand Creative Templates & Tracking Setup',
+          topics: 'Building custom AI creative templates, brand guidelines, Meta Pixel/CAPI, and GA4 conversion tracking on the company\'s website.',
+          deliverable: 'Verified Pixel/GA4 tracking + branded AI ad creative kit.'
+        },
+        {
+          badge: 'WEEKS 5–8 • LIVE SCALE & HANDOVER',
+          title: 'Live Campaign Execution & SOP Handover',
+          topics: 'Launching and optimizing the company\'s live lead-gen or sales campaigns under senior ElevateX mentor supervision, concluding with a documented SOP playbook.',
+          deliverable: 'Live company Looker Studio dashboard + internal marketing SOP manual.'
+        }
+      ]
+    };
+
+    function switchTrack(trackKey) {
+      document.querySelectorAll('.track-tab').forEach(btn => {
+        btn.className = 'track-tab px-4 py-2.5 rounded-lg font-heading font-bold text-xs sm:text-sm text-slate-300 hover:text-white transition';
+      });
+      const activeBtn = document.getElementById('tab-' + trackKey);
+      if (activeBtn) {
+        activeBtn.className = 'track-tab px-4 py-2.5 rounded-lg font-heading font-bold text-xs sm:text-sm bg-tech-blue text-white transition';
+      }
+
+      const container = document.getElementById('curriculumContent');
+      const items = curriculumData[trackKey] || [];
+      container.innerHTML = items.map((item, idx) => `
+        <div class="glass-card rounded-2xl overflow-hidden">
+          <button onclick="toggleAccordion(${idx})" class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 focus:outline-none">
+            <div>
+              <span class="font-mono text-xs font-bold text-tech-cyan uppercase tracking-wider">${item.badge}</span>
+              <h3 class="font-heading font-bold text-lg sm:text-xl text-white mt-0.5">${item.title}</h3>
+            </div>
+            <i id="acc-icon-${idx}" class="fa-solid ${idx === 0 ? 'fa-chevron-up text-tech-cyan' : 'fa-chevron-down text-slate-400'} transition"></i>
+          </button>
+          <div id="acc-body-${idx}" class="${idx === 0 ? '' : 'hidden'} px-6 pb-6 pt-2 border-t border-white/10 space-y-3">
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">${item.topics}</p>
+            <div class="p-3 rounded-xl bg-navy-950/90 border border-tech-cyan/25 text-xs sm:text-sm">
+              <span class="font-mono font-bold text-tech-cyan mr-1.5"><i class="fa-solid fa-flask mr-1"></i>Hands-On Lab Deliverable:</span>
+              <span class="text-white">${item.deliverable}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleAccordion(idx) {
+      const body = document.getElementById('acc-body-' + idx);
+      const icon = document.getElementById('acc-icon-' + idx);
+      if (!body || !icon) return;
+      const isHidden = body.classList.contains('hidden');
+      body.classList.toggle('hidden');
+      icon.className = isHidden ? 'fa-solid fa-chevron-up text-tech-cyan transition' : 'fa-solid fa-chevron-down text-slate-400 transition';
+    }
+
+    // Initialize default curriculum view
+    switchTrack('diploma');
+
+    // 5. Tuition Discount Toggle (Direct Bank Transfer vs PayHere)
+    function setPaymentToggle(mode) {
+      const bankBtn = document.getElementById('payToggleBank');
+      const payhereBtn = document.getElementById('payTogglePayhere');
+
+      if (mode === 'bank') {
+        bankBtn.className = 'px-4 py-2 rounded-lg font-mono text-xs font-bold bg-tech-cyan text-navy-950 transition';
+        payhereBtn.className = 'px-4 py-2 rounded-lg font-mono text-xs font-bold text-slate-300 hover:text-white transition';
+
+        document.getElementById('price-earlybird').textContent = 'LKR 43,500';
+        document.getElementById('sub-earlybird').textContent = 'Includes LKR 1,500 Bank Transfer Discount (Reg: 45,000)';
+        document.getElementById('price-standard').textContent = 'LKR 53,500';
+        document.getElementById('sub-standard').textContent = 'Includes LKR 1,500 Bank Transfer Discount (Reg: 55,000)';
+        document.getElementById('price-split2').textContent = 'LKR 56,500';
+        document.getElementById('sub-split2').textContent = 'LKR 28,500 Reg + LKR 28,000 at Week 5';
+        document.getElementById('price-split3').textContent = 'LKR 58,500';
+        document.getElementById('sub-split3').textContent = 'LKR 20,500 Reg + 19,000 Wk 5 + 19,000 Wk 9';
+      } else {
+        payhereBtn.className = 'px-4 py-2 rounded-lg font-mono text-xs font-bold bg-tech-blue text-white transition';
+        bankBtn.className = 'px-4 py-2 rounded-lg font-mono text-xs font-bold text-slate-300 hover:text-white transition';
+
+        document.getElementById('price-earlybird').textContent = 'LKR 45,000';
+        document.getElementById('sub-earlybird').textContent = '100% Upfront before Week 1 (Save LKR 10,000)';
+        document.getElementById('price-standard').textContent = 'LKR 55,000';
+        document.getElementById('sub-standard').textContent = 'Single payment via Visa, Mastercard, HelaPay or FriMi';
+        document.getElementById('price-split2').textContent = 'LKR 58,000';
+        document.getElementById('sub-split2').textContent = 'LKR 30,000 Reg + LKR 28,000 at Week 5';
+        document.getElementById('price-split3').textContent = 'LKR 60,000';
+        document.getElementById('sub-split3').textContent = 'LKR 22,000 Reg + 19,000 Wk 5 + 19,000 Wk 9';
+      }
+    }
+
+    // 6. Pre-Fill Registration Form from Pricing Cards
+    function selectPlanForCheckout(planLabel) {
+      const planSelect = document.getElementById('planSelect');
+      for (let i = 0; i < planSelect.options.length; i++) {
+        if (planSelect.options[i].value === planLabel) {
+          planSelect.selectedIndex = i;
+          break;
+        }
+      }
+      document.getElementById('enroll').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 7. Payment Details Box Toggle & Receipt Upload Preview
+    function togglePaymentDetails(method) {
+      const bankBox = document.getElementById('bankTransferBox');
+      const payhereBox = document.getElementById('payhereBox');
+      if (method === 'bank') {
+        bankBox.classList.remove('hidden');
+        payhereBox.classList.add('hidden');
+      } else {
+        bankBox.classList.add('hidden');
+        payhereBox.classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('slipUpload').addEventListener('change', function (e) {
+      const preview = document.getElementById('filePreviewText');
+      if (e.target.files && e.target.files[0]) {
+        preview.textContent = 'Attached: ' + e.target.files[0].name;
+        preview.classList.remove('hidden');
+      }
+    });
+
+    // 8. Form Submission & Confirmation Modal
+    document.getElementById('enrollmentForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('fullName').value.trim();
+      const track = document.getElementById('trackSelect').value;
+      const plan = document.getElementById('planSelect').value;
+      const refNum = 'ELX-' + Math.floor(100000 + Math.random() * 900000);
+
+      document.getElementById('bookingRefId').textContent = refNum;
+      document.getElementById('modalSummary').innerHTML =
+        `Thank you, <strong class="text-white">${name}</strong>! Your seat for <strong class="text-tech-cyan">${track}</strong> under the <strong class="text-white">${plan}</strong> has been logged.`;
+
+      const waMsg = encodeURIComponent(
+        `Hi ElevateX Admissions! I just reserved my Batch 01 seat.\nRef: ${refNum}\nName: ${name}\nTrack: ${track}\nPlan: ${plan}`
+      );
+      document.getElementById('modalWhatsappBtn').href = `https://wa.me/94771234567?text=${waMsg}`;
+
+      const modal = document.getElementById('confirmationModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+
+    function closeModal() {
+      const modal = document.getElementById('confirmationModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+  </script>
+</body>
+</html>
