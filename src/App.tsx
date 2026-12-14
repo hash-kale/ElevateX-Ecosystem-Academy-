@@ -1,14 +1,23 @@
-import { useEffect, useState } from 'react';
+import { Suspense, lazy, useEffect, useState } from 'react';
 import { RoutePath } from './data/elevatexData';
 import { trackPageView } from './lib/analytics';
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { WhatsAppFloat } from './components/WhatsAppFloat';
 import { HubPage } from './pages/HubPage';
-import { AcademyPage } from './pages/AcademyPage';
-import { DigitalPage } from './pages/DigitalPage';
-import { TalentPage } from './pages/TalentPage';
-import { AdvisoryPage } from './pages/AdvisoryPage';
+
+const AcademyPage = lazy(() =>
+  import('./pages/AcademyPage').then((m) => ({ default: m.AcademyPage }))
+);
+const DigitalPage = lazy(() =>
+  import('./pages/DigitalPage').then((m) => ({ default: m.DigitalPage }))
+);
+const TalentPage = lazy(() =>
+  import('./pages/TalentPage').then((m) => ({ default: m.TalentPage }))
+);
+const AdvisoryPage = lazy(() =>
+  import('./pages/AdvisoryPage').then((m) => ({ default: m.AdvisoryPage }))
+);
 
 const VALID_ROUTES: RoutePath[] = ['/', '/academy', '/digital', '/talent', '/advisory'];
 
@@ -72,11 +81,19 @@ export default function App() {
       <Navbar currentRoute={route} onNavigate={navigate} />
 
       <main className="relative z-10 min-h-[75vh]">
-        {route === '/' && <HubPage onNavigate={navigate} />}
-        {route === '/academy' && <AcademyPage initialHash={hash} />}
-        {route === '/digital' && <DigitalPage initialHash={hash} onNavigate={navigate} />}
-        {route === '/talent' && <TalentPage onNavigate={navigate} />}
-        {route === '/advisory' && <AdvisoryPage onNavigate={navigate} />}
+        <Suspense
+          fallback={
+            <div className="mx-auto max-w-7xl px-4 py-20 text-center font-stat text-sm text-[#94A3B8]">
+              Loading ElevateX portal...
+            </div>
+          }
+        >
+          {route === '/' && <HubPage onNavigate={navigate} />}
+          {route === '/academy' && <AcademyPage initialHash={hash} />}
+          {route === '/digital' && <DigitalPage initialHash={hash} onNavigate={navigate} />}
+          {route === '/talent' && <TalentPage onNavigate={navigate} />}
+          {route === '/advisory' && <AdvisoryPage onNavigate={navigate} />}
+        </Suspense>
       </main>
 
       <Footer onNavigate={navigate} />
