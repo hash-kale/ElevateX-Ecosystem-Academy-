@@ -1,57 +1,318 @@
 import React, { useState } from 'react';
-import { ArrowRight, ArrowUpRight, Layers, RefreshCw } from 'lucide-react';
-import { FLYWHEEL_STAGES, PILLAR_CARDS, RoutePath } from '../data/elevatexData';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Briefcase,
+  Check,
+  Compass,
+  GraduationCap,
+  Layers,
+} from 'lucide-react';
+import {
+  ACADEMY_PLACEMENT_STATS,
+  ADVISORY_RETAINERS,
+  AGENCY_LOCAL_PACKAGES,
+  FLYWHEEL_STAGES,
+  HERO_COMMUNITY_AVATARS,
+  PILLAR_CARDS,
+  RoutePath,
+  TALENT_POD_TIERS,
+  TUITION_PLANS,
+} from '../data/elevatexData';
+import {
+  AvatarPortrait,
+  GlowCard,
+  HeroAvatarStack,
+  Reveal,
+  SectionBackdrop,
+} from '../components/MotionPrimitives';
 import { SuccessStoriesCarousel } from '../components/SuccessStoriesCarousel';
+import { Logo } from '../components/Logo';
 
 interface HubPageProps {
   onNavigate: (route: RoutePath, hash?: string) => void;
 }
 
+interface NodePosition {
+  top?: string;
+  bottom?: string;
+  left?: string;
+  right?: string;
+  translate: string;
+}
+
+type OfferingDivision = 'academy' | 'digital' | 'talent' | 'advisory';
+
+const NODE_POSITIONS: NodePosition[] = [
+  { top: '6%', left: '50%', translate: '-translate-x-1/2' },
+  { top: '50%', right: '4%', translate: '-translate-y-1/2' },
+  { bottom: '6%', left: '50%', translate: '-translate-x-1/2' },
+  { top: '50%', left: '4%', translate: '-translate-y-1/2' },
+];
+
+const PILLAR_ICONS: Record<
+  RoutePath,
+  React.ComponentType<{ className?: string; 'aria-hidden'?: React.AriaAttributes['aria-hidden'] }>
+> = {
+  '/': Layers,
+  '/academy': GraduationCap,
+  '/digital': Layers,
+  '/talent': Briefcase,
+  '/advisory': Compass,
+};
+
+const OFFERING_TABS: { key: OfferingDivision; label: string; route: RoutePath; cta: string }[] = [
+  { key: 'academy', label: 'Academy Tracks', route: '/academy', cta: 'View All Academy Plans' },
+  { key: 'digital', label: 'Digital Agency', route: '/digital', cta: 'Explore Agency Retainers' },
+  { key: 'talent', label: 'Talent & Pods', route: '/talent', cta: 'Request 48-Hr Shortlist' },
+  { key: 'advisory', label: 'CMO Advisory', route: '/advisory', cta: 'Book Discovery Call' },
+];
+
 export const HubPage: React.FC<HubPageProps> = ({ onNavigate }) => {
   const [activeStageIndex, setActiveStageIndex] = useState(0);
+  const [activeOffering, setActiveOffering] = useState<OfferingDivision>('academy');
   const activeStage = FLYWHEEL_STAGES[activeStageIndex];
+
+  const renderOfferingCards = () => {
+    if (activeOffering === 'academy') {
+      const plans = TUITION_PLANS.filter((p) =>
+        ['early-bird', 'bootcamp', 'b2b-corporate'].includes(p.id)
+      );
+      return plans.map((plan, idx) => (
+        <GlowCard
+          key={plan.id}
+          className={`flex h-full flex-col justify-between rounded-2xl p-8 ${
+            plan.featured ? 'glass-warm border-[#FF7A1A]/50' : idx === 2 ? 'glass-ice' : ''
+          }`}
+        >
+          <div className="relative z-10">
+            <p
+              className={`font-stat text-xs font-bold ${
+                plan.featured ? 'text-[#FF7A1A]' : 'text-[#2B7FFF]'
+              }`}
+            >
+              {plan.badge}
+            </p>
+            <h3 className="mt-2 text-2xl font-bold text-[#181A2A]">
+              {plan.name}
+            </h3>
+            <p className="mt-3 font-stat text-3xl font-extrabold text-[#181A2A]">
+              LKR {plan.basePriceLkr.toLocaleString('en-LK')}
+            </p>
+            <ul className="mt-5 space-y-2.5 border-t border-white/75 pt-5 text-sm text-[#475569]">
+              {plan.features.slice(0, 3).map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#FF7A1A]" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('/academy', 'enroll')}
+            className={`relative z-10 mt-8 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold ${
+              plan.featured ? 'btn-glass-orange text-white' : 'btn-glass-secondary text-[#2B7FFF]'
+            }`}
+          >
+            <span>Reserve Seat</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </GlowCard>
+      ));
+    }
+
+    if (activeOffering === 'digital') {
+      return AGENCY_LOCAL_PACKAGES.map((pkg, idx) => (
+        <GlowCard
+          key={pkg.id}
+          className={`flex h-full flex-col justify-between rounded-2xl p-8 ${
+            pkg.popular ? 'glass-warm border-[#FF7A1A]/50' : idx === 2 ? 'glass-ice' : ''
+          }`}
+        >
+          <div className="relative z-10">
+            <p
+              className={`font-stat text-xs font-bold ${
+                pkg.popular ? 'text-[#FF7A1A]' : 'text-[#2B7FFF]'
+              }`}
+            >
+              {pkg.popular ? 'Most Selected · Agency Pod' : 'Monthly Retainer'}
+            </p>
+            <h3 className="mt-2 text-2xl font-bold text-[#181A2A]">
+              {pkg.name}
+            </h3>
+            <p className="mt-3 font-stat text-3xl font-extrabold text-[#181A2A]">
+              {pkg.price}
+              <span className="text-sm font-normal text-[#475569]">{pkg.cadence}</span>
+            </p>
+            <ul className="mt-5 space-y-2.5 border-t border-white/75 pt-5 text-sm text-[#475569]">
+              {pkg.deliverables.slice(0, 3).map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#2B7FFF]" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('/digital', 'audit')}
+            className={`relative z-10 mt-8 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold ${
+              pkg.popular ? 'btn-glass-orange text-white' : 'btn-glass-secondary text-[#2B7FFF]'
+            }`}
+          >
+            <span>Request Loom Audit</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </GlowCard>
+      ));
+    }
+
+    if (activeOffering === 'talent') {
+      return TALENT_POD_TIERS.map((tier, idx) => (
+        <GlowCard
+          key={tier.id}
+          className={`flex h-full flex-col justify-between rounded-2xl p-8 ${
+            tier.featured ? 'glass-warm border-[#FF7A1A]/50' : idx === 2 ? 'glass-ice' : ''
+          }`}
+        >
+          <div className="relative z-10">
+            <p
+              className={`font-stat text-xs font-bold ${
+                tier.featured ? 'text-[#FF7A1A]' : 'text-[#2B7FFF]'
+              }`}
+            >
+              {tier.featured ? 'Most Popular Pod' : tier.commitment}
+            </p>
+            <h3 className="mt-2 text-2xl font-bold text-[#181A2A]">
+              {tier.name}
+            </h3>
+            <p className="mt-3 font-stat text-3xl font-extrabold text-[#181A2A]">
+              {tier.price}
+              <span className="text-sm font-normal text-[#475569]">{tier.cadence}</span>
+            </p>
+            <ul className="mt-5 space-y-2.5 border-t border-white/75 pt-5 text-sm text-[#475569]">
+              {tier.features.slice(0, 3).map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#2B7FFF]" aria-hidden="true" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <button
+            type="button"
+            onClick={() => onNavigate('/talent', 'talent-request')}
+            className={`relative z-10 mt-8 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold ${
+              tier.featured ? 'btn-glass-orange text-white' : 'btn-glass-secondary text-[#2B7FFF]'
+            }`}
+          >
+            <span>Select Pod</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </GlowCard>
+      ));
+    }
+
+    return ADVISORY_RETAINERS.map((tier, idx) => (
+      <GlowCard
+        key={tier.id}
+        className={`flex h-full flex-col justify-between rounded-2xl p-8 ${
+          tier.featured ? 'glass-warm border-[#FF7A1A]/50' : idx === 0 ? 'glass-ice' : ''
+        }`}
+      >
+        <div className="relative z-10">
+          <p
+            className={`font-stat text-xs font-bold ${
+              tier.featured ? 'text-[#FF7A1A]' : 'text-[#2B7FFF]'
+            }`}
+          >
+            {tier.featured ? 'Executive Leadership' : 'Advisory Retainer'}
+          </p>
+          <h3 className="mt-2 text-2xl font-bold text-[#181A2A]">
+            {tier.name}
+          </h3>
+          <p className="mt-3 font-stat text-3xl font-extrabold text-[#181A2A]">
+            {tier.price}
+            <span className="text-sm font-normal text-[#475569]">{tier.cadence}</span>
+          </p>
+          <ul className="mt-5 space-y-2.5 border-t border-white/75 pt-5 text-sm text-[#475569]">
+            {tier.deliverables.slice(0, 3).map((item) => (
+              <li key={item} className="flex items-start gap-2.5">
+                <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#FF7A1A]" aria-hidden="true" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <button
+          type="button"
+          onClick={() => onNavigate('/advisory', 'scheduler')}
+          className={`relative z-10 mt-8 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold ${
+            tier.featured ? 'btn-glass-orange text-white' : 'btn-glass-secondary text-[#2B7FFF]'
+          }`}
+        >
+          <span>Schedule Call</span>
+          <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </button>
+      </GlowCard>
+    ));
+  };
+
+  const activeTabMeta = OFFERING_TABS.find((t) => t.key === activeOffering)!;
 
   return (
     <div className="relative z-10">
-      {/* 1. HERO SECTION */}
-      <section className="pt-12 pb-16 sm:pt-16 sm:pb-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* Left Proposition */}
-            <div className="flex flex-col justify-center space-y-6 lg:col-span-6">
-              <div className="flex flex-wrap items-center gap-2.5 text-xs font-stat font-medium text-[#00E5FF]">
-                <span>LEARN. BUILD. SCALE.</span>
-                <span aria-hidden="true" className="text-white/30">·</span>
-                <span className="text-[#94A3B8]">elevatex.lk Ecosystem</span>
-                <span aria-hidden="true" className="text-white/30">·</span>
-                <span className="text-white">Batch 01 Admissions Open</span>
-              </div>
+      <section className="relative overflow-hidden py-16 lg:py-24">
+        <SectionBackdrop />
+        <div className="relative z-10 mx-auto max-w-6xl px-6">
+          <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12">
+            <Reveal className="space-y-7 lg:col-span-6">
+              <p className="font-stat text-xs font-bold tracking-wide text-[#2B7FFF]">
+                Learn · Build · Scale — Sri Lanka &amp; Global
+              </p>
 
               <h1
-                className="font-[Plus_Jakarta_Sans] text-4xl font-extrabold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-[56px]"
+                className="text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-[#181A2A] sm:text-5xl lg:text-[56px]"
                 style={{ textWrap: 'balance' }}
               >
-                Sri Lanka&apos;s AI-First Marketing &amp; Growth{' '}
-                <span className="bg-gradient-to-r from-[#00E5FF] to-[#0066FF] bg-clip-text text-transparent">
-                  Ecosystem.
+                Learn AI-First Marketing.{' '}
+                <span className="relative inline-block text-[#FF7A1A]">
+                  <span>Scale Real Brands.</span>
+                  <svg
+                    viewBox="0 0 280 14"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -bottom-1.5 left-0 h-3 w-full"
+                  >
+                    <path
+                      d="M3 10C68 3 164 2 277 9"
+                      stroke="url(#heroBrushAccent)"
+                      strokeWidth="4.5"
+                      strokeLinecap="round"
+                    />
+                    <defs>
+                      <linearGradient id="heroBrushAccent" x1="0" y1="0" x2="280" y2="0" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stopColor="#FFC233" />
+                        <stop offset="55%" stopColor="#FF7A1A" />
+                        <stop offset="100%" stopColor="#2B7FFF" />
+                      </linearGradient>
+                    </defs>
+                  </svg>
                 </span>
               </h1>
 
-              <p className="max-w-xl text-base leading-relaxed text-[#94A3B8] sm:text-lg">
-                ElevateX unites four integrated growth engines—
-                <strong className="font-semibold text-white">Academy</strong>,{' '}
-                <strong className="font-semibold text-white">Digital Agency</strong>,{' '}
-                <strong className="font-semibold text-white">IT Talent &amp; Remote Pods</strong>,
-                and <strong className="font-semibold text-white">Fractional CMO Advisory</strong>
-                —into a single self-feeding career and revenue flywheel.
+              <p className="max-w-xl text-base leading-[1.7] text-[#475569] sm:text-lg">
+                One practical studio uniting live-budget marketing labs, paid 3-person agency pods,
+                vetted IT talent, and Fractional CMO advisory.
               </p>
 
-              {/* Dual Hero CTAs */}
-              <div className="flex flex-col items-stretch gap-3.5 pt-2 sm:flex-row sm:items-center">
+              <div className="flex flex-col items-stretch gap-4 pt-1 sm:flex-row sm:items-center">
                 <button
                   type="button"
                   onClick={() => onNavigate('/academy')}
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl bg-[#0066FF] px-6 py-3.5 font-[Plus_Jakarta_Sans] text-sm font-bold text-white whitespace-nowrap shrink-0 royal-glow transition hover:bg-[#1a75ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]"
+                  className="btn-glass-orange inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl px-6 py-3.5 text-sm font-bold text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7A1A]"
                 >
                   <span>Explore Academy</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -60,240 +321,405 @@ export const HubPage: React.FC<HubPageProps> = ({ onNavigate }) => {
                 <button
                   type="button"
                   onClick={() => onNavigate('/digital', 'audit')}
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl border border-white/15 bg-[#0B162C] px-6 py-3.5 font-[Plus_Jakarta_Sans] text-sm font-bold text-white whitespace-nowrap shrink-0 transition hover:border-[#00E5FF]/50 hover:text-[#00E5FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]"
+                  className="btn-glass-secondary inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl px-6 py-3.5 text-sm font-bold text-[#2B7FFF] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2B7FFF]"
                 >
-                  <span>Book a Growth Audit</span>
-                  <ArrowUpRight className="h-4 w-4 text-[#00E5FF]" aria-hidden="true" />
+                  <span>Book Growth Audit</span>
+                  <ArrowUpRight className="h-4 w-4 text-[#2B7FFF]" aria-hidden="true" />
                 </button>
               </div>
-            </div>
 
-            {/* Right Interactive Self-Feeding Flywheel Visual */}
-            <div className="lg:col-span-6">
-              <div className="glass-surface cyan-ring flex h-full flex-col justify-between rounded-2xl p-6 sm:p-8">
-                <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-4">
-                  <div>
-                    <p className="font-stat text-xs font-bold text-[#00E5FF]">
-                      Interactive Architecture
-                    </p>
-                    <h2 className="font-[Plus_Jakarta_Sans] text-xl font-bold text-white">
-                      The Self-Feeding Flywheel
-                    </h2>
-                  </div>
-                  <RefreshCw className="h-5 w-5 text-[#00E5FF]" aria-hidden="true" />
+              <HeroAvatarStack avatars={HERO_COMMUNITY_AVATARS} />
+            </Reveal>
+
+            <Reveal delayMs={100} className="lg:col-span-6">
+              <div className="glass-surface cyan-ring relative overflow-hidden rounded-3xl p-8">
+                <div className="mb-5 flex items-center justify-between gap-4 border-b border-white/80 pb-4 font-stat text-xs">
+                  <span className="font-bold text-[#181A2A]">
+                    01–04 · Self-Feeding Studio Flywheel
+                  </span>
+                  <span className="text-[#2B7FFF]">Select stage</span>
                 </div>
 
-                {/* 4-Node Flywheel Visual Selector */}
-                <div className="my-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="relative mx-auto h-[310px] w-full max-w-[390px] sm:h-[330px]">
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-1/2 top-1/2 h-60 w-60 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-tr from-[#FFC233]/30 via-[#FF7A1A]/20 to-[#60A5FA]/30 blur-2xl"
+                  />
+
+                  <svg
+                    viewBox="0 0 360 320"
+                    fill="none"
+                    xmlns="http://www.w3.org/2000/svg"
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 h-full w-full"
+                  >
+                    <defs>
+                      <linearGradient id="flywheelPathGrad" x1="40" y1="20" x2="320" y2="300">
+                        <stop offset="0%" stopColor="#FFC233" />
+                        <stop offset="50%" stopColor="#FF7A1A" />
+                        <stop offset="100%" stopColor="#2B7FFF" />
+                      </linearGradient>
+                    </defs>
+                    <circle
+                      cx="180"
+                      cy="160"
+                      r="106"
+                      stroke="rgba(255,255,255,0.85)"
+                      strokeWidth="2.5"
+                    />
+                    <circle
+                      cx="180"
+                      cy="160"
+                      r="106"
+                      stroke="url(#flywheelPathGrad)"
+                      strokeWidth="2.5"
+                      strokeDasharray="16 10"
+                      className="animate-orbit-dash"
+                      strokeOpacity="0.88"
+                    />
+                    <circle
+                      cx="180"
+                      cy="160"
+                      r="106"
+                      stroke="#FF7A1A"
+                      strokeWidth="4.5"
+                      strokeLinecap="round"
+                      strokeDasharray="166 500"
+                      strokeDashoffset={-activeStageIndex * 166 + 40}
+                      className="transition-all duration-300"
+                    />
+                  </svg>
+
+                  <div className="glass-nav absolute left-1/2 top-1/2 w-[166px] -translate-x-1/2 -translate-y-1/2 rounded-2xl p-3.5 text-center">
+                    <div className="mx-auto mb-1 flex justify-center">
+                      <Logo idSuffix="flywheel-mark" variant="mark" size="sm" className="!h-6 !w-6" />
+                    </div>
+                    <p className="font-stat text-[11px] font-bold text-[#FF7A1A]">
+                      Stage {activeStage.step}
+                    </p>
+                    <p className="mt-0.5 text-sm font-bold text-[#181A2A]">
+                      {activeStage.shortTitle}
+                    </p>
+                    <p className="mt-1 font-stat text-[11px] leading-snug text-[#475569]">
+                      {activeStage.metric}
+                    </p>
+                  </div>
+
                   {FLYWHEEL_STAGES.map((stage, idx) => {
                     const isSelected = idx === activeStageIndex;
+                    const pos = NODE_POSITIONS[idx];
+                    const posStyle: React.CSSProperties = {
+                      top: pos.top,
+                      bottom: pos.bottom,
+                      left: pos.left,
+                      right: pos.right,
+                    };
+
                     return (
                       <button
                         key={stage.id}
                         type="button"
                         onClick={() => setActiveStageIndex(idx)}
-                        className={`flex flex-col items-start rounded-xl border p-4 text-left transition ${
-                          isSelected
-                            ? 'border-[#00E5FF] bg-[#040B1A] shadow-[0_0_24px_-8px_rgba(0,229,255,0.4)]'
-                            : 'border-white/10 bg-[#040B1A]/60 hover:border-white/25'
-                        }`}
+                        onMouseEnter={() => setActiveStageIndex(idx)}
+                        aria-pressed={isSelected}
+                        style={posStyle}
+                        className={`group absolute ${pos.translate} flex flex-col items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF7A1A]`}
                       >
-                        <div className="flex w-full items-center justify-between gap-2">
-                          <span
-                            className={`font-stat text-xs font-bold ${
-                              isSelected ? 'text-[#00E5FF]' : 'text-[#94A3B8]'
-                            }`}
-                          >
-                            Stage {stage.step}
-                          </span>
-                          <span className="font-stat text-[11px] text-[#94A3B8]">
-                            {stage.subbrand}
-                          </span>
+                        <div
+                          className={`relative rounded-full transition-transform duration-200 ${
+                            isSelected ? 'scale-110' : 'opacity-90 hover:scale-105 hover:opacity-100'
+                          }`}
+                        >
+                          <AvatarPortrait
+                            src={stage.avatarUrl}
+                            alt={stage.avatarAlt}
+                            name={stage.shortTitle}
+                            sizeClass="h-14 w-14 sm:h-16 sm:w-16"
+                            variant={idx % 2 === 0 ? 'orange' : 'blue'}
+                            loading="eager"
+                          />
                         </div>
-                        <p className="mt-1.5 font-[Plus_Jakarta_Sans] text-sm font-bold text-white">
-                          {stage.title}
-                        </p>
+                        <span
+                          className={`mt-1.5 rounded-lg px-2.5 py-0.5 font-stat text-[11px] font-bold whitespace-nowrap transition ${
+                            isSelected
+                              ? 'btn-glass-orange text-white'
+                              : 'glass-nav text-[#475569] group-hover:text-[#181A2A]'
+                          }`}
+                        >
+                          {stage.shortTitle}
+                        </span>
                       </button>
                     );
                   })}
                 </div>
 
-                {/* Active Flywheel Stage Detail Readout */}
-                <div className="rounded-xl border border-white/10 bg-[#040B1A]/90 p-5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-stat text-xs font-bold text-[#00E5FF]">
-                      {activeStage.step}. {activeStage.title}
-                    </span>
-                    <span className="font-stat text-xs font-bold text-white">
-                      {activeStage.metric}
-                    </span>
-                  </div>
-                  <p className="mt-2 text-sm leading-relaxed text-[#94A3B8]">
-                    {activeStage.summary}
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/80 pt-5">
+                  <p className="max-w-xs text-sm font-medium text-[#475569]">
+                    {activeStage.tooltipOutcome}
                   </p>
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3 text-xs">
-                    <div className="flex items-center gap-2 text-[#94A3B8]">
-                      <span>{activeStage.inputLabel}</span>
-                      <span aria-hidden="true" className="text-[#00E5FF]">→</span>
-                      <span className="font-medium text-white">{activeStage.outputLabel}</span>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => onNavigate(activeStage.route)}
-                      className="inline-flex items-center gap-1 font-[Plus_Jakarta_Sans] font-bold text-[#00E5FF] whitespace-nowrap hover:underline"
-                    >
-                      <span>Open {activeStage.route}</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    onClick={() => onNavigate(activeStage.route)}
+                    className="inline-flex items-center gap-1.5 text-sm font-bold text-[#2B7FFF] whitespace-nowrap hover:underline"
+                  >
+                    <span>Open {activeStage.shortTitle}</span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
                 </div>
               </div>
-            </div>
-          </div>
-
-          {/* Full-Width 4-Column Proof Strip */}
-          <div className="mt-12 grid grid-cols-2 gap-4 border-t border-white/10 pt-8 sm:grid-cols-4">
-            <div>
-              <p className="font-stat text-2xl font-bold text-white sm:text-3xl">0% Exams</p>
-              <p className="mt-1 text-xs sm:text-sm text-[#94A3B8]">
-                100% live campaign execution
-              </p>
-            </div>
-            <div>
-              <p className="font-stat text-2xl font-bold text-[#00E5FF] sm:text-3xl">LKR 8,000</p>
-              <p className="mt-1 text-xs sm:text-sm text-[#94A3B8]">
-                Academy-funded ad budget / student
-              </p>
-            </div>
-            <div>
-              <p className="font-stat text-2xl font-bold text-white sm:text-3xl">48 Hours</p>
-              <p className="mt-1 text-xs sm:text-sm text-[#94A3B8]">
-                Vetted AI marketer placement
-              </p>
-            </div>
-            <div>
-              <p className="font-stat text-2xl font-bold text-white sm:text-3xl">50%–65%</p>
-              <p className="mt-1 text-xs sm:text-sm text-[#94A3B8]">
-                Cost savings on USD Remote Pods
-              </p>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* 2. PILLAR ROUTING CARDS */}
-      <section className="border-t border-white/10 bg-[#081226]/55 py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
-            <div className="max-w-2xl">
-              <div className="flex items-center gap-2 text-xs font-stat font-bold text-[#00E5FF]">
-                <Layers className="h-4 w-4" aria-hidden="true" />
-                <span>Four Specialized Portals</span>
-              </div>
-              <h2
-                className="mt-2 font-[Plus_Jakarta_Sans] text-3xl font-extrabold text-white sm:text-4xl"
-                style={{ textWrap: 'balance' }}
-              >
-                Choose Your Entry Point Into ElevateX
-              </h2>
-            </div>
-            <p className="max-w-md text-sm text-[#94A3B8]">
-              Whether you are launching an AI-first marketing career, scaling a Sri Lankan SME, or
-              hiring a remote growth pod, select your dedicated path below.
-            </p>
-          </div>
-
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {PILLAR_CARDS.map((card) => (
-              <div
-                key={card.route}
-                className="glass-surface glass-surface-interactive flex flex-col justify-between rounded-2xl p-6 sm:p-8"
-              >
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#94A3B8]">
-                    <span className="font-stat font-bold text-[#00E5FF]">
-                      {card.index}. {card.domain}
-                    </span>
-                    <span>{card.audience}</span>
-                  </div>
-
-                  <h3 className="mt-3 font-[Plus_Jakarta_Sans] text-2xl font-bold text-white">
-                    {card.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#94A3B8] sm:text-base">
-                    {card.description}
-                  </p>
-
-                  <ul className="mt-5 space-y-2 border-t border-white/10 pt-4 text-sm text-slate-200">
-                    {card.highlights.map((item) => (
-                      <li key={item} className="flex items-center gap-2.5">
-                        <span className="h-1.5 w-1.5 rounded-full bg-[#00E5FF]" aria-hidden="true" />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="mt-6 pt-2">
-                  <button
-                    type="button"
-                    onClick={() => onNavigate(card.route)}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-xl bg-[#0066FF] px-5 py-2.5 font-[Plus_Jakarta_Sans] text-sm font-bold text-white whitespace-nowrap transition hover:bg-[#1a75ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]"
-                  >
-                    <span>{card.ctaLabel}</span>
-                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                  </button>
-                </div>
+      <section className="border-t border-white/80 py-14">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="glass-surface grid grid-cols-1 divide-y divide-white/80 rounded-2xl sm:grid-cols-2 sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+            {ACADEMY_PLACEMENT_STATS.map((stat, idx) => (
+              <div key={stat.label} className="p-8">
+                <p
+                  className={`font-stat text-3xl font-extrabold tabular-nums ${
+                    idx === 0
+                      ? 'text-[#FF7A1A]'
+                      : idx === 1
+                        ? 'text-[#2B7FFF]'
+                        : idx === 2
+                          ? 'text-[#E86508]'
+                          : 'text-[#181A2A]'
+                  }`}
+                >
+                  {stat.value}
+                </p>
+                <p className="mt-2 text-sm font-bold text-[#181A2A]">
+                  {stat.label}
+                </p>
+                <p className="mt-1 text-xs text-[#475569]">{stat.detail}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 3. HOW THE ECOSYSTEM COMPOUNDS VALUE */}
-      <section className="border-t border-white/10 py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-            <div className="space-y-3">
-              <p className="font-stat text-xs font-bold text-[#00E5FF]">For Students &amp; Talent</p>
-              <h3 className="font-[Plus_Jakarta_Sans] text-xl font-bold text-white">
-                Graduate With Live Ad Spend, Not Paper Certificates
-              </h3>
-              <p className="text-sm leading-relaxed text-[#94A3B8]">
-                Every Academy cohort runs live campaigns on Meta and Google using our funded lab
-                budgets, creating verifiable Looker Studio metrics before interviews.
+      <section className="border-t border-white/80 bg-white/20 py-20 backdrop-blur-[2px] lg:py-28">
+        <div className="mx-auto max-w-6xl px-6">
+          <Reveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div className="max-w-xl">
+              <p className="font-stat text-xs font-bold tracking-wide text-[#2B7FFF]">
+                Four Specialized Divisions
               </p>
+              <h2
+                className="mt-2 text-3xl font-extrabold text-[#181A2A] sm:text-4xl"
+                style={{ textWrap: 'balance' }}
+              >
+                Built as One <span className="text-[#2B7FFF]">Connected Ecosystem</span>
+              </h2>
             </div>
+            <p className="max-w-md text-base leading-relaxed text-[#475569]">
+              Every Academy lab feeds live campaign talent straight into Agency retainers and global
+              IT hiring pipelines.
+            </p>
+          </Reveal>
 
-            <div className="space-y-3">
-              <p className="font-stat text-xs font-bold text-[#00E5FF]">For Local SMEs</p>
-              <h3 className="font-[Plus_Jakarta_Sans] text-xl font-bold text-white">
-                Stop Boosting Posts. Build Measurable Pipelines.
-              </h3>
-              <p className="text-sm leading-relaxed text-[#94A3B8]">
-                ElevateX Digital deploys 3-person Creative, Media Buying, and Tracking pods overseen
-                by senior strategists—starting from LKR 35,000/mo.
-              </p>
-            </div>
+          <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12">
+            {PILLAR_CARDS.map((card, idx) => {
+              const Icon = PILLAR_ICONS[card.route] || Layers;
+              const isWarm = idx % 2 === 0;
+              const colSpanClass =
+                idx === 0 || idx === 3 ? 'lg:col-span-7' : 'lg:col-span-5';
 
-            <div className="space-y-3">
-              <p className="font-stat text-xs font-bold text-[#00E5FF]">
-                For Global B2B &amp; IT Firms
-              </p>
-              <h3 className="font-[Plus_Jakarta_Sans] text-xl font-bold text-white">
-                AI-Trained Pods With Continuous Zero-Cost Upskilling
-              </h3>
-              <p className="text-sm leading-relaxed text-[#94A3B8]">
-                Placed talent and USD Remote Growth Pods stay plugged into ElevateX Academy
-                updates—meaning your team learns Meta CAPI, GEO, and AI tools at zero extra cost.
-              </p>
-            </div>
+              return (
+                <Reveal key={card.route} delayMs={idx * 80} className={colSpanClass}>
+                  <GlowCard
+                    className={`flex h-full flex-col justify-between rounded-2xl p-8 lg:p-10 ${
+                      idx === 0 ? 'glass-warm' : idx === 1 || idx === 3 ? 'glass-ice' : ''
+                    }`}
+                  >
+                    <div className="relative z-10">
+                      <div className="flex items-center justify-between gap-4">
+                        <p className="font-stat text-xs font-bold text-[#2B7FFF]">
+                          {card.index} · {card.domain}
+                        </p>
+                        <div
+                          className={`flex h-10 w-10 items-center justify-center rounded-xl border border-white/80 shadow-xs ${
+                            isWarm
+                              ? 'bg-[#FFF7ED]/85 text-[#FF7A1A]'
+                              : 'bg-[#EFF6FF]/85 text-[#2B7FFF]'
+                          }`}
+                        >
+                          <Icon className="h-5 w-5" aria-hidden="true" />
+                        </div>
+                      </div>
+
+                      <div className="mt-4">
+                        <h3 className="text-2xl font-bold text-[#181A2A]">
+                          {card.title}
+                        </h3>
+                        <p className="mt-2 max-w-md text-base leading-relaxed text-[#475569]">
+                          {card.audience}
+                        </p>
+                      </div>
+
+                      {idx === 1 && (
+                        <div className="mt-6 space-y-2 border-t border-white/75 pt-5">
+                          <div className="flex items-center justify-between font-stat text-xs">
+                            <span className="font-semibold text-[#181A2A]">Pod Channel Allocation</span>
+                            <span className="text-[#FF7A1A]">3.8x Avg. ROAS</span>
+                          </div>
+                          <div className="flex h-2 w-full overflow-hidden rounded-full bg-white/70">
+                            <div className="w-[45%] bg-[#FF7A1A]" />
+                            <div className="w-[35%] bg-[#2B7FFF]" />
+                            <div className="w-[20%] bg-[#FFC233]" />
+                          </div>
+                          <div className="flex items-center gap-4 font-stat text-[11px] text-[#475569]">
+                            <span>Meta 45%</span>
+                            <span>Google 35%</span>
+                            <span>TikTok 20%</span>
+                          </div>
+                        </div>
+                      )}
+
+                      <ul className="mt-6 space-y-2.5 border-t border-white/75 pt-5 text-sm text-[#475569]">
+                        {card.highlights.slice(0, 3).map((item) => (
+                          <li key={item} className="flex items-center gap-2.5">
+                            <Check
+                              className={`h-4 w-4 shrink-0 ${
+                                isWarm ? 'text-[#FF7A1A]' : 'text-[#2B7FFF]'
+                              }`}
+                              aria-hidden="true"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    <div className="relative z-10 mt-8">
+                      <button
+                        type="button"
+                        onClick={() => onNavigate(card.route)}
+                        className="btn-glass-orange inline-flex min-h-[44px] items-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-white whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7A1A]"
+                      >
+                        <span>{card.ctaLabel}</span>
+                        <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      </button>
+                    </div>
+                  </GlowCard>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 4. STUDENT PLACEMENT & ALUMNI AGENCY WINS CAROUSEL */}
+      <section className="border-t border-white/80 py-20 lg:py-28">
+        <div className="mx-auto max-w-6xl px-6">
+          <Reveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div className="max-w-xl">
+              <p className="font-stat text-xs font-bold tracking-wide text-[#2B7FFF]">
+                Transparent Programs &amp; Retainers
+              </p>
+              <h2
+                className="mt-2 text-3xl font-extrabold text-[#181A2A] sm:text-4xl"
+                style={{ textWrap: 'balance' }}
+              >
+                Core Services &amp; <span className="text-[#FF7A1A]">Offerings</span>
+              </h2>
+            </div>
+
+            <div
+              role="tablist"
+              aria-label="Browse offerings by division"
+              className="glass-surface inline-flex flex-wrap items-center gap-1 rounded-xl p-1"
+            >
+              {OFFERING_TABS.map((tab) => {
+                const isActive = activeOffering === tab.key;
+                return (
+                  <button
+                    key={tab.key}
+                    type="button"
+                    role="tab"
+                    aria-selected={isActive}
+                    onClick={() => setActiveOffering(tab.key)}
+                    className={`min-h-[38px] rounded-lg px-3.5 py-1.5 text-xs font-bold whitespace-nowrap shrink-0 transition ${
+                      isActive
+                        ? 'btn-glass-orange text-white'
+                        : 'text-[#475569] hover:text-[#181A2A]'
+                    }`}
+                  >
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+          </Reveal>
+
+          <div
+            className={`mt-10 grid grid-cols-1 gap-8 ${
+              activeOffering === 'advisory' ? 'md:grid-cols-2' : 'lg:grid-cols-3'
+            }`}
+          >
+            {renderOfferingCards()}
+          </div>
+
+          <div className="mt-8 flex justify-end">
+            <button
+              type="button"
+              onClick={() => onNavigate(activeTabMeta.route)}
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#2B7FFF] hover:underline"
+            >
+              <span>{activeTabMeta.cta}</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      </section>
+
       <SuccessStoriesCarousel onNavigate={onNavigate} />
+
+      <section className="relative overflow-hidden border-t border-white/80 py-20 lg:py-28">
+        <SectionBackdrop />
+        <div className="relative z-10 mx-auto max-w-5xl px-6">
+          <div className="glass-warm cyan-ring rounded-3xl p-8 text-center sm:p-14">
+            <div className="mb-5 flex justify-center">
+              <Logo idSuffix="hub-cta" tone="light" size="lg" />
+            </div>
+            <p className="font-stat text-xs font-bold tracking-wide text-[#2B7FFF]">
+              Batch 01 Admissions · Growth Audits
+            </p>
+            <h2
+              className="mx-auto mt-3 max-w-2xl text-3xl font-extrabold text-[#181A2A] sm:text-4xl lg:text-5xl"
+              style={{ textWrap: 'balance' }}
+            >
+              Launch Your Career or Scale Your Brand With{' '}
+              <span className="text-[#FF7A1A]">ElevateX</span>
+            </h2>
+            <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#475569]">
+              Join Batch 01 with Academy-funded live ad budgets or book a free 3-minute Loom audit
+              for your business.
+            </p>
+
+            <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
+              <button
+                type="button"
+                onClick={() => onNavigate('/academy', 'enroll')}
+                className="btn-glass-orange inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl px-7 py-3.5 text-sm font-bold text-white whitespace-nowrap"
+              >
+                <span>Reserve Batch 01 Seat</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => onNavigate('/digital', 'audit')}
+                className="btn-glass-secondary inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl px-7 py-3.5 text-sm font-bold text-[#2B7FFF] whitespace-nowrap"
+              >
+                <span>Request Free Loom Audit</span>
+                <ArrowUpRight className="h-4 w-4 text-[#2B7FFF]" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 };

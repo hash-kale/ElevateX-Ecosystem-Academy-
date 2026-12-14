@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, MessageCircle, Globe } from 'lucide-react';
+import { Globe, Mail, MessageCircle } from 'lucide-react';
 import { RoutePath } from '../data/elevatexData';
 import { WHATSAPP_DISPLAY, buildWhatsAppUrl } from '../lib/integrations';
 import { trackEvent } from '../lib/analytics';
@@ -16,37 +16,36 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   };
 
   return (
-    <footer className="relative z-10 border-t border-white/10 bg-[#040B1A] py-14">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 border-b border-white/10 pb-10 md:grid-cols-12">
+    <footer className="relative z-10 border-t border-white/85 bg-white/45 py-16 text-[#475569] backdrop-blur-xl">
+      <div className="mx-auto max-w-6xl px-6">
+        <div className="glass-surface grid grid-cols-1 gap-10 rounded-3xl p-8 md:grid-cols-12 md:p-10">
           <div className="space-y-4 md:col-span-5">
             <a
               href="/"
               onClick={(e) => handleRoute(e, '/')}
-              className="inline-flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00E5FF]"
+              className="inline-flex items-center focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF7A1A]"
             >
-              <Logo idSuffix="footer" />
+              <Logo idSuffix="footer" tone="light" size="lg" />
             </a>
-            <p className="font-stat text-xs font-bold tracking-[0.26em] text-[#00E5FF]">
-              LEARN. BUILD. SCALE.
+            <p className="font-stat text-xs font-bold tracking-[0.2em] text-[#FF7A1A]">
+              Learn · Build · Scale
             </p>
-            <p className="max-w-md text-sm leading-relaxed text-[#94A3B8]">
-              Sri Lanka&apos;s AI-first digital marketing and tech growth ecosystem uniting practical
-              training, performance agency pods, vetted IT talent placement, and Fractional CMO
-              advisory.
+            <p className="max-w-sm text-sm leading-relaxed text-[#475569]">
+              Sri Lanka&apos;s AI-first digital marketing academy, agency, IT talent network, and
+              advisory ecosystem.
             </p>
           </div>
 
           <div className="md:col-span-3">
-            <h3 className="font-[Plus_Jakarta_Sans] text-sm font-bold text-white">
+            <h3 className="text-base font-bold text-[#181A2A]">
               Ecosystem Portals
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-[#94A3B8]">
+            <ul className="mt-4 space-y-2.5 text-sm text-[#475569]">
               <li>
                 <a
                   href="/"
                   onClick={(e) => handleRoute(e, '/')}
-                  className="hover:text-[#00E5FF] transition-colors"
+                  className="transition-colors hover:text-[#FF7A1A]"
                 >
                   elevatex.lk — Ecosystem Hub
                 </a>
@@ -55,7 +54,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a
                   href="/academy"
                   onClick={(e) => handleRoute(e, '/academy')}
-                  className="hover:text-[#00E5FF] transition-colors"
+                  className="transition-colors hover:text-[#FF7A1A]"
                 >
                   /academy — Flagship Diploma
                 </a>
@@ -64,7 +63,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a
                   href="/digital"
                   onClick={(e) => handleRoute(e, '/digital')}
-                  className="hover:text-[#00E5FF] transition-colors"
+                  className="transition-colors hover:text-[#FF7A1A]"
                 >
                   /digital — Performance Agency
                 </a>
@@ -73,7 +72,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a
                   href="/talent"
                   onClick={(e) => handleRoute(e, '/talent')}
-                  className="hover:text-[#00E5FF] transition-colors"
+                  className="transition-colors hover:text-[#FF7A1A]"
                 >
                   /talent — Remote Growth Pods
                 </a>
@@ -82,7 +81,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a
                   href="/advisory"
                   onClick={(e) => handleRoute(e, '/advisory')}
-                  className="hover:text-[#00E5FF] transition-colors"
+                  className="transition-colors hover:text-[#FF7A1A]"
                 >
                   /advisory — Fractional CMO
                 </a>
@@ -91,41 +90,46 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </div>
 
           <div className="md:col-span-4">
-            <h3 className="font-[Plus_Jakarta_Sans] text-sm font-bold text-white">
+            <h3 className="text-base font-bold text-[#181A2A]">
               Admissions &amp; Growth Desk
             </h3>
-            <ul className="mt-4 space-y-3 text-sm text-[#94A3B8]">
+            <ul className="mt-4 space-y-3 text-sm text-[#475569]">
               <li>
                 <a
                   href={buildWhatsAppUrl(undefined, '/')}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackEvent('WhatsApp_Click', { source: 'footer' })}
-                  className="inline-flex items-center gap-2.5 hover:text-[#00E5FF] transition-colors"
+                  className="inline-flex items-center gap-2.5 transition-colors hover:text-[#FF7A1A]"
                 >
-                  <MessageCircle className="h-4 w-4 text-emerald-400" aria-hidden="true" />
-                  <span className="font-stat">{WHATSAPP_DISPLAY}</span>
+                  <MessageCircle className="h-4 w-4 text-[#FF7A1A]" aria-hidden="true" />
+                  <span className="font-stat font-semibold text-[#181A2A]">
+                    {WHATSAPP_DISPLAY}
+                  </span>
                 </a>
               </li>
               <li>
                 <a
                   href="mailto:admissions@elevatex.lk"
-                  className="inline-flex items-center gap-2.5 hover:text-[#00E5FF] transition-colors"
+                  className="inline-flex items-center gap-2.5 transition-colors hover:text-[#FF7A1A]"
                 >
-                  <Mail className="h-4 w-4 text-[#00E5FF]" aria-hidden="true" />
+                  <Mail className="h-4 w-4 text-[#FF7A1A]" aria-hidden="true" />
                   <span>admissions@elevatex.lk</span>
                 </a>
               </li>
               <li className="inline-flex items-center gap-2.5">
-                <Globe className="h-4 w-4 text-[#0066FF]" aria-hidden="true" />
+                <Globe className="h-4 w-4 text-[#2B7FFF]" aria-hidden="true" />
                 <span>Colombo, Sri Lanka · Global Remote Delivery</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="flex flex-col items-start justify-between gap-3 pt-6 text-xs text-[#94A3B8] sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} ElevateX Holdings (Pvt) Ltd · elevatex.lk</p>
+        <div className="flex flex-col items-start justify-between gap-3 pt-6 text-xs text-[#475569] sm:flex-row sm:items-center">
+          <p className="inline-flex items-center gap-2">
+            <Logo idSuffix="footer-mark" variant="mark" size="sm" className="!h-4 !w-4" />
+            <span>© {new Date().getFullYear()} ElevateX Holdings (Pvt) Ltd · elevatex.lk</span>
+          </p>
           <p className="font-stat">Academy · Digital Agency · Talent · Advisory</p>
         </div>
       </div>

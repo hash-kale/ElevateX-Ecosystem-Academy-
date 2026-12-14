@@ -1,6 +1,22 @@
-import React, { useEffect, useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
-import { RoutePath, SUCCESS_STORIES, StoryCategory } from '../data/elevatexData';
+import React, { useCallback, useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import {
+  ArrowRight,
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  ExternalLink,
+  Pause,
+  Play,
+  X,
+} from 'lucide-react';
+import {
+  RoutePath,
+  SUCCESS_STORIES,
+  StoryCategory,
+  SuccessStory,
+} from '../data/elevatexData';
+import { AvatarPortrait, GlowCard, Reveal } from './MotionPrimitives';
 
 interface SuccessStoriesCarouselProps {
   onNavigate?: (route: RoutePath, hash?: string) => void;
@@ -10,15 +26,34 @@ interface SuccessStoriesCarouselProps {
 
 type FilterKey = 'all' | StoryCategory;
 
+const AUTO_PLAY_INTERVAL_MS = 5500;
+
+const slideVariants = {
+  enter: (dir: number) => ({
+    opacity: 0,
+    x: dir >= 0 ? 40 : -40,
+  }),
+  center: {
+    opacity: 1,
+    x: 0,
+  },
+  exit: (dir: number) => ({
+    opacity: 0,
+    x: dir >= 0 ? -40 : 40,
+  }),
+};
+
 export const SuccessStoriesCarousel: React.FC<SuccessStoriesCarouselProps> = ({
   onNavigate,
-  title = 'Student Placements & Alumni Agency Wins',
-  subtitle = 'Verified outcomes from Academy graduates placed in IT firms, USD Remote Pods, and 3-person ElevateX Digital client pods.',
+  title = 'Alumni Placements & Agency Wins',
+  subtitle = 'Verified outcomes from graduates placed in IT firms and agency pods.',
 }) => {
   const [filter, setFilter] = useState<FilterKey>('all');
   const [activeIndex, setActiveIndex] = useState(0);
-  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const [direction, setDirection] = useState(1);
   const [isPausedByHover, setIsPausedByHover] = useState(false);
+  const [isUserPaused, setIsUserPaused] = useState(false);
+  const [portfolioStory, setPortfolioStory] = useState<SuccessStory | null>(null);
 
   const filteredStories =
     filter === 'all'
@@ -26,13 +61,16 @@ export const SuccessStoriesCarousel: React.FC<SuccessStoriesCarouselProps> = ({
       : SUCCESS_STORIES.filter((story) => story.category === filter);
 
   const totalStories = filteredStories.length;
+  const isAutoPlaying =
+    !isPausedByHover && !isUserPaused && !portfolioStory && totalStories > 1;
 
   useEffect(() => {
+    setDirection(1);
     setActiveIndex(0);
   }, [filter]);
 
   useEffect(() => {
-    if (!isAutoPlaying || isPausedByHover || totalStories <= 1) return;
+    if (!isAutoPlaying) return;
     if (
       typeof window !== 'undefined' &&
       window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -41,248 +79,340 @@ export const SuccessStoriesCarousel: React.FC<SuccessStoriesCarouselProps> = ({
     }
 
     const timer = window.setInterval(() => {
+      setDirection(1);
       setActiveIndex((prev) => (prev + 1) % totalStories);
-    }, 5500);
+    }, AUTO_PLAY_INTERVAL_MS);
 
     return () => window.clearInterval(timer);
-  }, [isAutoPlaying, isPausedByHover, totalStories]);
+  }, [isAutoPlaying, totalStories]);
 
-  const handlePrev = () => {
+  const handlePrev = useCallback(() => {
+    setDirection(-1);
     setActiveIndex((prev) => (prev - 1 + totalStories) % totalStories);
-  };
+  }, [totalStories]);
 
-  const handleNext = () => {
+  const handleNext = useCallback(() => {
+    setDirection(1);
     setActiveIndex((prev) => (prev + 1) % totalStories);
+  }, [totalStories]);
+
+  const handleSelectDot = (idx: number) => {
+    setDirection(idx >= activeIndex ? 1 : -1);
+    setActiveIndex(idx);
   };
 
-  // Compute the 3 visible stories cleanly in circular order so desktop always displays a full 3-card row
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
+    if (e.key === 'ArrowLeft') {
+      handlePrev();
+    } else if (e.key === 'ArrowRight') {
+      handleNext();
+    }
+  };
+
   const visibleCount = Math.min(3, totalStories);
   const visibleStories = Array.from({ length: visibleCount }, (_, offset) => {
     return filteredStories[(activeIndex + offset) % totalStories];
   });
 
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'ArrowLeft') {
-      e.preventDefault();
-      handlePrev();
-    } else if (e.key === 'ArrowRight') {
-      e.preventDefault();
-      handleNext();
-    }
-  };
-
   return (
     <section
-      aria-label="Student placement success stories and alumni agency wins"
-      onKeyDown={handleKeyDown}
+      aria-label="Alumni placements and agency wins"
       onMouseEnter={() => setIsPausedByHover(true)}
       onMouseLeave={() => setIsPausedByHover(false)}
-      className="relative overflow-hidden border-t border-white/10 bg-[#040B1A] py-16 sm:py-20"
+      onKeyDown={handleKeyDown}
+      className="relative overflow-hidden border-t border-white/80 bg-white/25 py-20 backdrop-blur-[2px] lg:py-28"
     >
-      {/* Subtle Ambient Glow Backdrop */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 top-1/2 h-[340px] w-[680px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-[#0066FF]/12 via-[#00E5FF]/10 to-[#0066FF]/12 blur-[120px]"
-      />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Header & Interactive Controls */}
-        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <p className="font-stat text-xs font-bold text-[#00E5FF]">
-              Proven Flywheel Outcomes
+      <div className="relative z-10 mx-auto max-w-6xl px-6">
+        <Reveal className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div className="max-w-xl">
+            <p className="font-stat text-xs font-bold tracking-wide text-[#2B7FFF]">
+              Verified Alumni &amp; Agency Outcomes
             </p>
             <h2
-              className="mt-1.5 font-[Plus_Jakarta_Sans] text-3xl font-extrabold text-white sm:text-4xl"
+              className="mt-2 text-3xl font-extrabold text-[#181A2A] sm:text-4xl"
               style={{ textWrap: 'balance' }}
             >
               {title}
             </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#94A3B8] sm:text-base">
+            <p className="mt-3 text-base leading-relaxed text-[#475569]">
               {subtitle}
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            {/* Category Filter Segmented Control */}
             <div
               role="group"
-              aria-label="Filter success stories"
-              className="inline-flex items-center gap-1 rounded-xl border border-white/10 bg-[#0B162C] p-1"
+              aria-label="Filter stories"
+              className="glass-surface inline-flex items-center gap-1 rounded-xl p-1"
             >
               {(
                 [
-                  { key: 'all', label: 'All Stories' },
-                  { key: 'placement', label: 'IT Placements' },
+                  { key: 'all', label: 'All' },
+                  { key: 'placement', label: 'Placements' },
                   { key: 'agency', label: 'Agency Wins' },
                 ] as { key: FilterKey; label: string }[]
-              ).map((tab) => {
-                const active = filter === tab.key;
-                return (
-                  <button
-                    key={tab.key}
-                    type="button"
-                    onClick={() => setFilter(tab.key)}
-                    className={`min-h-[38px] rounded-lg px-3.5 py-1.5 font-[Plus_Jakarta_Sans] text-xs font-bold whitespace-nowrap shrink-0 transition ${
-                      active
-                        ? 'bg-[#0066FF] text-white'
-                        : 'text-[#94A3B8] hover:text-white'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                );
-              })}
+              ).map((tab) => (
+                <button
+                  key={tab.key}
+                  type="button"
+                  onClick={() => setFilter(tab.key)}
+                  className={`min-h-[38px] rounded-lg px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition ${
+                    filter === tab.key
+                      ? 'btn-glass-orange text-white'
+                      : 'text-[#475569] hover:text-[#181A2A]'
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              ))}
             </div>
 
-            {/* Carousel Step & Auto-Play Controls */}
             <div className="flex items-center gap-2">
               <button
                 type="button"
-                aria-label={isAutoPlaying ? 'Pause story carousel' : 'Play story carousel'}
-                onClick={() => setIsAutoPlaying((prev) => !prev)}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-[#0B162C] text-[#94A3B8] transition hover:border-[#00E5FF]/60 hover:text-[#00E5FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]"
+                aria-label={isUserPaused ? 'Resume auto-play' : 'Pause auto-play'}
+                onClick={() => setIsUserPaused((prev) => !prev)}
+                className="glass-surface inline-flex h-11 w-11 items-center justify-center rounded-xl text-[#2B7FFF] transition hover:border-[#2B7FFF]/50"
               >
-                {isAutoPlaying ? (
-                  <Pause className="h-4 w-4" aria-hidden="true" />
-                ) : (
+                {isUserPaused ? (
                   <Play className="h-4 w-4" aria-hidden="true" />
+                ) : (
+                  <Pause className="h-4 w-4" aria-hidden="true" />
                 )}
               </button>
-
               <button
                 type="button"
-                aria-label="Previous success story"
+                aria-label="Previous story"
                 onClick={handlePrev}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-[#0B162C] text-white transition hover:border-[#00E5FF]/60 hover:text-[#00E5FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]"
+                className="glass-surface inline-flex h-11 w-11 items-center justify-center rounded-xl text-[#181A2A] transition hover:border-[#FF7A1A]/50 hover:text-[#FF7A1A]"
               >
                 <ChevronLeft className="h-5 w-5" aria-hidden="true" />
               </button>
-
               <button
                 type="button"
-                aria-label="Next success story"
+                aria-label="Next story"
                 onClick={handleNext}
-                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-[#0B162C] text-white transition hover:border-[#00E5FF]/60 hover:text-[#00E5FF] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]"
+                className="glass-surface inline-flex h-11 w-11 items-center justify-center rounded-xl text-[#181A2A] transition hover:border-[#FF7A1A]/50 hover:text-[#FF7A1A]"
               >
                 <ChevronRight className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
           </div>
-        </div>
+        </Reveal>
 
-        {/* Glowing Gradient Cards Track */}
-        <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {visibleStories.map((story, idx) => {
-            const isSpotlight = idx === 0;
-            const responsiveVisibility =
-              idx === 1 ? 'hidden md:block' : idx === 2 ? 'hidden lg:block' : 'block';
+        <div className="mt-12 overflow-hidden py-1">
+          <AnimatePresence mode="wait" custom={direction} initial={false}>
+            <motion.div
+              key={`${filter}-${activeIndex}`}
+              custom={direction}
+              variants={slideVariants}
+              initial="enter"
+              animate="center"
+              exit="exit"
+              transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
+              className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
+            >
+              {visibleStories.map((story, idx) => {
+                const isSpotlight = idx === 0;
+                const responsiveVisibility =
+                  idx === 1 ? 'hidden md:block' : idx === 2 ? 'hidden lg:block' : 'block';
 
-            return (
-              <div
-                key={`${story.id}-${activeIndex}`}
-                className={`${responsiveVisibility} group relative rounded-2xl p-[1px] transition duration-200 ${
-                  isSpotlight
-                    ? 'bg-gradient-to-br from-[#00E5FF]/70 via-[#0066FF]/55 to-[#00E5FF]/20 shadow-[0_0_38px_-10px_rgba(0,229,255,0.45)]'
-                    : 'bg-gradient-to-br from-[#0066FF]/35 via-white/12 to-[#00E5FF]/25 hover:from-[#00E5FF]/60 hover:to-[#0066FF]/50 hover:shadow-[0_0_32px_-10px_rgba(0,102,255,0.45)]'
-                }`}
-              >
-                {/* Inner Dark Slate Surface with Subtle Gradient Sheen */}
-                <article className="relative flex h-full flex-col justify-between rounded-[15px] bg-gradient-to-b from-[#0E1D3B] via-[#0B162C] to-[#081226] p-6 sm:p-7">
-                  <div>
-                    {/* Unboxed Metadata Row */}
-                    <div className="flex flex-wrap items-center gap-2 text-xs font-stat">
-                      <span
-                        className={
-                          story.category === 'agency'
-                            ? 'font-bold text-[#00E5FF]'
-                            : 'font-bold text-sky-400'
-                        }
+                return (
+                  <div
+                    key={story.id}
+                    className={`${responsiveVisibility} group relative`}
+                  >
+                    <div
+                      className={`glowing-gradient-frame h-full shadow-sm transition-all duration-300 hover:shadow-md ${
+                        isSpotlight
+                          ? 'glowing-gradient-frame-active'
+                          : 'opacity-95 hover:opacity-100'
+                      }`}
+                    >
+                      <GlowCard
+                        className={`relative z-10 flex h-full flex-col justify-between rounded-[15px] border-0 p-8 ${
+                          idx === 1 ? 'glass-ice' : 'glass-surface'
+                        }`}
                       >
-                        {story.categoryLabel}
-                      </span>
-                      <span aria-hidden="true" className="text-white/25">
-                        ·
-                      </span>
-                      <span className="text-[#94A3B8]">{story.cohort}</span>
-                    </div>
+                        <div className="relative z-10">
+                          <div className="flex items-center gap-2 font-stat text-xs font-semibold text-[#2B7FFF]">
+                            <span>{story.categoryLabel}</span>
+                            <span aria-hidden="true" className="text-[#94A3B8]">·</span>
+                            <span className="text-[#FF7A1A]">{story.metricContext}</span>
+                          </div>
 
-                    {/* Hero Quantified Outcome */}
-                    <div className="mt-4">
-                      <p className="font-stat text-3xl font-bold tracking-tight text-white sm:text-4xl">
-                        <span className="bg-gradient-to-r from-white via-[#00E5FF] to-[#0066FF] bg-clip-text text-transparent">
-                          {story.headlineMetric}
-                        </span>
-                      </p>
-                      <p className="mt-1 text-xs font-medium text-[#00E5FF]">
-                        {story.metricContext}
-                      </p>
-                    </div>
+                          <p className="mt-4 font-stat text-3xl font-extrabold text-[#181A2A] sm:text-4xl">
+                            {story.headlineMetric}
+                          </p>
 
-                    {/* Concrete Before -> Outcome Narrative */}
-                    <div className="mt-5 space-y-2.5 border-t border-white/10 pt-4 text-sm leading-relaxed">
-                      <p className="text-xs text-[#94A3B8]">
-                        <span className="font-semibold text-slate-300">Before:</span>{' '}
-                        {story.beforeState}
-                      </p>
-                      <p className="text-slate-200">{story.outcomeSummary}</p>
+                          <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-[#475569]">
+                            {story.outcomeSummary}
+                          </p>
+                        </div>
+
+                        <div className="relative z-10 mt-6 border-t border-white/75 pt-5">
+                          <div className="flex items-center gap-3.5">
+                            <AvatarPortrait
+                              src={story.avatarUrl}
+                              alt={`${story.name} — ${story.roleAndCompany}`}
+                              name={story.name}
+                              sizeClass="h-12 w-12"
+                              variant={idx % 2 === 0 ? 'orange' : 'blue'}
+                            />
+                            <div className="min-w-0">
+                              <p className="truncate text-base font-bold text-[#181A2A]">
+                                {story.name}
+                              </p>
+                              <p className="truncate text-xs text-[#475569]">
+                                {story.roleAndCompany}
+                              </p>
+                            </div>
+                          </div>
+
+                          <button
+                            type="button"
+                            onClick={() => setPortfolioStory(story)}
+                            className="mt-5 inline-flex items-center gap-1.5 font-stat text-xs font-bold text-[#2B7FFF] hover:underline"
+                          >
+                            <span>{story.notionLabel}</span>
+                            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                          </button>
+                        </div>
+                      </GlowCard>
                     </div>
                   </div>
-
-                  {/* Attributable Graduate / Pod Lead Footer */}
-                  <div className="mt-6 border-t border-white/10 pt-4">
-                    <p className="font-[Plus_Jakarta_Sans] text-base font-bold text-white">
-                      {story.name}
-                    </p>
-                    <p className="mt-0.5 text-xs text-[#94A3B8]">{story.roleAndCompany}</p>
-                    <p className="mt-2 font-stat text-[11px] font-medium text-[#00E5FF]/90">
-                      {story.stack}
-                    </p>
-                  </div>
-                </article>
-              </div>
-            );
-          })}
+                );
+              })}
+            </motion.div>
+          </AnimatePresence>
         </div>
 
-        {/* Bottom Progress Indicators & Direct CTA */}
-        <div className="mt-8 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-6 sm:flex-row">
-          <div className="flex items-center gap-2" role="tablist" aria-label="Story slide selector">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-2.5" role="tablist" aria-label="Slide selector">
             {filteredStories.map((story, idx) => {
-              const active = idx === activeIndex;
+              const isActive = idx === activeIndex;
               return (
                 <button
                   key={story.id}
                   type="button"
                   role="tab"
-                  aria-selected={active}
-                  aria-label={`Show story ${idx + 1}: ${story.name}`}
-                  onClick={() => setActiveIndex(idx)}
-                  className={`h-2 rounded-full transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF] ${
-                    active
-                      ? 'w-8 bg-gradient-to-r from-[#00E5FF] to-[#0066FF]'
-                      : 'w-2.5 bg-white/20 hover:bg-white/40'
+                  aria-selected={isActive}
+                  aria-label={`Story ${idx + 1}: ${story.name}`}
+                  onClick={() => handleSelectDot(idx)}
+                  className={`relative h-2 overflow-hidden rounded-full transition-all ${
+                    isActive ? 'w-12 bg-white/75' : 'w-2.5 bg-white/70 hover:bg-[#94A3B8]'
                   }`}
-                />
+                >
+                  {isActive && (
+                    <span
+                      key={`prog-${activeIndex}-${isAutoPlaying}`}
+                      className={`absolute inset-0 rounded-full bg-gradient-to-r from-[#FF7A1A] to-[#FFC233] ${
+                        isAutoPlaying ? 'carousel-progress-fill' : ''
+                      }`}
+                    />
+                  )}
+                </button>
               );
             })}
-            <span className="ml-2 font-stat text-xs text-[#94A3B8]">
-              {activeIndex + 1} / {totalStories}
-            </span>
           </div>
 
           {onNavigate && (
             <button
               type="button"
               onClick={() => onNavigate('/academy', 'enroll')}
-              className="inline-flex min-h-[42px] items-center gap-2 font-[Plus_Jakarta_Sans] text-sm font-bold text-[#00E5FF] whitespace-nowrap transition hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00E5FF]"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#FF7A1A] whitespace-nowrap hover:text-[#E86508]"
             >
-              <span>Join Batch 01 to Build Your Case Study</span>
+              <span>Join Batch 01</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           )}
         </div>
       </div>
+
+      {portfolioStory && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="notion-portfolio-title"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#181A2A]/25 p-4 backdrop-blur-md"
+        >
+          <div className="glass-nav w-full max-w-lg rounded-3xl p-8">
+            <div className="flex items-start justify-between gap-4 border-b border-white/75 pb-4">
+              <div className="flex items-center gap-3.5">
+                <AvatarPortrait
+                  src={portfolioStory.avatarUrl}
+                  alt={portfolioStory.name}
+                  name={portfolioStory.name}
+                  sizeClass="h-14 w-14"
+                  variant="orange"
+                />
+                <div>
+                  <p className="font-stat text-xs font-bold text-[#2B7FFF]">
+                    Verified Notion Portfolio
+                  </p>
+                  <h3
+                    id="notion-portfolio-title"
+                    className="text-xl font-bold text-[#181A2A]"
+                  >
+                    {portfolioStory.name}
+                  </h3>
+                  <p className="text-xs text-[#475569]">{portfolioStory.roleAndCompany}</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                aria-label="Close portfolio preview"
+                onClick={() => setPortfolioStory(null)}
+                className="rounded-lg p-1.5 text-[#475569] hover:bg-white/60 hover:text-[#181A2A]"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="mt-5 space-y-4">
+              <p className="text-sm leading-relaxed text-[#475569]">
+                {portfolioStory.outcomeSummary}
+              </p>
+              <ul className="space-y-2 text-sm text-[#181A2A]">
+                {portfolioStory.verifiedArtifacts.map((artifact) => (
+                  <li
+                    key={artifact}
+                    className="flex items-center gap-2.5 rounded-xl border border-white/80 bg-white/65 px-3.5 py-2.5"
+                  >
+                    <Check className="h-4 w-4 shrink-0 text-[#FF7A1A]" aria-hidden="true" />
+                    <span>{artifact}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+              <button
+                type="button"
+                onClick={() => {
+                  setPortfolioStory(null);
+                  if (onNavigate) {
+                    onNavigate('/academy', 'enroll');
+                  } else {
+                    document.getElementById('enroll')?.scrollIntoView({ behavior: 'smooth' });
+                  }
+                }}
+                className="btn-glass-orange inline-flex min-h-[44px] flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold text-white"
+              >
+                <span>Reserve Batch 01 Seat</span>
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button
+                type="button"
+                onClick={() => setPortfolioStory(null)}
+                className="btn-glass-secondary min-h-[44px] rounded-xl px-4 py-2.5 text-xs font-bold text-[#475569] hover:text-[#181A2A]"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

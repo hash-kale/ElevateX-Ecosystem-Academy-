@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Menu, X, ArrowRight } from 'lucide-react';
+import { ArrowRight, Menu, X } from 'lucide-react';
 import { RoutePath } from '../data/elevatexData';
 import { Logo } from './Logo';
 
@@ -8,12 +8,18 @@ interface NavbarProps {
   onNavigate: (route: RoutePath, hash?: string) => void;
 }
 
-const NAV_ITEMS: { label: string; route: RoutePath }[] = [
-  { label: 'Hub', route: '/' },
+interface NavItem {
+  label: string;
+  route: RoutePath;
+  hash?: string;
+}
+
+const NAV_ITEMS: NavItem[] = [
   { label: 'Academy', route: '/academy' },
-  { label: 'Digital', route: '/digital' },
+  { label: 'Agency', route: '/digital' },
   { label: 'Talent', route: '/talent' },
   { label: 'Advisory', route: '/advisory' },
+  { label: 'Pricing', route: '/academy', hash: 'tuition' },
 ];
 
 export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
@@ -25,101 +31,98 @@ export const Navbar: React.FC<NavbarProps> = ({ currentRoute, onNavigate }) => {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#040B1A]/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-8 px-4 py-3 sm:px-6 lg:px-8">
-        {/* Zone 1: Brand Wordmark (36px height) */}
+    <header className="sticky top-3 z-50 px-4 sm:px-6">
+      <div className="glass-nav mx-auto flex max-w-6xl items-center justify-between gap-8 rounded-2xl px-5 py-3">
         <a
           href="/"
           onClick={(e) => {
             e.preventDefault();
             handleLinkClick('/');
           }}
-          className="inline-flex items-center whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00E5FF]"
+          className="inline-flex items-center whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF7A1A]"
         >
-          <Logo idSuffix="nav" />
+          <Logo idSuffix="nav" tone="light" />
         </a>
 
-        {/* Zone 2: 5 Single-Line Navigation Links */}
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
+        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8">
           {NAV_ITEMS.map((item) => {
-            const isActive = currentRoute === item.route;
+            const isActive =
+              item.label === 'Pricing' ? false : currentRoute === item.route;
+
             return (
               <a
-                key={item.route}
-                href={item.route}
+                key={item.label}
+                href={item.hash ? `${item.route}#${item.hash}` : item.route}
                 onClick={(e) => {
                   e.preventDefault();
-                  handleLinkClick(item.route);
+                  handleLinkClick(item.route, item.hash);
                 }}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative py-1 text-sm font-medium whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00E5FF] ${
+                className={`group relative py-1.5 text-sm font-semibold whitespace-nowrap shrink-0 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FF7A1A] ${
                   isActive
-                    ? 'text-[#00E5FF]'
-                    : 'text-[#94A3B8] hover:text-white'
+                    ? 'text-[#FF7A1A]'
+                    : 'text-[#181A2A]/80 hover:text-[#181A2A]'
                 }`}
               >
-                {item.label}
-                {isActive && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-[13px] h-[2px] bg-[#00E5FF]"
-                  />
-                )}
+                <span>{item.label}</span>
+                <span
+                  aria-hidden="true"
+                  className={`absolute inset-x-0 -bottom-0.5 h-[2px] rounded-full bg-gradient-to-r from-[#FF7A1A] via-[#FFC233] to-[#2B7FFF] transition-transform duration-200 origin-left ${
+                    isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                  }`}
+                />
               </a>
             );
           })}
         </nav>
 
-        {/* Zone 3: 1 Primary CTA Action + Mobile Menu Trigger */}
         <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
             onClick={() => handleLinkClick('/academy', 'enroll')}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#0066FF] px-4 py-2.5 font-[Plus_Jakarta_Sans] text-xs sm:text-sm font-bold text-white whitespace-nowrap shrink-0 royal-glow transition hover:bg-[#1a75ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]"
+            className="btn-glass-orange inline-flex min-h-[42px] items-center justify-center gap-2 rounded-xl px-5 py-2.5 text-sm font-bold text-white whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7A1A]"
           >
-            <span>Reserve Seat</span>
-            <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>Apply Now</span>
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
 
           <button
             type="button"
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#0B162C] text-white md:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]"
+            className="glass-surface inline-flex h-10 w-10 items-center justify-center rounded-xl text-[#181A2A] md:hidden focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FF7A1A]"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Drawer */}
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="border-t border-white/10 bg-[#081226] px-4 py-4 md:hidden"
+          className="glass-nav mx-auto mt-2 max-w-6xl rounded-2xl px-4 py-3 md:hidden"
         >
           <div className="flex flex-col gap-1">
             {NAV_ITEMS.map((item) => {
-              const isActive = currentRoute === item.route;
+              const isActive =
+                item.label === 'Pricing' ? false : currentRoute === item.route;
               return (
                 <a
-                  key={item.route}
-                  href={item.route}
+                  key={item.label}
+                  href={item.hash ? `${item.route}#${item.hash}` : item.route}
                   onClick={(e) => {
                     e.preventDefault();
-                    handleLinkClick(item.route);
+                    handleLinkClick(item.route, item.hash);
                   }}
-                  className={`flex min-h-[44px] items-center justify-between rounded-lg px-3 text-sm font-semibold transition-colors ${
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`flex min-h-[44px] items-center rounded-xl px-3.5 text-base font-semibold transition-colors ${
                     isActive
-                      ? 'bg-[#0066FF]/15 text-[#00E5FF]'
-                      : 'text-[#94A3B8] hover:bg-white/5 hover:text-white'
+                      ? 'bg-[#EFF6FF]/90 text-[#2B7FFF]'
+                      : 'text-[#475569] hover:bg-white/60 hover:text-[#181A2A]'
                   }`}
                 >
-                  <span>{item.label}</span>
-                  <span className="font-stat text-xs text-[#94A3B8]">
-                    {item.route === '/' ? 'elevatex.lk' : item.route}
-                  </span>
+                  {item.label}
                 </a>
               );
             })}

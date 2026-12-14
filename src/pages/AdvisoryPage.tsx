@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { ArrowRight, Calendar, Check, Clock, Compass, ExternalLink } from 'lucide-react';
-import { ADVISORY_RETAINERS, RoutePath } from '../data/elevatexData';
+import { ArrowRight, Calendar, Check, Clock, ExternalLink } from 'lucide-react';
+import { ADVISORY_RETAINERS, AVATAR_ASSETS, RoutePath } from '../data/elevatexData';
+import { AvatarPortrait, GlowCard, Reveal, SectionBackdrop } from '../components/MotionPrimitives';
 import { trackEvent } from '../lib/analytics';
 import {
   INTEGRATION_ENDPOINTS,
@@ -24,8 +25,20 @@ const DISCOVERY_SLOTS = [
   '11:30 AM IST (LKT)',
   '02:30 PM IST (LKT)',
   '04:30 PM IST (LKT)',
-  '07:00 PM IST (US/UK Overlap)',
 ];
+
+const SHORT_RETAINER_BULLETS: Record<string, string[]> = {
+  'adv-growth': [
+    'Bi-weekly 60-min CMO strategy reviews',
+    'Ad account and funnel teardown audits',
+    'Monthly budget and testing roadmap',
+  ],
+  'adv-scale': [
+    'Weekly 60-min leadership growth sprints',
+    'Agency and internal team governance',
+    'Marketing hiring scorecards and KPIs',
+  ],
+};
 
 export const AdvisoryPage: React.FC<AdvisoryPageProps> = ({ onNavigate }) => {
   const [selectedRetainer, setSelectedRetainer] = useState(ADVISORY_RETAINERS[1].name);
@@ -67,191 +80,167 @@ export const AdvisoryPage: React.FC<AdvisoryPageProps> = ({ onNavigate }) => {
 
   return (
     <div className="relative z-10">
-      {/* 1. ADVISORY HERO */}
-      <section className="pt-12 pb-16 sm:pt-16 sm:pb-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
-            <div className="flex flex-col justify-center space-y-6 lg:col-span-7">
-              <div className="flex flex-wrap items-center gap-2.5 text-xs font-stat font-medium text-[#00E5FF]">
-                <span>advisory.elevatex.lk</span>
-                <span aria-hidden="true" className="text-white/30">·</span>
-                <span className="text-white">Fractional CMO Advisory</span>
-                <span aria-hidden="true" className="text-white/30">·</span>
-                <span className="text-[#94A3B8]">LKR 45,000–75,000 / mo</span>
-              </div>
+      <section className="relative overflow-hidden py-16 lg:py-24">
+        <SectionBackdrop />
+        <div className="relative z-10 mx-auto max-w-6xl px-6">
+          <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12">
+            <Reveal className="space-y-7 lg:col-span-7">
+              <p className="font-stat text-xs font-bold tracking-wide text-[#2B7FFF]">
+                ElevateX Fractional CMO Advisory · Executive Growth
+              </p>
 
               <h1
-                className="font-[Plus_Jakarta_Sans] text-4xl font-extrabold leading-[1.06] tracking-tight text-white sm:text-6xl"
+                className="text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-[#181A2A] sm:text-5xl lg:text-6xl"
                 style={{ textWrap: 'balance' }}
               >
-                Senior Growth Strategy Without{' '}
-                <span className="bg-gradient-to-r from-[#00E5FF] to-[#0066FF] bg-clip-text text-transparent">
-                  Executive Overhead.
-                </span>
+                Senior Growth Strategy.{' '}
+                <span className="text-[#FF7A1A]">Zero Executive Overhead.</span>
               </h1>
 
-              <p className="max-w-2xl text-base leading-relaxed text-[#94A3B8] sm:text-lg">
-                Many Sri Lankan SMEs and fast-growing startups have junior coordinators or external
-                agencies executing tasks without a revenue roadmap. An ElevateX{' '}
-                <strong className="font-semibold text-white">Fractional CMO</strong> installs
-                channel governance, funnel economics, and hiring clarity on flexible monthly
+              <p className="max-w-xl text-base leading-[1.7] text-[#475569] sm:text-lg">
+                Install funnel economics, agency governance, and hiring clarity on flexible monthly
                 retainers.
               </p>
 
-              <div className="flex flex-col items-stretch gap-3.5 pt-2 sm:flex-row sm:items-center">
+              <div className="flex flex-col items-stretch gap-4 pt-1 sm:flex-row sm:items-center">
                 <button
                   type="button"
                   onClick={() =>
                     document.getElementById('scheduler')?.scrollIntoView({ behavior: 'smooth' })
                   }
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl bg-[#0066FF] px-6 py-3.5 font-[Plus_Jakarta_Sans] text-sm font-bold text-white whitespace-nowrap shrink-0 royal-glow transition hover:bg-[#1a75ff]"
+                  className="btn-glass-orange inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl px-6 py-3.5 text-sm font-bold text-white whitespace-nowrap shrink-0"
                 >
-                  <span>Schedule Discovery Call</span>
+                  <span>Book Discovery Call</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
 
                 <button
                   type="button"
                   onClick={() => onNavigate('/talent')}
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#0B162C] px-6 py-3.5 font-[Plus_Jakarta_Sans] text-sm font-bold text-white whitespace-nowrap shrink-0 transition hover:border-[#00E5FF]/50 hover:text-[#00E5FF]"
+                  className="btn-glass-secondary inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold text-[#2B7FFF] whitespace-nowrap shrink-0"
                 >
-                  <span>Pair With a Remote Growth Pod</span>
+                  <span>Pair With Remote Pod</span>
                 </button>
               </div>
-            </div>
+            </Reveal>
 
-            <div className="lg:col-span-5">
-              <div className="glass-surface cyan-ring flex h-full flex-col justify-between rounded-2xl p-6 sm:p-8">
-                <div>
-                  <div className="flex items-center gap-2 font-stat text-xs font-bold text-[#00E5FF]">
-                    <Compass className="h-4 w-4" aria-hidden="true" />
-                    <span>Fractional CMO Mandate</span>
-                  </div>
-                  <h2 className="mt-1 font-[Plus_Jakarta_Sans] text-xl font-bold text-white">
-                    What Changes in Your First 30 Days
-                  </h2>
-
-                  <div className="mt-6 space-y-4">
-                    <div className="rounded-xl border border-white/10 bg-[#040B1A] p-4">
-                      <p className="font-stat text-xs font-bold text-[#00E5FF]">
-                        01. Funnel &amp; Unit Economics Teardown
-                      </p>
-                      <p className="mt-1 text-sm text-slate-200">
-                        Audit CAC, LTV, conversion bottlenecks, and wasted ad spend across Meta,
-                        Google, and CRM follow-up.
-                      </p>
-                    </div>
-                    <div className="rounded-xl border border-white/10 bg-[#040B1A] p-4">
-                      <p className="font-stat text-xs font-bold text-[#00E5FF]">
-                        02. Agency &amp; Team Accountability
-                      </p>
-                      <p className="mt-1 text-sm text-slate-200">
-                        Clear weekly sprint KPIs, creative briefs, and technical oversight over your
-                        internal staff or external vendors.
-                      </p>
-                    </div>
-                    <div className="rounded-xl border border-white/10 bg-[#040B1A] p-4">
-                      <p className="font-stat text-xs font-bold text-[#00E5FF]">
-                        03. Corporate B2B Training Alignment
-                      </p>
-                      <p className="mt-1 text-sm text-slate-200">
-                        Seamless sponsorship into ElevateX Academy&apos;s 8-week &ldquo;Work &amp;
-                        Learn&rdquo; track to upskill your own marketing staff.
-                      </p>
-                    </div>
-                  </div>
+            <Reveal delayMs={120} className="lg:col-span-5">
+              <div className="glass-ice cyan-ring rounded-3xl p-8 text-center">
+                <div className="mx-auto flex justify-center">
+                  <AvatarPortrait
+                    src={AVATAR_ASSETS.cmoAdvisor}
+                    alt="ElevateX Fractional CMO and Advisory Lead"
+                    name="Fractional CMO"
+                    sizeClass="h-32 w-32"
+                    variant="blue"
+                    loading="eager"
+                  />
                 </div>
+                <h2 className="mt-6 text-2xl font-extrabold text-[#181A2A]">
+                  30-Day Revenue Clarity
+                </h2>
+                <p className="mx-auto mt-2 max-w-xs text-base leading-relaxed text-[#475569]">
+                  Audit CAC, align your marketing team, and install weekly growth KPIs.
+                </p>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* 2. FRACTIONAL CMO RETAINERS */}
-      <section className="border-t border-white/10 bg-[#081226]/55 py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl">
-            <p className="font-stat text-xs font-bold text-[#00E5FF]">
-              Senior Strategy Retainers
+      <section className="border-t border-white/80 bg-white/20 py-20 backdrop-blur-[2px] lg:py-28">
+        <div className="mx-auto max-w-6xl px-6">
+          <div className="max-w-xl">
+            <p className="font-stat text-xs font-bold tracking-wide text-[#2B7FFF]">
+              Monthly Retainers
             </p>
-            <h2 className="mt-1 font-[Plus_Jakarta_Sans] text-3xl font-extrabold text-white sm:text-4xl">
-              Advisory Tiers (LKR 45,000–75,000/mo)
+            <h2
+              className="mt-2 text-3xl font-extrabold text-[#181A2A] sm:text-4xl"
+              style={{ textWrap: 'balance' }}
+            >
+              Fractional CMO <span className="text-[#2B7FFF]">Tiers</span>
             </h2>
           </div>
 
-          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {ADVISORY_RETAINERS.map((tier) => (
-              <div
-                key={tier.id}
-                className={`glass-surface flex flex-col justify-between rounded-2xl p-6 sm:p-8 ${
-                  tier.featured ? 'cyan-ring border-[#00E5FF]' : ''
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 font-stat text-xs">
-                    <span className="font-bold text-[#00E5FF]">
-                      {tier.featured ? 'Recommended Leadership' : 'Advisory Retainer'}
-                    </span>
-                    <span className="text-[#94A3B8]">Month-to-Month</span>
-                  </div>
+          <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2">
+            {ADVISORY_RETAINERS.map((tier, idx) => {
+              const bullets = SHORT_RETAINER_BULLETS[tier.id] || tier.deliverables.slice(0, 3);
+              return (
+                <Reveal key={tier.id} delayMs={idx * 100}>
+                  <GlowCard
+                    className={`flex h-full flex-col justify-between rounded-2xl p-8 ${
+                      tier.featured ? 'glass-warm border-[#FF7A1A]/55' : 'glass-ice'
+                    }`}
+                  >
+                    <div className="relative z-10">
+                      <p
+                        className={`font-stat text-xs font-bold ${
+                          tier.featured ? 'text-[#FF7A1A]' : 'text-[#2B7FFF]'
+                        }`}
+                      >
+                        {tier.featured ? 'Recommended Tier' : 'Advisory Retainer'}
+                      </p>
 
-                  <h3 className="mt-2 font-[Plus_Jakarta_Sans] text-2xl font-bold text-white">
-                    {tier.name}
-                  </h3>
+                      <h3 className="mt-2 text-2xl font-bold text-[#181A2A]">
+                        {tier.name}
+                      </h3>
 
-                  <div className="mt-3 flex items-baseline gap-1">
-                    <span className="font-stat text-3xl font-bold text-white sm:text-4xl">
-                      {tier.price}
-                    </span>
-                    <span className="font-stat text-sm text-[#94A3B8]">{tier.cadence}</span>
-                  </div>
+                      <div className="mt-4 flex items-baseline gap-1">
+                        <span className="font-stat text-4xl font-extrabold text-[#181A2A]">
+                          {tier.price}
+                        </span>
+                        <span className="font-stat text-sm text-[#475569]">{tier.cadence}</span>
+                      </div>
 
-                  <p className="mt-2 text-sm text-[#94A3B8]">{tier.scope}</p>
+                      <ul className="mt-6 space-y-3 border-t border-white/75 pt-5 text-sm text-[#475569]">
+                        {bullets.map((item) => (
+                          <li key={item} className="flex items-start gap-2.5">
+                            <Check
+                              className="mt-0.5 h-4 w-4 shrink-0 text-[#FF7A1A]"
+                              aria-hidden="true"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
 
-                  <ul className="mt-5 space-y-2.5 border-t border-white/10 pt-5 text-sm text-slate-200">
-                    {tier.deliverables.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5">
-                        <Check
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#00E5FF]"
-                          aria-hidden="true"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSelectedRetainer(tier.name);
-                    document.getElementById('scheduler')?.scrollIntoView({ behavior: 'smooth' });
-                  }}
-                  className={`mt-6 min-h-[44px] w-full rounded-xl px-4 py-3 font-[Plus_Jakarta_Sans] text-sm font-bold whitespace-nowrap transition ${
-                    tier.featured
-                      ? 'bg-[#00E5FF] text-[#040B1A] hover:bg-cyan-300'
-                      : 'bg-[#0066FF] text-white hover:bg-[#1a75ff]'
-                  }`}
-                >
-                  Book Discovery Call for {tier.name}
-                </button>
-              </div>
-            ))}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSelectedRetainer(tier.name);
+                        document.getElementById('scheduler')?.scrollIntoView({ behavior: 'smooth' });
+                      }}
+                      className={`relative z-10 mt-8 min-h-[44px] w-full rounded-xl px-4 py-3 text-sm font-bold whitespace-nowrap transition ${
+                        tier.featured
+                          ? 'btn-glass-orange text-white'
+                          : 'btn-glass-secondary text-[#2B7FFF]'
+                      }`}
+                    >
+                      Book Discovery Call
+                    </button>
+                  </GlowCard>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 3. EMBEDDED CAL.COM DISCOVERY CALL SCHEDULER */}
-      <section id="scheduler" className="border-t border-white/10 py-16 sm:py-24">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <section id="scheduler" className="relative overflow-hidden border-t border-white/80 py-20 lg:py-28">
+        <SectionBackdrop />
+        <div className="relative z-10 mx-auto max-w-5xl px-6">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <div className="flex items-center gap-2 font-stat text-xs font-bold text-[#00E5FF]">
-                <Calendar className="h-4 w-4" aria-hidden="true" />
-                <span>Cal.com Discovery Scheduler</span>
+            <div className="max-w-xl">
+              <div className="inline-flex items-center gap-2 font-stat text-xs font-bold tracking-wide text-[#2B7FFF]">
+                <Calendar className="h-3.5 w-3.5" aria-hidden="true" />
+                <span>Discovery Scheduler</span>
               </div>
-              <h2 className="mt-1 font-[Plus_Jakarta_Sans] text-3xl font-extrabold text-white sm:text-4xl">
-                Book Your 30-Minute CMO Discovery Call
+              <h2
+                className="mt-2 text-3xl font-extrabold text-[#181A2A] sm:text-4xl"
+                style={{ textWrap: 'balance' }}
+              >
+                Book a <span className="text-[#FF7A1A]">30-Minute CMO Call</span>
               </h2>
             </div>
 
@@ -259,15 +248,15 @@ export const AdvisoryPage: React.FC<AdvisoryPageProps> = ({ onNavigate }) => {
               <button
                 type="button"
                 onClick={() => setShowLiveEmbed((prev) => !prev)}
-                className="min-h-[40px] rounded-xl border border-white/15 bg-[#0B162C] px-4 py-2 font-stat text-xs font-bold text-white transition hover:border-[#00E5FF]"
+                className="glass-surface min-h-[40px] rounded-xl px-4 py-2 font-stat text-xs font-bold text-[#181A2A] transition hover:border-[#FF7A1A]"
               >
-                {showLiveEmbed ? 'Use Instant Slot Picker' : 'Open Live Cal.com Embed'}
+                {showLiveEmbed ? 'Use Slot Picker' : 'Open Cal.com Embed'}
               </button>
               <a
                 href={INTEGRATION_ENDPOINTS.calComLink}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-[#00E5FF]/40 px-4 py-2 font-stat text-xs font-bold text-[#00E5FF] hover:bg-[#00E5FF]/10"
+                className="btn-glass-secondary inline-flex min-h-[40px] items-center gap-1.5 rounded-xl px-4 py-2 font-stat text-xs font-bold text-[#2B7FFF]"
               >
                 <span>Open Cal.com</span>
                 <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
@@ -276,40 +265,32 @@ export const AdvisoryPage: React.FC<AdvisoryPageProps> = ({ onNavigate }) => {
           </div>
 
           {showLiveEmbed ? (
-            <div className="glass-surface cyan-ring mt-8 overflow-hidden rounded-2xl p-4 sm:p-6">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-4 text-xs text-[#94A3B8]">
-                <span className="font-stat font-bold text-white">
-                  Embedded Cal.com Booking Calendar
-                </span>
-                <span className="font-stat">{INTEGRATION_ENDPOINTS.calComLink}</span>
-              </div>
+            <div className="glass-surface cyan-ring mt-10 overflow-hidden rounded-3xl p-6">
               <iframe
                 title="ElevateX Fractional CMO Discovery Call Scheduler"
-                src={`${INTEGRATION_ENDPOINTS.calComLink}?embed=true&theme=dark`}
-                className="h-[580px] w-full rounded-xl border border-white/10 bg-[#040B1A]"
+                src={`${INTEGRATION_ENDPOINTS.calComLink}?embed=true&theme=light`}
+                className="h-[560px] w-full rounded-2xl border border-white/80 bg-white/90"
               />
             </div>
           ) : bookedRef ? (
-            <div className="glass-surface cyan-ring mt-8 space-y-5 rounded-2xl p-8 text-center">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-emerald-400/50 bg-emerald-500/20 text-emerald-400">
+            <div className="glass-surface cyan-ring mt-10 space-y-5 rounded-3xl p-8 text-center">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#EFF6FF] text-[#2B7FFF] ring-4 ring-white/80">
                 <Check className="h-6 w-6" aria-hidden="true" />
               </div>
-              <h3 className="font-[Plus_Jakarta_Sans] text-2xl font-extrabold text-white">
-                Discovery Call Requested
+              <h3 className="text-2xl font-extrabold text-[#181A2A]">
+                Discovery Call Confirmed
               </h3>
-              <p className="mx-auto max-w-lg text-sm text-[#94A3B8]">
-                Thank you, <strong className="text-white">{founderName}</strong>. Your 30-minute{' '}
-                <strong className="text-[#00E5FF]">{selectedRetainer}</strong> discovery session is
-                logged for <strong className="text-white">{selectedDay}</strong> at{' '}
-                <strong className="text-white">{selectedTime}</strong>.
+              <p className="mx-auto max-w-md text-sm text-[#475569]">
+                Your session for <strong className="text-[#181A2A]">{selectedDay}</strong> at{' '}
+                <strong className="text-[#FF7A1A]">{selectedTime}</strong> is logged.
               </p>
-              <div className="inline-block rounded-xl border border-white/10 bg-[#040B1A] px-4 py-2 font-stat text-xs text-[#00E5FF]">
-                Calendar Ref: <strong className="text-white">{bookedRef}</strong>
+              <div className="glass-ice inline-block rounded-xl px-4 py-2 font-stat text-xs text-[#2B7FFF]">
+                Ref: <strong className="text-[#181A2A]">{bookedRef}</strong>
               </div>
               <div className="flex flex-col justify-center gap-3 pt-2 sm:flex-row">
                 <a
                   href={buildWhatsAppUrl(
-                    `Hi ElevateX Advisory! I just booked a 30-min CMO Discovery Call.\nRef: ${bookedRef}\nName: ${founderName}\nRetainer: ${selectedRetainer}\nSlot: ${selectedDay} at ${selectedTime}`,
+                    `Hi ElevateX Advisory! I booked a 30-min CMO call.\nRef: ${bookedRef}\nName: ${founderName}\nSlot: ${selectedDay} at ${selectedTime}`,
                     '/advisory'
                   )}
                   target="_blank"
@@ -320,14 +301,14 @@ export const AdvisoryPage: React.FC<AdvisoryPageProps> = ({ onNavigate }) => {
                       referenceId: bookedRef,
                     })
                   }
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-emerald-500 px-5 py-3 font-[Plus_Jakarta_Sans] text-sm font-bold text-[#040B1A] hover:bg-emerald-400"
+                  className="btn-glass-orange inline-flex min-h-[44px] items-center justify-center rounded-xl px-5 py-3 text-sm font-bold text-white"
                 >
-                  Confirm Calendar Invite on WhatsApp
+                  Confirm on WhatsApp
                 </a>
                 <button
                   type="button"
                   onClick={() => setBookedRef(null)}
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/15 bg-[#040B1A] px-5 py-3 font-[Plus_Jakarta_Sans] text-sm font-bold text-[#94A3B8] hover:text-white"
+                  className="btn-glass-secondary inline-flex min-h-[44px] items-center justify-center rounded-xl px-5 py-3 text-sm font-bold text-[#475569] hover:text-[#181A2A]"
                 >
                   Pick Another Slot
                 </button>
@@ -337,165 +318,182 @@ export const AdvisoryPage: React.FC<AdvisoryPageProps> = ({ onNavigate }) => {
             <form
               onSubmit={handleBookCall}
               noValidate
-              className="glass-surface cyan-ring mt-8 grid grid-cols-1 gap-8 rounded-2xl p-6 sm:p-8 lg:grid-cols-12"
+              className="glass-surface cyan-ring mt-10 space-y-6 rounded-3xl p-8"
             >
-              {/* Left Day & Time Picker */}
-              <div className="space-y-6 lg:col-span-6">
-                <div>
-                  <p className="mb-3 font-stat text-xs font-bold text-[#00E5FF]">
-                    01. Select Preferred Day
-                  </p>
-                  <div className="grid grid-cols-2 gap-3">
-                    {DISCOVERY_DAYS.map((day) => {
-                      const active = selectedDay === day.label;
-                      return (
-                        <button
-                          key={day.id}
-                          type="button"
-                          onClick={() => setSelectedDay(day.label)}
-                          className={`rounded-xl border p-3.5 text-left transition ${
-                            active
-                              ? 'border-[#00E5FF] bg-[#040B1A]'
-                              : 'border-white/10 bg-[#040B1A]/60 hover:border-white/25'
-                          }`}
-                        >
-                          <p className="font-stat text-sm font-bold text-white">{day.label}</p>
-                          <p className="mt-0.5 text-xs text-[#94A3B8]">{day.window}</p>
-                        </button>
-                      );
-                    })}
+              <div className="glass-ice flex flex-col gap-4 rounded-2xl p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-center gap-3.5">
+                  <AvatarPortrait
+                    src={AVATAR_ASSETS.cmoAdvisor}
+                    alt="ElevateX Fractional CMO and Advisory Lead hosting 1-on-1 strategy calls"
+                    name="Fractional CMO Lead"
+                    sizeClass="h-14 w-14"
+                    variant="blue"
+                  />
+                  <div>
+                    <p className="font-stat text-xs font-bold text-[#2B7FFF]">
+                      Fractional CMO &amp; Advisory Lead
+                    </p>
+                    <p className="text-sm font-bold text-[#181A2A]">
+                      1-on-1 Growth Strategy Call
+                    </p>
+                    <p className="text-xs text-[#475569]">
+                      30-minute funnel, CAC &amp; media-buying governance review.
+                    </p>
                   </div>
                 </div>
-
-                <div>
-                  <p className="mb-3 flex items-center gap-2 font-stat text-xs font-bold text-[#00E5FF]">
-                    <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>02. Select 30-Minute Time Slot</span>
-                  </p>
-                  <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
-                    {DISCOVERY_SLOTS.map((slot) => {
-                      const active = selectedTime === slot;
-                      return (
-                        <button
-                          key={slot}
-                          type="button"
-                          onClick={() => setSelectedTime(slot)}
-                          className={`min-h-[42px] rounded-xl border px-3 py-2 text-left font-stat text-xs font-bold transition ${
-                            active
-                              ? 'border-[#00E5FF] bg-[#00E5FF]/15 text-[#00E5FF]'
-                              : 'border-white/10 bg-[#040B1A]/60 text-slate-200 hover:border-white/25'
-                          }`}
-                        >
-                          {slot}
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
+                <span className="font-stat text-xs font-bold text-[#FF7A1A]">
+                  1-on-1 Session
+                </span>
               </div>
 
-              {/* Right Founder Details */}
-              <div className="space-y-4 lg:col-span-6">
-                <p className="font-stat text-xs font-bold text-[#00E5FF]">
-                  03. Your Details &amp; Growth Priorities
-                </p>
-
-                <div>
-                  <label
-                    htmlFor="adv-retainer"
-                    className="mb-1.5 block font-stat text-xs font-bold text-slate-200"
-                  >
-                    Retainer Focus
-                  </label>
-                  <select
-                    id="adv-retainer"
-                    value={selectedRetainer}
-                    onChange={(e) => setSelectedRetainer(e.target.value)}
-                    className="min-h-[44px] w-full rounded-xl border border-white/15 bg-[#040B1A] px-4 py-2.5 text-sm text-white focus:border-[#00E5FF] focus:outline-none"
-                  >
-                    {ADVISORY_RETAINERS.map((r) => (
-                      <option key={r.id} value={r.name}>
-                        {r.name} ({r.price}
-                        {r.cadence})
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="adv-name"
-                    className="mb-1.5 block font-stat text-xs font-bold text-slate-200"
-                  >
-                    Your Name *
-                  </label>
-                  <input
-                    id="adv-name"
-                    type="text"
-                    required
-                    value={founderName}
-                    onChange={(e) => setFounderName(e.target.value)}
-                    placeholder="e.g., Dilshan Jayawardena"
-                    className="min-h-[44px] w-full rounded-xl border border-white/15 bg-[#040B1A] px-4 py-2.5 text-sm text-white placeholder-[#94A3B8]/60 focus:border-[#00E5FF] focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="adv-email"
-                    className="mb-1.5 block font-stat text-xs font-bold text-slate-200"
-                  >
-                    Work Email *
-                  </label>
-                  <input
-                    id="adv-email"
-                    type="email"
-                    required
-                    value={founderEmail}
-                    onChange={(e) => setFounderEmail(e.target.value)}
-                    placeholder="dilshan@company.lk"
-                    className="min-h-[44px] w-full rounded-xl border border-white/15 bg-[#040B1A] px-4 py-2.5 text-sm text-white placeholder-[#94A3B8]/60 focus:border-[#00E5FF] focus:outline-none"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="adv-goal"
-                    className="mb-1.5 block font-stat text-xs font-bold text-slate-200"
-                  >
-                    Primary 90-Day Revenue Objective (Optional)
-                  </label>
-                  <textarea
-                    id="adv-goal"
-                    rows={2}
-                    value={companyGoal}
-                    onChange={(e) => setCompanyGoal(e.target.value)}
-                    placeholder="e.g., Fix lead quality, structure an in-house team, or audit agency spend..."
-                    className="w-full rounded-xl border border-white/15 bg-[#040B1A] px-4 py-2.5 text-sm text-white placeholder-[#94A3B8]/60 focus:border-[#00E5FF] focus:outline-none"
-                  />
-                </div>
-
-                {formError && (
-                  <div
-                    role="alert"
-                    className="rounded-xl border border-rose-500/40 bg-rose-950/40 px-4 py-3 text-sm text-rose-200"
-                  >
-                    {formError}
+              <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+                <div className="space-y-6 lg:col-span-6">
+                  <div>
+                    <p className="mb-3 font-stat text-xs font-bold text-[#2B7FFF]">
+                      01. Select Day
+                    </p>
+                    <div className="grid grid-cols-2 gap-3">
+                      {DISCOVERY_DAYS.map((day) => {
+                        const active = selectedDay === day.label;
+                        return (
+                          <button
+                            key={day.id}
+                            type="button"
+                            onClick={() => setSelectedDay(day.label)}
+                            className={`rounded-xl p-4 text-left transition ${
+                              active
+                                ? 'glass-warm border-[#FF7A1A]'
+                                : 'glass-surface hover:border-[#FF7A1A]/50'
+                            }`}
+                          >
+                            <p className="font-stat text-sm font-bold text-[#181A2A]">{day.label}</p>
+                            <p className="mt-0.5 text-xs text-[#475569]">{day.window}</p>
+                          </button>
+                        );
+                      })}
+                    </div>
                   </div>
-                )}
 
-                <button
-                  type="submit"
-                  disabled={isBooking}
-                  className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl bg-[#0066FF] px-5 py-3.5 font-[Plus_Jakarta_Sans] text-sm font-extrabold text-white royal-glow transition hover:bg-[#1a75ff] disabled:opacity-60"
-                >
-                  <span>
-                    {isBooking
-                      ? 'Confirming Slot...'
-                      : `Confirm ${selectedDay} · ${selectedTime}`}
-                  </span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                </button>
+                  <div>
+                    <p className="mb-3 flex items-center gap-2 font-stat text-xs font-bold text-[#2B7FFF]">
+                      <Clock className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>02. Select Time</span>
+                    </p>
+                    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                      {DISCOVERY_SLOTS.map((slot) => {
+                        const active = selectedTime === slot;
+                        return (
+                          <button
+                            key={slot}
+                            type="button"
+                            onClick={() => setSelectedTime(slot)}
+                            className={`min-h-[44px] rounded-xl px-3.5 py-2.5 text-left font-stat text-xs font-bold transition ${
+                              active
+                                ? 'glass-ice border-[#2B7FFF] text-[#2B7FFF]'
+                                : 'glass-surface text-[#181A2A] hover:border-[#2B7FFF]/40'
+                            }`}
+                          >
+                            {slot}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                </div>
+
+                <div className="space-y-5 lg:col-span-6">
+                  <div>
+                    <label
+                      htmlFor="adv-retainer"
+                      className="mb-2 block font-stat text-xs font-bold text-[#181A2A]"
+                    >
+                      Retainer Tier *
+                    </label>
+                    <select
+                      id="adv-retainer"
+                      value={selectedRetainer}
+                      onChange={(e) => setSelectedRetainer(e.target.value)}
+                      className="glass-input w-full rounded-xl px-4 py-3.5 text-sm text-[#181A2A] focus:outline-none"
+                    >
+                      {ADVISORY_RETAINERS.map((r) => (
+                        <option key={r.id} value={r.name}>
+                          {r.name} ({r.price}
+                          {r.cadence})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="adv-name"
+                      className="mb-2 block font-stat text-xs font-bold text-[#181A2A]"
+                    >
+                      Your Name *
+                    </label>
+                    <input
+                      id="adv-name"
+                      type="text"
+                      required
+                      value={founderName}
+                      onChange={(e) => setFounderName(e.target.value)}
+                      placeholder="Dilshan Jayawardena"
+                      className="glass-input w-full rounded-xl px-4 py-3.5 text-sm text-[#181A2A] placeholder-slate-400 focus:outline-none"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="adv-email"
+                      className="mb-2 block font-stat text-xs font-bold text-[#181A2A]"
+                    >
+                      Work Email *
+                    </label>
+                    <input
+                      id="adv-email"
+                      type="email"
+                      required
+                      value={founderEmail}
+                      onChange={(e) => setFounderEmail(e.target.value)}
+                      placeholder="dilshan@company.lk"
+                      className="glass-input w-full rounded-xl px-4 py-3.5 text-sm text-[#181A2A] placeholder-slate-400 focus:outline-none"
+                    />
+                  </div>
+
+                  <details className="glass-ice rounded-2xl p-3.5">
+                    <summary className="cursor-pointer font-stat text-xs font-bold text-[#2B7FFF] hover:underline">
+                      Add Optional 90-Day Revenue Objective
+                    </summary>
+                    <textarea
+                      id="adv-goal"
+                      rows={2}
+                      value={companyGoal}
+                      onChange={(e) => setCompanyGoal(e.target.value)}
+                      placeholder="Fix lead quality or audit agency spend..."
+                      className="glass-input mt-3 w-full rounded-xl px-4 py-3 text-sm text-[#181A2A] placeholder-slate-400 focus:outline-none"
+                    />
+                  </details>
+
+                  {formError && (
+                    <div
+                      role="alert"
+                      className="rounded-xl border border-rose-200 bg-rose-50/90 px-4 py-3 text-sm font-medium text-rose-700"
+                    >
+                      {formError}
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={isBooking}
+                    className="btn-glass-orange inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl px-5 py-3.5 text-sm font-bold text-white disabled:opacity-60"
+                  >
+                    <span>
+                      {isBooking ? 'Confirming...' : `Confirm ${selectedDay} · ${selectedTime}`}
+                    </span>
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </button>
+                </div>
               </div>
             </form>
           )}

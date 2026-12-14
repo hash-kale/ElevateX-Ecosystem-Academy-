@@ -4,8 +4,10 @@ import {
   AGENCY_LOCAL_PACKAGES,
   AGENCY_USD_ADDONS,
   AGENCY_USD_PACKAGES,
+  AVATAR_ASSETS,
   RoutePath,
 } from '../data/elevatexData';
+import { AvatarPortrait, GlowCard, Reveal, SectionBackdrop } from '../components/MotionPrimitives';
 import { trackEvent } from '../lib/analytics';
 import { buildWhatsAppUrl, submitToTallyWebhook } from '../lib/integrations';
 
@@ -28,11 +30,43 @@ const AD_SPEND_RANGES_USD = [
   '$25,000+ / mo',
 ];
 
+const SHORT_BULLETS_MAP: Record<string, string[]> = {
+  'lkr-launch': [
+    'Meta Ads management for 2 campaigns',
+    '6 custom AI-enhanced static creatives',
+    'Meta Pixel & WhatsApp lead routing',
+  ],
+  'lkr-growth': [
+    'Meta Ads plus Google or TikTok',
+    '4 Reels and 8 static creatives',
+    'Live Looker Studio ROAS dashboard',
+  ],
+  'lkr-partner': [
+    'Omnichannel ads and CRO funnels',
+    'Dedicated 3-person Agency Pod',
+    'Weekly strategist sprint reviews',
+  ],
+  'usd-starter': [
+    'Meta or Google campaign management',
+    '8 direct-response ad creatives',
+    'GA4 and CAPI tracking hygiene',
+  ],
+  'usd-scale': [
+    'Meta, Google, and TikTok ads',
+    '14 static and video creatives',
+    'Real-time Looker Studio attribution',
+  ],
+  'usd-partner': [
+    'Full-funnel ads, CRO, and GEO',
+    'Weekly Fractional CMO sprints',
+    'Dedicated ElevateX Senior Pod',
+  ],
+};
+
 export const DigitalPage: React.FC<DigitalPageProps> = ({ initialHash, onNavigate }) => {
   const [region, setRegion] = useState<'lkr' | 'usd'>('lkr');
   const [selectedInterest, setSelectedInterest] = useState<string>('Growth & Scale (LKR 65,000/mo)');
 
-  // Free 3-Minute Loom Audit Form State
   const [businessName, setBusinessName] = useState('');
   const [websiteOrSocial, setWebsiteOrSocial] = useState('');
   const [adSpend, setAdSpend] = useState(AD_SPEND_RANGES_LKR[1]);
@@ -75,7 +109,7 @@ export const DigitalPage: React.FC<DigitalPageProps> = ({ initialHash, onNavigat
       return;
     }
     if (websiteOrSocial.trim().length < 4) {
-      setFormError('Please enter your website URL or Facebook/Instagram page link.');
+      setFormError('Please enter your website URL or social page link.');
       return;
     }
     if (contactInfo.trim().length < 5) {
@@ -109,290 +143,257 @@ export const DigitalPage: React.FC<DigitalPageProps> = ({ initialHash, onNavigat
 
   return (
     <div className="relative z-10">
-      {/* 1. AGENCY HERO */}
-      <section className="pt-12 pb-16 sm:pt-16 sm:pb-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12">
-            <div className="flex flex-col justify-center space-y-6 lg:col-span-7">
-              <div className="flex flex-wrap items-center gap-2.5 text-xs font-stat font-medium text-[#00E5FF]">
-                <span>digital.elevatex.lk</span>
-                <span aria-hidden="true" className="text-white/30">·</span>
-                <span className="text-white">Performance Growth Agency</span>
-                <span aria-hidden="true" className="text-white/30">·</span>
-                <span className="text-[#94A3B8]">Local SMEs &amp; Global Brands</span>
-              </div>
+      <section className="relative overflow-hidden py-16 lg:py-24">
+        <SectionBackdrop />
+        <div className="relative z-10 mx-auto max-w-6xl px-6">
+          <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12">
+            <Reveal className="space-y-7 lg:col-span-7">
+              <p className="font-stat text-xs font-bold tracking-wide text-[#2B7FFF]">
+                ElevateX Digital Agency · Colombo &amp; Global
+              </p>
 
               <h1
-                className="font-[Plus_Jakarta_Sans] text-4xl font-extrabold leading-[1.06] tracking-tight text-white sm:text-6xl"
+                className="text-4xl font-extrabold leading-[1.05] tracking-[-0.03em] text-[#181A2A] sm:text-5xl lg:text-6xl"
                 style={{ textWrap: 'balance' }}
               >
                 Stop Boosting Posts.{' '}
-                <span className="bg-gradient-to-r from-[#00E5FF] to-[#0066FF] bg-clip-text text-transparent">
-                  Start Scaling.
-                </span>
+                <span className="text-[#FF7A1A]">Start Scaling.</span>
               </h1>
 
-              <p className="max-w-2xl text-base leading-relaxed text-[#94A3B8] sm:text-lg">
-                Random boosted posts burn ad budget without tracking attribution. ElevateX Digital
-                deploys supervised 3-person{' '}
-                <strong className="font-semibold text-white">
-                  Creative, Media Buying, and Tracking pods
-                </strong>{' '}
-                built around Meta CAPI, Google Search, AI creative velocity, and live Looker Studio
-                ROAS dashboards.
+              <p className="max-w-xl text-base leading-[1.7] text-[#475569] sm:text-lg">
+                Deploy supervised 3-person Creative, Media Buying, and Tracking pods engineered for
+                measurable ROAS.
               </p>
 
-              <div className="flex flex-col items-stretch gap-3.5 pt-2 sm:flex-row sm:items-center">
+              <div className="flex flex-col items-stretch gap-4 pt-1 sm:flex-row sm:items-center">
                 <button
                   type="button"
                   onClick={() =>
                     document.getElementById('audit')?.scrollIntoView({ behavior: 'smooth' })
                   }
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl bg-[#0066FF] px-6 py-3.5 font-[Plus_Jakarta_Sans] text-sm font-bold text-white whitespace-nowrap shrink-0 royal-glow transition hover:bg-[#1a75ff] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00E5FF]"
+                  className="btn-glass-orange inline-flex min-h-[48px] items-center justify-center gap-2.5 rounded-xl px-6 py-3.5 text-sm font-bold text-white whitespace-nowrap shrink-0"
                 >
-                  <span>Request Free 3-Min Loom Audit</span>
+                  <span>Request Free Loom Audit</span>
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </button>
 
                 <button
                   type="button"
                   onClick={() => onNavigate('/talent')}
-                  className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl border border-white/15 bg-[#0B162C] px-6 py-3.5 font-[Plus_Jakarta_Sans] text-sm font-bold text-white whitespace-nowrap shrink-0 transition hover:border-[#00E5FF]/50 hover:text-[#00E5FF]"
+                  className="btn-glass-secondary inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl px-6 py-3.5 text-sm font-bold text-[#2B7FFF] whitespace-nowrap shrink-0"
                 >
-                  <span>Need Dedicated Talent? View Pods</span>
+                  <span>Hire Dedicated Talent</span>
                 </button>
               </div>
-            </div>
+            </Reveal>
 
-            <div className="lg:col-span-5">
-              <div className="glass-surface cyan-ring flex h-full flex-col justify-between rounded-2xl p-6 sm:p-8">
-                <div>
-                  <p className="font-stat text-xs font-bold text-[#00E5FF]">
-                    Why Brands Switch to ElevateX Digital
-                  </p>
-                  <h2 className="mt-1 font-[Plus_Jakarta_Sans] text-xl font-bold text-white">
-                    Full-Funnel Execution Without Agency Bloat
-                  </h2>
-
-                  <div className="mt-6 space-y-4">
-                    <div className="rounded-xl border border-white/10 bg-[#040B1A] p-4">
-                      <p className="font-stat text-xs font-bold text-[#00E5FF]">
-                        01. Server-Side Tracking Hygiene
-                      </p>
-                      <p className="mt-1 text-sm text-slate-200">
-                        Meta Conversions API (CAPI), GTM, and GA4 event deduplication before a
-                        single rupee or dollar scales.
-                      </p>
-                    </div>
-                    <div className="rounded-xl border border-white/10 bg-[#040B1A] p-4">
-                      <p className="font-stat text-xs font-bold text-[#00E5FF]">
-                        02. AI Creative Testing Velocity
-                      </p>
-                      <p className="mt-1 text-sm text-slate-200">
-                        Weekly static and short-form video hook variations designed to defeat ad
-                        fatigue and lower CPA.
-                      </p>
-                    </div>
-                    <div className="rounded-xl border border-white/10 bg-[#040B1A] p-4">
-                      <p className="font-stat text-xs font-bold text-[#00E5FF]">
-                        03. Live Looker Studio Transparency
-                      </p>
-                      <p className="mt-1 text-sm text-slate-200">
-                        24/7 live access to spend, cost-per-lead, and ROAS—never hidden behind
-                        cherry-picked monthly PDFs.
-                      </p>
-                    </div>
-                  </div>
+            <Reveal delayMs={120} className="lg:col-span-5">
+              <div className="glass-surface cyan-ring rounded-3xl p-8 text-center">
+                <div className="mx-auto flex justify-center">
+                  <AvatarPortrait
+                    src={AVATAR_ASSETS.liveMentor}
+                    alt="ElevateX Digital Agency Live Media Buyer Lead"
+                    name="Digital Agency Lead"
+                    sizeClass="h-32 w-32"
+                    variant="orange"
+                    loading="eager"
+                  />
                 </div>
+                <h2 className="mt-6 text-2xl font-extrabold text-[#181A2A]">
+                  Zero Agency Bloat
+                </h2>
+                <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-[#475569]">
+                  Meta CAPI tracking, AI creative testing, and live Looker Studio reporting.
+                </p>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      {/* 2. CURRENCY & REGION SWITCHER + PACKAGES */}
-      <section className="border-t border-white/10 bg-[#081226]/55 py-16 sm:py-20">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="border-t border-white/80 bg-white/20 py-20 backdrop-blur-[2px] lg:py-28">
+        <div className="mx-auto max-w-6xl px-6">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <p className="font-stat text-xs font-bold text-[#00E5FF]">
-                Transparent Growth Retainers
+            <div className="max-w-xl">
+              <p className="font-stat text-xs font-bold tracking-wide text-[#2B7FFF]">
+                Monthly Retainers
               </p>
-              <h2 className="mt-1 font-[Plus_Jakarta_Sans] text-3xl font-extrabold text-white sm:text-4xl">
-                {region === 'lkr'
-                  ? 'Sri Lanka Local SME Packages (LKR)'
-                  : 'International Performance Retainers (USD)'}
+              <h2
+                className="mt-2 text-3xl font-extrabold text-[#181A2A] sm:text-4xl"
+                style={{ textWrap: 'balance' }}
+              >
+                {region === 'lkr' ? (
+                  <>
+                    Sri Lanka <span className="text-[#FF7A1A]">SME Packages</span>
+                  </>
+                ) : (
+                  <>
+                    International <span className="text-[#2B7FFF]">Growth Packages</span>
+                  </>
+                )}
               </h2>
             </div>
 
-            {/* Region & Currency Switcher */}
-            <div className="inline-flex items-center gap-1.5 self-start rounded-xl border border-white/10 bg-[#040B1A] p-1.5 md:self-auto">
+            <div className="glass-surface inline-flex items-center gap-1.5 self-start rounded-xl p-1.5 md:self-auto">
               <button
                 type="button"
                 onClick={() => handleRegionSwitch('lkr')}
                 className={`min-h-[40px] rounded-lg px-4 py-2 font-stat text-xs font-bold whitespace-nowrap shrink-0 transition ${
                   region === 'lkr'
-                    ? 'bg-[#00E5FF] text-[#040B1A]'
-                    : 'text-[#94A3B8] hover:text-white'
+                    ? 'btn-glass-orange text-white'
+                    : 'text-[#475569] hover:text-[#181A2A]'
                 }`}
               >
-                LKR Local (Sri Lanka)
+                LKR Local
               </button>
               <button
                 type="button"
                 onClick={() => handleRegionSwitch('usd')}
                 className={`inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-4 py-2 font-stat text-xs font-bold whitespace-nowrap shrink-0 transition ${
                   region === 'usd'
-                    ? 'bg-[#0066FF] text-white'
-                    : 'text-[#94A3B8] hover:text-white'
+                    ? 'bg-[#2B7FFF] text-white shadow-sm'
+                    : 'text-[#475569] hover:text-[#181A2A]'
                 }`}
               >
                 <Globe className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>USD International</span>
+                <span>USD Global</span>
               </button>
             </div>
           </div>
 
-          {/* 3 Retainer Cards */}
-          <div className="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3">
-            {activePackages.map((pkg) => (
-              <div
-                key={pkg.id}
-                className={`glass-surface flex flex-col justify-between rounded-2xl p-6 sm:p-7 ${
-                  pkg.popular ? 'cyan-ring border-[#00E5FF]' : ''
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between gap-2 font-stat text-xs">
-                    <span className="font-bold text-[#00E5FF]">
-                      {pkg.popular ? 'Most Selected' : region === 'lkr' ? 'Local SME' : 'Global B2B / D2C'}
-                    </span>
-                    <span className="text-[#94A3B8]">Monthly Retainer</span>
-                  </div>
+          <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-3">
+            {activePackages.map((pkg, idx) => {
+              const bullets = SHORT_BULLETS_MAP[pkg.id] || pkg.deliverables.slice(0, 3);
+              return (
+                <Reveal key={pkg.id} delayMs={idx * 90}>
+                  <GlowCard
+                    className={`flex h-full flex-col justify-between rounded-2xl p-8 ${
+                      pkg.popular ? 'glass-warm border-[#FF7A1A]/55' : idx === 2 ? 'glass-ice' : ''
+                    }`}
+                  >
+                    <div className="relative z-10">
+                      <p
+                        className={`font-stat text-xs font-bold ${
+                          pkg.popular ? 'text-[#FF7A1A]' : 'text-[#2B7FFF]'
+                        }`}
+                      >
+                        {pkg.popular ? 'Most Popular Pod' : region === 'lkr' ? 'Local SME' : 'Global Brand'}
+                      </p>
 
-                  <h3 className="mt-2 font-[Plus_Jakarta_Sans] text-2xl font-bold text-white">
-                    {pkg.name}
-                  </h3>
+                      <h3 className="mt-2 text-2xl font-bold text-[#181A2A]">
+                        {pkg.name}
+                      </h3>
 
-                  <div className="mt-3 flex items-baseline gap-1">
-                    <span className="font-stat text-3xl font-bold text-white sm:text-4xl">
-                      {pkg.price}
-                    </span>
-                    <span className="font-stat text-sm text-[#94A3B8]">{pkg.cadence}</span>
-                  </div>
+                      <div className="mt-4 flex items-baseline gap-1">
+                        <span className="price-transition font-stat text-4xl font-extrabold text-[#181A2A]">
+                          {pkg.price}
+                        </span>
+                        <span className="font-stat text-sm text-[#475569]">{pkg.cadence}</span>
+                      </div>
 
-                  <p className="mt-2 text-sm text-[#94A3B8]">{pkg.bestFor}</p>
+                      <ul className="mt-6 space-y-3 border-t border-white/75 pt-5 text-sm text-[#475569]">
+                        {bullets.map((item) => (
+                          <li key={item} className="flex items-start gap-2.5">
+                            <Check
+                              className="mt-0.5 h-4 w-4 shrink-0 text-[#FF7A1A]"
+                              aria-hidden="true"
+                            />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
 
-                  <ul className="mt-5 space-y-2.5 border-t border-white/10 pt-5 text-sm text-slate-200">
-                    {pkg.deliverables.map((item) => (
-                      <li key={item} className="flex items-start gap-2.5">
-                        <Check
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#00E5FF]"
-                          aria-hidden="true"
-                        />
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => handlePackageSelect(`${pkg.name} (${pkg.price}${pkg.cadence})`)}
-                  className={`mt-6 min-h-[44px] w-full rounded-xl px-4 py-3 font-[Plus_Jakarta_Sans] text-sm font-bold whitespace-nowrap transition ${
-                    pkg.popular
-                      ? 'bg-[#00E5FF] text-[#040B1A] hover:bg-cyan-300'
-                      : 'bg-[#0066FF] text-white hover:bg-[#1a75ff]'
-                  }`}
-                >
-                  Request Loom Audit for {pkg.name}
-                </button>
-              </div>
-            ))}
+                    <button
+                      type="button"
+                      onClick={() => handlePackageSelect(`${pkg.name} (${pkg.price}${pkg.cadence})`)}
+                      className={`relative z-10 mt-8 min-h-[44px] w-full rounded-xl px-4 py-3 text-sm font-bold whitespace-nowrap transition ${
+                        pkg.popular
+                          ? 'btn-glass-orange text-white'
+                          : 'btn-glass-secondary text-[#2B7FFF]'
+                      }`}
+                    >
+                      Request Loom Audit
+                    </button>
+                  </GlowCard>
+                </Reveal>
+              );
+            })}
           </div>
 
-          {/* International One-Time Add-Ons & Pilot Strip */}
           {region === 'usd' && (
-            <div className="mt-10 rounded-2xl border border-white/10 bg-[#040B1A] p-6 sm:p-8">
-              <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-center">
-                <div>
-                  <p className="font-stat text-xs font-bold text-[#00E5FF]">
-                    International One-Time Sprints &amp; Pilots
-                  </p>
-                  <h3 className="mt-1 font-[Plus_Jakarta_Sans] text-xl font-bold text-white">
-                    Fixed-Scope Add-Ons &amp; 30-Day Low-Risk Pilot
-                  </h3>
-                </div>
-              </div>
-
-              <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+            <details className="glass-surface mt-8 rounded-2xl p-6">
+              <summary className="cursor-pointer text-sm font-bold text-[#2B7FFF] hover:underline">
+                View International One-Time Sprints &amp; 30-Day Pilots
+              </summary>
+              <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
                 {AGENCY_USD_ADDONS.map((addon) => (
                   <button
                     key={addon.id}
                     type="button"
                     onClick={() => handlePackageSelect(`${addon.title} (${addon.price})`)}
-                    className="flex flex-col justify-between rounded-xl border border-white/10 bg-[#0B162C]/80 p-5 text-left transition hover:border-[#00E5FF]/50"
+                    className="glass-ice flex flex-col justify-between rounded-xl p-6 text-left transition hover:border-[#FF7A1A]/50"
                   >
                     <div>
                       <div className="flex items-center justify-between gap-2">
-                        <span className="font-[Plus_Jakarta_Sans] text-sm font-bold text-white">
+                        <span className="text-sm font-bold text-[#181A2A]">
                           {addon.title}
                         </span>
-                        <span className="font-stat text-sm font-bold text-[#00E5FF] shrink-0">
+                        <span className="font-stat text-sm font-bold text-[#FF7A1A] shrink-0">
                           {addon.price}
                         </span>
                       </div>
-                      <p className="mt-2 text-xs leading-relaxed text-[#94A3B8]">{addon.note}</p>
+                      <p className="mt-2 text-xs leading-relaxed text-[#475569]">{addon.note}</p>
                     </div>
-                    <span className="mt-3 font-stat text-xs font-bold text-[#00E5FF]">
-                      Add to Audit Request →
+                    <span className="mt-3 font-stat text-xs font-bold text-[#2B7FFF]">
+                      Select Sprint →
                     </span>
                   </button>
                 ))}
               </div>
-            </div>
+            </details>
           )}
         </div>
       </section>
 
-      {/* 3. FREE 3-MINUTE LOOM VIDEO AUDIT FORM */}
-      <section id="audit" className="border-t border-white/10 py-16 sm:py-24">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <section id="audit" className="relative overflow-hidden border-t border-white/80 py-20 lg:py-28">
+        <SectionBackdrop />
+        <div className="relative z-10 mx-auto max-w-3xl px-6">
           <div className="text-center">
-            <div className="inline-flex items-center gap-2 font-stat text-xs font-bold text-[#00E5FF]">
-              <Video className="h-4 w-4" aria-hidden="true" />
-              <span>Free 3-Minute Loom Video Audit</span>
+            <div className="inline-flex items-center gap-2 font-stat text-xs font-bold tracking-wide text-[#2B7FFF]">
+              <Video className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Free 3-Minute Loom Audit</span>
             </div>
-            <h2 className="mt-2 font-[Plus_Jakarta_Sans] text-3xl font-extrabold text-white sm:text-4xl">
-              Get a Personalized Teardown of Your Ads &amp; Funnel
+            <h2
+              className="mt-2 text-3xl font-extrabold text-[#181A2A] sm:text-4xl"
+              style={{ textWrap: 'balance' }}
+            >
+              Get a Custom <span className="text-[#FF7A1A]">Ad &amp; Funnel Teardown</span>
             </h2>
-            <p className="mx-auto mt-2 max-w-2xl text-sm text-[#94A3B8] sm:text-base">
-              Share your brand URL and ad spend range. A senior ElevateX strategist will record a
-              custom 3-minute Loom video showing exact tracking leaks, creative fixes, and scaling
-              quick wins—free with zero obligation.
+            <p className="mx-auto mt-3 max-w-xl text-base leading-relaxed text-[#475569]">
+              We record a personalized 3-minute audit showing tracking leaks and quick scaling wins.
             </p>
           </div>
 
           {auditSubmittedRef ? (
-            <div className="glass-surface cyan-ring mt-10 rounded-2xl p-8 text-center space-y-5">
-              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-emerald-400/50 bg-emerald-500/20 text-emerald-400">
+            <div className="glass-surface cyan-ring mt-10 space-y-5 rounded-3xl p-8 text-center">
+              <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#FFF7ED] text-[#FF7A1A] ring-4 ring-white/80">
                 <Check className="h-6 w-6" aria-hidden="true" />
               </div>
-              <h3 className="font-[Plus_Jakarta_Sans] text-2xl font-extrabold text-white">
-                Loom Audit Request Received
+              <h3 className="text-2xl font-extrabold text-[#181A2A]">
+                Audit Request Received
               </h3>
-              <p className="mx-auto max-w-lg text-sm text-[#94A3B8]">
-                Your audit for <strong className="text-white">{businessName}</strong> (
-                {selectedInterest}) is queued. Expect your 3-minute Loom video within 24 business
-                hours.
+              <p className="mx-auto max-w-md text-sm text-[#475569]">
+                Expect your 3-minute Loom video for{' '}
+                <strong className="text-[#181A2A]">{businessName}</strong> within 24 business hours.
               </p>
-              <div className="inline-block rounded-xl border border-white/10 bg-[#040B1A] px-4 py-2.5 font-stat text-xs text-[#00E5FF]">
-                Audit Ticket: <strong className="text-white">{auditSubmittedRef}</strong>
+              <div className="glass-ice inline-block rounded-xl px-4 py-2 font-stat text-xs text-[#2B7FFF]">
+                Ticket: <strong className="text-[#181A2A]">{auditSubmittedRef}</strong>
               </div>
               <div className="flex flex-col justify-center gap-3 pt-2 sm:flex-row">
                 <a
                   href={buildWhatsAppUrl(
-                    `Hi ElevateX Digital! I just requested my Free 3-Minute Loom Audit.\nTicket: ${auditSubmittedRef}\nBusiness: ${businessName}\nURL: ${websiteOrSocial}\nAd Spend: ${adSpend}\nInterest: ${selectedInterest}`,
+                    `Hi ElevateX Digital! I requested a 3-Min Loom Audit.\nTicket: ${auditSubmittedRef}\nBusiness: ${businessName}\nURL: ${websiteOrSocial}`,
                     '/digital'
                   )}
                   target="_blank"
@@ -403,9 +404,9 @@ export const DigitalPage: React.FC<DigitalPageProps> = ({ initialHash, onNavigat
                       referenceId: auditSubmittedRef,
                     })
                   }
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-xl bg-emerald-500 px-5 py-3 font-[Plus_Jakarta_Sans] text-sm font-bold text-[#040B1A] transition hover:bg-emerald-400"
+                  className="btn-glass-orange inline-flex min-h-[44px] items-center justify-center rounded-xl px-5 py-3 text-sm font-bold text-white"
                 >
-                  Fast-Track via WhatsApp
+                  Confirm on WhatsApp
                 </a>
                 <button
                   type="button"
@@ -415,7 +416,7 @@ export const DigitalPage: React.FC<DigitalPageProps> = ({ initialHash, onNavigat
                     setWebsiteOrSocial('');
                     setContactInfo('');
                   }}
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-xl border border-white/15 bg-[#040B1A] px-5 py-3 font-[Plus_Jakarta_Sans] text-sm font-bold text-[#94A3B8] hover:text-white"
+                  className="btn-glass-secondary inline-flex min-h-[44px] items-center justify-center rounded-xl px-5 py-3 text-sm font-bold text-[#475569] hover:text-[#181A2A]"
                 >
                   Submit Another Brand
                 </button>
@@ -425,13 +426,39 @@ export const DigitalPage: React.FC<DigitalPageProps> = ({ initialHash, onNavigat
             <form
               onSubmit={handleAuditSubmit}
               noValidate
-              className="glass-surface cyan-ring mt-10 space-y-5 rounded-2xl p-6 sm:p-10"
+              className="glass-surface cyan-ring mt-10 space-y-6 rounded-3xl p-8"
             >
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div className="glass-ice flex flex-col gap-4 rounded-2xl p-4 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-center gap-3.5">
+                  <AvatarPortrait
+                    src={AVATAR_ASSETS.cmoAdvisor}
+                    alt="ElevateX Fractional CMO and Advisory Lead reviewing your Growth Audit"
+                    name="Fractional CMO Lead"
+                    sizeClass="h-14 w-14"
+                    variant="blue"
+                  />
+                  <div>
+                    <p className="font-stat text-xs font-bold text-[#2B7FFF]">
+                      Fractional CMO &amp; Growth Audit Lead
+                    </p>
+                    <p className="text-sm font-bold text-[#181A2A]">
+                      1-on-1 Loom &amp; Strategy Review
+                    </p>
+                    <p className="text-xs text-[#475569]">
+                      Delivered personally within 24 business hours.
+                    </p>
+                  </div>
+                </div>
+                <span className="font-stat text-xs font-bold text-[#FF7A1A]">
+                  Complimentary Audit
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="audit-business"
-                    className="mb-2 block font-stat text-xs font-bold text-slate-200"
+                    className="mb-2 block font-stat text-xs font-bold text-[#181A2A]"
                   >
                     Business / Brand Name *
                   </label>
@@ -441,15 +468,15 @@ export const DigitalPage: React.FC<DigitalPageProps> = ({ initialHash, onNavigat
                     required
                     value={businessName}
                     onChange={(e) => setBusinessName(e.target.value)}
-                    placeholder="e.g., Ceylon Botanics / NovaSaaS"
-                    className="min-h-[44px] w-full rounded-xl border border-white/15 bg-[#040B1A] px-4 py-3 text-sm text-white placeholder-[#94A3B8]/60 focus:border-[#00E5FF] focus:outline-none"
+                    placeholder="Ceylon Botanics"
+                    className="glass-input w-full rounded-xl px-4 py-3.5 text-sm text-[#181A2A] placeholder-slate-400 focus:outline-none"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="audit-url"
-                    className="mb-2 block font-stat text-xs font-bold text-slate-200"
+                    className="mb-2 block font-stat text-xs font-bold text-[#181A2A]"
                   >
                     Website or Social URL *
                   </label>
@@ -459,25 +486,25 @@ export const DigitalPage: React.FC<DigitalPageProps> = ({ initialHash, onNavigat
                     required
                     value={websiteOrSocial}
                     onChange={(e) => setWebsiteOrSocial(e.target.value)}
-                    placeholder="https://yourbrand.com or instagram.com/brand"
-                    className="min-h-[44px] w-full rounded-xl border border-white/15 bg-[#040B1A] px-4 py-3 text-sm text-white placeholder-[#94A3B8]/60 focus:border-[#00E5FF] focus:outline-none"
+                    placeholder="https://yourbrand.com"
+                    className="glass-input w-full rounded-xl px-4 py-3.5 text-sm text-[#181A2A] placeholder-slate-400 focus:outline-none"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
                 <div>
                   <label
                     htmlFor="audit-spend"
-                    className="mb-2 block font-stat text-xs font-bold text-slate-200"
+                    className="mb-2 block font-stat text-xs font-bold text-[#181A2A]"
                   >
-                    Monthly Ad Spend Range *
+                    Monthly Ad Spend *
                   </label>
                   <select
                     id="audit-spend"
                     value={adSpend}
                     onChange={(e) => setAdSpend(e.target.value)}
-                    className="min-h-[44px] w-full rounded-xl border border-white/15 bg-[#040B1A] px-4 py-3 text-sm text-white focus:border-[#00E5FF] focus:outline-none"
+                    className="glass-input w-full rounded-xl px-4 py-3.5 text-sm text-[#181A2A] focus:outline-none"
                   >
                     {spendOptions.map((opt) => (
                       <option key={opt} value={opt}>
@@ -490,9 +517,9 @@ export const DigitalPage: React.FC<DigitalPageProps> = ({ initialHash, onNavigat
                 <div>
                   <label
                     htmlFor="audit-contact"
-                    className="mb-2 block font-stat text-xs font-bold text-slate-200"
+                    className="mb-2 block font-stat text-xs font-bold text-[#181A2A]"
                   >
-                    WhatsApp Number or Work Email *
+                    WhatsApp or Email *
                   </label>
                   <input
                     id="audit-contact"
@@ -500,32 +527,16 @@ export const DigitalPage: React.FC<DigitalPageProps> = ({ initialHash, onNavigat
                     required
                     value={contactInfo}
                     onChange={(e) => setContactInfo(e.target.value)}
-                    placeholder="+94 77 123 4567 or founder@brand.com"
-                    className="min-h-[44px] w-full rounded-xl border border-white/15 bg-[#040B1A] px-4 py-3 text-sm text-white placeholder-[#94A3B8]/60 focus:border-[#00E5FF] focus:outline-none"
+                    placeholder="+94 77 123 4567"
+                    className="glass-input w-full rounded-xl px-4 py-3.5 text-sm text-[#181A2A] placeholder-slate-400 focus:outline-none"
                   />
                 </div>
-              </div>
-
-              <div>
-                <label
-                  htmlFor="audit-interest"
-                  className="mb-2 block font-stat text-xs font-bold text-slate-200"
-                >
-                  Selected Retainer or Sprint Interest
-                </label>
-                <input
-                  id="audit-interest"
-                  type="text"
-                  value={selectedInterest}
-                  onChange={(e) => setSelectedInterest(e.target.value)}
-                  className="min-h-[44px] w-full rounded-xl border border-white/15 bg-[#040B1A] px-4 py-3 text-sm text-[#00E5FF] focus:border-[#00E5FF] focus:outline-none"
-                />
               </div>
 
               {formError && (
                 <div
                   role="alert"
-                  className="rounded-xl border border-rose-500/40 bg-rose-950/40 px-4 py-3 text-sm text-rose-200"
+                  className="rounded-xl border border-rose-200 bg-rose-50/90 px-4 py-3 text-sm font-medium text-rose-700"
                 >
                   {formError}
                 </div>
@@ -534,12 +545,10 @@ export const DigitalPage: React.FC<DigitalPageProps> = ({ initialHash, onNavigat
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-xl bg-[#0066FF] px-6 py-4 font-[Plus_Jakarta_Sans] text-base font-extrabold text-white royal-glow transition hover:bg-[#1a75ff] disabled:opacity-60"
+                className="btn-glass-orange inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-xl px-6 py-4 text-base font-bold text-white disabled:opacity-60"
               >
                 <span>
-                  {isSubmitting
-                    ? 'Submitting Audit Request...'
-                    : 'Send My Free 3-Minute Loom Audit'}
+                  {isSubmitting ? 'Submitting Request...' : 'Send Free 3-Minute Loom Audit'}
                 </span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </button>

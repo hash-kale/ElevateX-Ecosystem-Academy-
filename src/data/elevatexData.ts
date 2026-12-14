@@ -1,14 +1,52 @@
+import avatarStudent from '../assets/images/avatar_minimal_student_1797269836624.jpg';
+import avatarMentor from '../assets/images/avatar_minimal_mentor_1797269837452.jpg';
+import avatarCreative from '../assets/images/avatar_minimal_creative_1797269837130.jpg';
+import avatarAnalytics from '../assets/images/avatar_minimal_analytics_1797269837923.jpg';
+import avatarTalent from '../assets/images/avatar_minimal_talent_1797269838477.jpg';
+import avatarCmo from '../assets/images/avatar_minimal_cmo_1797269837364.jpg';
+
 export type RoutePath = '/' | '/academy' | '/digital' | '/talent' | '/advisory';
+
+export const AVATAR_ASSETS = {
+  studentSuccessLead: avatarStudent,
+  liveMentor: avatarMentor,
+  creativeStrategist: avatarCreative,
+  trackingData: avatarAnalytics,
+  talentPodLead: avatarTalent,
+  cmoAdvisor: avatarCmo,
+} as const;
+
+export const HERO_COMMUNITY_AVATARS = [
+  {
+    src: AVATAR_ASSETS.studentSuccessLead,
+    alt: 'Academy student and performance marketing trainee',
+    label: 'Academy Student',
+  },
+  {
+    src: AVATAR_ASSETS.creativeStrategist,
+    alt: 'Creative strategist and AI content producer',
+    label: 'Creative Strategist',
+  },
+  {
+    src: AVATAR_ASSETS.trackingData,
+    alt: 'GA4 tracking and analytics specialist',
+    label: 'Tracking & GA4',
+  },
+  {
+    src: AVATAR_ASSETS.talentPodLead,
+    alt: 'Remote growth pod operator and media buyer',
+    label: 'Growth Operator',
+  },
+] as const;
 
 export interface FlywheelStage {
   id: string;
   step: string;
-  title: string;
+  shortTitle: string;
   route: RoutePath;
-  subbrand: string;
-  summary: string;
-  inputLabel: string;
-  outputLabel: string;
+  avatarUrl: string;
+  avatarAlt: string;
+  tooltipOutcome: string;
   metric: string;
 }
 
@@ -16,50 +54,82 @@ export const FLYWHEEL_STAGES: FlywheelStage[] = [
   {
     id: 'academy',
     step: '01',
-    title: 'Academy Training Labs',
+    shortTitle: 'Academy Student',
     route: '/academy',
-    subbrand: 'academy.elevatex.lk',
-    summary:
-      'Students execute live Meta, Google, and TikTok campaigns using Academy-funded ad budgets instead of writing theoretical exams.',
-    inputLabel: '12-Week Live Budget Labs',
-    outputLabel: 'Verified Campaign Portfolios',
+    avatarUrl: AVATAR_ASSETS.studentSuccessLead,
+    avatarAlt: 'ElevateX Academy cohort student avatar',
+    tooltipOutcome: '0% Written Exams · LKR 8,000 Live Ad Spend',
     metric: 'LKR 8,000 Live Spend / Student',
   },
   {
     id: 'digital',
     step: '02',
-    title: 'Paid 3-Person Agency Pods',
+    shortTitle: 'Agency Pod Lead',
     route: '/digital',
-    subbrand: 'digital.elevatex.lk',
-    summary:
-      'Top graduates pair up into supervised Creative, Media Buying, and Tracking pods to deliver ROI campaigns for Sri Lankan SMEs and global brands.',
-    inputLabel: 'Creative + Ads + GA4 Pods',
-    outputLabel: 'Measurable Client Pipeline',
+    avatarUrl: AVATAR_ASSETS.liveMentor,
+    avatarAlt: 'ElevateX Live Campaign Mentor and Media Buyer avatar',
+    tooltipOutcome: '3.8x Avg. Pod ROAS · Paid Internships',
     metric: 'Paid Internships on Graduation',
   },
   {
     id: 'talent',
     step: '03',
-    title: 'IT Talent & Global Growth Pods',
+    shortTitle: 'IT Talent Specialist',
     route: '/talent',
-    subbrand: 'talent.elevatex.lk',
-    summary:
-      'Proven pod operators transition into direct full-time roles at Sri Lankan IT companies or dedicated USD remote growth pods for overseas founders.',
-    inputLabel: '48-Hour Vetted Matching',
-    outputLabel: '50%–65% Overseas Cost Savings',
+    avatarUrl: AVATAR_ASSETS.talentPodLead,
+    avatarAlt: 'ElevateX IT Talent and Remote Growth Pod Lead avatar',
+    tooltipOutcome: '48-Hr Matching · 50%–65% Global Savings',
     metric: 'Zero-Cost Tool Upskilling',
   },
   {
     id: 'advisory',
     step: '04',
-    title: 'Fractional CMO Advisory',
+    shortTitle: 'Fractional CMO',
     route: '/advisory',
-    subbrand: 'advisory.elevatex.lk',
-    summary:
-      'Senior growth strategists guide corporate sponsors, high-growth startups, and pod operations—feeding real briefs back into the Academy.',
-    inputLabel: 'Board-Level Growth Strategy',
-    outputLabel: 'Sponsor Tracks & Pod Briefs',
+    avatarUrl: AVATAR_ASSETS.cmoAdvisor,
+    avatarAlt: 'ElevateX Fractional CMO and Advisory Lead avatar',
+    tooltipOutcome: 'LKR 45K–75K/mo Strategy Governance',
     metric: 'LKR 45K–75K/mo Retainers',
+  },
+];
+
+export interface PodShowcaseRole {
+  id: string;
+  role: string;
+  seatLabel: string;
+  avatarUrl: string;
+  avatarAlt: string;
+  focus: string;
+  kpiTarget: string;
+}
+
+export const POD_SHOWCASE_ROLES: PodShowcaseRole[] = [
+  {
+    id: 'pod-creative',
+    role: 'Creative Strategist',
+    seatLabel: 'Pod Seat 01',
+    avatarUrl: AVATAR_ASSETS.creativeStrategist,
+    avatarAlt: 'Creative Strategist and AI content lead avatar',
+    focus: 'Ad hooks, scripts & AI visuals',
+    kpiTarget: '2.4%+ Thumbstop & CTR Lift',
+  },
+  {
+    id: 'pod-mediabuyer',
+    role: 'Media Buyer',
+    seatLabel: 'Pod Seat 02',
+    avatarUrl: AVATAR_ASSETS.liveMentor,
+    avatarAlt: 'Live campaign mentor and media buyer avatar',
+    focus: 'Meta, TikTok & Google campaign scaling',
+    kpiTarget: '3.8x+ Blended Campaign ROAS',
+  },
+  {
+    id: 'pod-tracking',
+    role: 'Tracking & Analytics Specialist',
+    seatLabel: 'Pod Seat 03',
+    avatarUrl: AVATAR_ASSETS.trackingData,
+    avatarAlt: 'Tracking, GA4 and Data Specialist avatar',
+    focus: 'GA4, Meta Pixel & ROAS reporting',
+    kpiTarget: '98%+ Conversion Attribution Match',
   },
 ];
 
@@ -69,7 +139,6 @@ export interface PillarCardData {
   domain: string;
   title: string;
   audience: string;
-  description: string;
   highlights: string[];
   ctaLabel: string;
 }
@@ -81,8 +150,6 @@ export const PILLAR_CARDS: PillarCardData[] = [
     domain: 'academy.elevatex.lk',
     title: 'ElevateX Academy',
     audience: 'Students, Career Switchers & SME Teams',
-    description:
-      '12-week AI-first performance marketing diploma, 4-week specialist bootcamps, and 8-week B2B corporate sponsorship tracks with zero written exams.',
     highlights: ['LKR 6K–8K live ad budget included', 'Bilingual English & Singlish labs', 'Direct paid pod transition'],
     ctaLabel: 'Explore Academy',
   },
@@ -92,8 +159,6 @@ export const PILLAR_CARDS: PillarCardData[] = [
     domain: 'digital.elevatex.lk',
     title: 'ElevateX Digital Agency',
     audience: 'Sri Lankan SMEs & Global D2C / SaaS Brands',
-    description:
-      'ROI-engineered paid acquisition, AI creative velocity, conversion tracking, and automated Looker Studio reporting built to scale pipeline.',
     highlights: ['Local LKR & Global USD tiers', '3-minute Loom video ad audits', 'Meta CAPI, PMax & CRO funnels'],
     ctaLabel: 'View Agency Packages',
   },
@@ -103,8 +168,6 @@ export const PILLAR_CARDS: PillarCardData[] = [
     domain: 'talent.elevatex.lk',
     title: 'ElevateX Talent & Pods',
     audience: 'IT Firms & Overseas Founders',
-    description:
-      'Hire pre-vetted, AI-trained performance marketers in 48 hours via direct placement, staff augmentation, or supervised USD Remote Growth Pods.',
     highlights: ['Full-stack pods from $950/mo', 'Senior strategist QA included', 'Zero-cost AI & MarTech upskilling'],
     ctaLabel: 'Hire Growth Talent',
   },
@@ -114,165 +177,29 @@ export const PILLAR_CARDS: PillarCardData[] = [
     domain: 'advisory.elevatex.lk',
     title: 'ElevateX Advisory',
     audience: 'Scaling Founders & Corporate Leadership',
-    description:
-      'Fractional CMO oversight, funnel teardowns, media-buying governance, and quarterly revenue roadmaps without full-time executive overhead.',
     highlights: ['LKR 45K–75K/mo senior retainers', 'Weekly growth sprint reviews', 'Direct Cal.com discovery calls'],
     ctaLabel: 'Book CMO Discovery',
   },
 ];
 
-export interface CurriculumModule {
+export interface CurriculumTrackSummary {
   badge: string;
   title: string;
-  duration: string;
-  topics: string;
-  deliverable: string;
-  tools: string[];
 }
 
-export type TrackKey = 'diploma' | 'bootcamps' | 'b2b';
-
-export const CURRICULUM_TRACKS: Record<
-  TrackKey,
-  {
-    label: string;
-    subtitle: string;
-    modules: CurriculumModule[];
-  }
-> = {
-  diploma: {
-    label: '12-Week Flagship Diploma',
-    subtitle: 'AI-First Performance Marketing · 7 Modules · Academy-Funded Ad Spend',
-    modules: [
-      {
-        badge: 'Module 01',
-        duration: 'Weeks 1–2',
-        title: 'Foundations of Modern Growth & Offer Engineering',
-        topics:
-          'TOFU/MOFU/BOFU funnel architecture, customer avatar mapping, why boosting posts fails versus objective media buying, irresistible lead magnets, and high-converting mobile landing pages.',
-        deliverable: 'Customer avatar blueprint + live mobile-first conversion landing page.',
-        tools: ['Framer / Carrd', 'Funnel Mapping', 'Offer Matrix'],
-      },
-      {
-        badge: 'Module 02',
-        duration: 'Weeks 3–4',
-        title: 'AI Creative Studio & Viral Content Production',
-        topics:
-          'Direct-response ad copywriting (PAS, AIDA, Hook-Story-Offer) in English and Singlish using LLMs, AI static ad generation, and high-retention vertical Reels/TikTok editing in CapCut.',
-        deliverable: '6 AI static ad variations + 3 short-form vertical video ads ready for split testing.',
-        tools: ['ChatGPT / Claude', 'Midjourney / Flux', 'CapCut Pro'],
-      },
-      {
-        badge: 'Module 03',
-        duration: 'Weeks 5–7',
-        title: 'Meta Ads Mastery — Facebook & Instagram (Live Budget Lab)',
-        topics:
-          'Business Manager security, Domain Verification, Meta Pixel and Conversions API (CAPI) setup, Advantage+ vs. manual CBO/ABO campaign structures, and launching live campaigns using Academy funds.',
-        deliverable: 'Live Meta Lead Gen or Sales campaign with a documented 7-day optimization log.',
-        tools: ['Meta Ads Manager', 'Meta CAPI', 'Academy Ad Budget'],
-      },
-      {
-        badge: 'Module 04',
-        duration: 'Weeks 8–9',
-        title: 'Google Ads & High-Intent Search Capture',
-        topics:
-          'Commercial keyword research, match types, negative keyword hygiene, Quality Score, Responsive Search Ads (RSAs), Performance Max (PMax), YouTube lead ads, and Google Business Profile local SEO.',
-        deliverable: 'Complete Google Search + Retargeting campaign build with verified conversion actions.',
-        tools: ['Google Ads', 'Keyword Planner', 'Performance Max'],
-      },
-      {
-        badge: 'Module 05',
-        duration: 'Week 10',
-        title: 'TikTok Ads, LinkedIn B2B & Omnichannel Retargeting',
-        topics:
-          'Spark Ads and creative velocity on TikTok Ads Manager, LinkedIn Ads account-based targeting for B2B SaaS and IT firms, and multi-channel retargeting ladders.',
-        deliverable: 'B2B LinkedIn campaign architecture or TikTok Spark Ad creative testing brief.',
-        tools: ['TikTok Ads Manager', 'LinkedIn Campaign Manager'],
-      },
-      {
-        badge: 'Module 06',
-        duration: 'Week 11',
-        title: 'Analytics, Attribution & Live Client Reporting',
-        topics:
-          'Installing Google Tag Manager (GTM), firing custom button, form, and purchase events in GA4, UTM naming governance, and building automated live Looker Studio client dashboards.',
-        deliverable: 'Live, shareable Looker Studio dashboard connected to active campaign metrics.',
-        tools: ['Google Tag Manager', 'GA4', 'Looker Studio'],
-      },
-      {
-        badge: 'Module 07',
-        duration: 'Week 12',
-        title: 'Capstone Pod Project, Freelancing & Career Launch',
-        topics:
-          'Collaborating inside a 3-person Agency Pod to audit a real Sri Lankan SME or international brand, recording a 3-minute Loom video audit, pitching a 30-day growth proposal, and finalizing your portfolio.',
-        deliverable: 'Verified Notion Portfolio + 3-minute client Loom audit + ElevateX Pod placement review.',
-        tools: ['Notion Portfolio', 'Loom', 'Agency Pod Brief'],
-      },
-    ],
-  },
+export const CURRICULUM_TRACKS: Record<'bootcamps' | 'b2b', { modules: CurriculumTrackSummary[] }> = {
   bootcamps: {
-    label: '4-Week Intensive Bootcamps',
-    subtitle: '3 Focused Specialist Tracks · Fast-Track Execution',
     modules: [
-      {
-        badge: 'Bootcamp A',
-        duration: '4 Weeks',
-        title: 'Meta & TikTok Paid Acquisition Specialist',
-        topics:
-          'Week 1: BM security, Pixel + CAPI event deduplication & testing matrices. Week 2: AI UGC scripting & 3-second hook testing. Week 3: Live budget CBO scaling & bid caps. Week 4: Automated ROAS optimization playbooks.',
-        deliverable: 'Live scaled Meta/TikTok ad account + creative testing matrix.',
-        tools: ['Meta CAPI', 'TikTok Ads', 'CapCut'],
-      },
-      {
-        badge: 'Bootcamp B',
-        duration: '4 Weeks',
-        title: 'Google Ads, Technical SEO & GEO',
-        topics:
-          'Week 1: Search intent mapping & RSAs. Week 2: Performance Max & YouTube conversion funnels. Week 3: Technical SEO audits, Core Web Vitals & Schema. Week 4: Generative Engine Optimization (GEO) for ChatGPT, Gemini & Perplexity.',
-        deliverable: 'Technical SEO/GEO audit + live Google Search/PMax campaign.',
-        tools: ['Google Ads', 'Search Console', 'GEO Frameworks'],
-      },
-      {
-        badge: 'Bootcamp C',
-        duration: '4 Weeks',
-        title: 'Conversion Tracking, GA4 & Marketing Automation',
-        topics:
-          'Week 1: GTM containers, triggers & server-side tagging foundations. Week 2: GA4 custom events & UTM governance. Week 3: Executive Looker Studio dashboards. Week 4: HubSpot, Brevo & WhatsApp/Zapier lead nurture flows.',
-        deliverable: 'End-to-end automated CRM lead pipeline + live Looker Studio dashboard.',
-        tools: ['GTM', 'GA4', 'Looker Studio', 'Zapier / HubSpot'],
-      },
+      { badge: 'Bootcamp A', title: 'Meta & TikTok Paid Acquisition Specialist' },
+      { badge: 'Bootcamp B', title: 'Google Ads, Technical SEO & GEO' },
+      { badge: 'Bootcamp C', title: 'Conversion Tracking, GA4 & Marketing Automation' },
     ],
   },
   b2b: {
-    label: '8-Week B2B Work & Learn',
-    subtitle: 'Corporate Sponsorship Track · Train Staff on Live Company Campaigns',
     modules: [
-      {
-        badge: 'Phase 01',
-        duration: 'Weeks 1–2',
-        title: 'Sponsoring Company Growth & Funnel Audit',
-        topics:
-          'Auditing the sponsoring SME or enterprise team\'s existing social channels, ad account history, conversion leaks, offer positioning, and competitor ad libraries.',
-        deliverable: 'Full company digital growth audit & 60-day execution roadmap.',
-        tools: ['Meta Ad Library', 'Funnel Audit Sheet'],
-      },
-      {
-        badge: 'Phase 02',
-        duration: 'Weeks 3–4',
-        title: 'Brand AI Creative Kit & Tracking Infrastructure',
-        topics:
-          'Building repeatable AI creative templates aligned to company brand guidelines, alongside verified Meta Pixel, Conversions API, GTM, and GA4 conversion tracking.',
-        deliverable: 'Verified Pixel/GA4 tracking + branded AI ad creative kit.',
-        tools: ['GTM / GA4', 'Meta CAPI', 'Brand AI Prompts'],
-      },
-      {
-        badge: 'Phase 03',
-        duration: 'Weeks 5–8',
-        title: 'Live Campaign Execution & Internal SOP Handover',
-        topics:
-          'Launching, split-testing, and optimizing the company\'s live lead-generation or e-commerce campaigns under senior ElevateX mentor supervision, ending with a documented SOP manual.',
-        deliverable: 'Live company Looker Studio dashboard + internal marketing SOP playbook.',
-        tools: ['Live Ad Account', 'Looker Studio', 'Notion SOP'],
-      },
+      { badge: 'Phase 01', title: 'Sponsoring Company Growth & Funnel Audit' },
+      { badge: 'Phase 02', title: 'Brand AI Creative Kit & Tracking Infrastructure' },
+      { badge: 'Phase 03', title: 'Live Campaign Execution & Internal SOP Handover' },
     ],
   },
 };
@@ -284,11 +211,9 @@ export interface TuitionPlan {
   basePriceLkr: number;
   bankDiscountEligible: boolean;
   featured?: boolean;
-  category: 'diploma' | 'bootcamp' | 'corporate';
-  checkoutValue: string;
   scheduleSummaryPayhere: string;
   scheduleSummaryBank: string;
-  installments: { label: string; payhere: number; bank: number }[];
+  installments: { payhere: number; bank: number }[];
   features: string[];
 }
 
@@ -300,16 +225,13 @@ export const TUITION_PLANS: TuitionPlan[] = [
     basePriceLkr: 45000,
     bankDiscountEligible: true,
     featured: true,
-    category: 'diploma',
-    checkoutValue: "Founder's Early-Bird (LKR 45,000)",
     scheduleSummaryPayhere: '100% upfront before Week 1 · Save LKR 10,000',
     scheduleSummaryBank: 'Includes LKR 1,500 Bank Transfer discount (Base LKR 45,000)',
-    installments: [{ label: 'Full Upfront Tuition', payhere: 45000, bank: 43500 }],
+    installments: [{ payhere: 45000, bank: 43500 }],
     features: [
       'LKR 8,000 Academy-funded live ad budget',
       'All 7 Diploma modules & live weekend labs',
       'Priority Paid Agency Pod interview track',
-      'Verified Notion portfolio & certification',
     ],
   },
   {
@@ -318,16 +240,13 @@ export const TUITION_PLANS: TuitionPlan[] = [
     badge: 'One-Time',
     basePriceLkr: 55000,
     bankDiscountEligible: true,
-    category: 'diploma',
-    checkoutValue: 'Standard Full Payment (LKR 55,000)',
     scheduleSummaryPayhere: 'Single upfront enrollment payment',
     scheduleSummaryBank: 'Includes LKR 1,500 Bank Transfer discount (Base LKR 55,000)',
-    installments: [{ label: 'Full Upfront Tuition', payhere: 55000, bank: 53500 }],
+    installments: [{ payhere: 55000, bank: 53500 }],
     features: [
       'LKR 8,000 Academy-funded live ad budget',
       'All 7 Diploma modules & live Q&A clinics',
       'Meta, Google, TikTok & GA4 lab reviews',
-      'Verified Notion portfolio & certification',
     ],
   },
   {
@@ -336,19 +255,13 @@ export const TUITION_PLANS: TuitionPlan[] = [
     badge: '2 Splits',
     basePriceLkr: 58000,
     bankDiscountEligible: true,
-    category: 'diploma',
-    checkoutValue: '2-Installment Plan (LKR 58,000)',
     scheduleSummaryPayhere: 'LKR 30,000 Registration + LKR 28,000 at Week 5',
     scheduleSummaryBank: 'LKR 28,500 Registration + LKR 28,000 at Week 5',
-    installments: [
-      { label: 'Installment 1 (Registration)', payhere: 30000, bank: 28500 },
-      { label: 'Installment 2 (Week 5)', payhere: 28000, bank: 28000 },
-    ],
+    installments: [{ payhere: 30000, bank: 28500 }],
     features: [
       'Split tuition across 2 monthly paychecks',
       'LKR 10,000 deposit locks seat immediately',
       'Live Ad Budget unlocked at Week 5',
-      'Full Pod & Talent placement access',
     ],
   },
   {
@@ -357,20 +270,13 @@ export const TUITION_PLANS: TuitionPlan[] = [
     badge: 'Student Easy',
     basePriceLkr: 60000,
     bankDiscountEligible: true,
-    category: 'diploma',
-    checkoutValue: '3-Month Easy Plan (LKR 60,000)',
     scheduleSummaryPayhere: 'LKR 22,000 Reg + LKR 19,000 Wk 5 + LKR 19,000 Wk 9',
     scheduleSummaryBank: 'LKR 20,500 Reg + LKR 19,000 Wk 5 + LKR 19,000 Wk 9',
-    installments: [
-      { label: 'Month 1 (Registration)', payhere: 22000, bank: 20500 },
-      { label: 'Month 2 (Week 5)', payhere: 19000, bank: 19000 },
-      { label: 'Month 3 (Week 9)', payhere: 19000, bank: 19000 },
-    ],
+    installments: [{ payhere: 22000, bank: 20500 }],
     features: [
       'Lowest upfront barrier for uni students',
       'LKR 10,000 deposit locks seat immediately',
       'Live Ad Budget unlocked at Week 5',
-      'Full Diploma certification & portfolio',
     ],
   },
   {
@@ -379,16 +285,13 @@ export const TUITION_PLANS: TuitionPlan[] = [
     badge: 'Track A / B / C',
     basePriceLkr: 25000,
     bankDiscountEligible: true,
-    category: 'bootcamp',
-    checkoutValue: '4-Week Bootcamp (LKR 25,000)',
     scheduleSummaryPayhere: 'LKR 25,000 full or LKR 15,000 + LKR 12,000 split',
     scheduleSummaryBank: 'LKR 23,500 via Bank Transfer (Save LKR 1,500)',
-    installments: [{ label: '4-Week Specialist Tuition', payhere: 25000, bank: 23500 }],
+    installments: [{ payhere: 25000, bank: 23500 }],
     features: [
       'Choose Meta/TikTok, Google/GEO, or GA4/Automation',
       '4 intensive weekend live labs + critiques',
       'Production-ready live asset deliverable',
-      'Credit toward Full Diploma upgrade',
     ],
   },
   {
@@ -397,16 +300,13 @@ export const TUITION_PLANS: TuitionPlan[] = [
     badge: '8-Week Work & Learn',
     basePriceLkr: 45000,
     bankDiscountEligible: true,
-    category: 'corporate',
-    checkoutValue: 'B2B Corporate Seat (LKR 45,000)',
     scheduleSummaryPayhere: 'LKR 45,000 / staff (LKR 40,000 / seat for 2+ staff)',
     scheduleSummaryBank: 'LKR 43,500 / staff via Corporate Bank Transfer',
-    installments: [{ label: 'Corporate Sponsorship Seat', payhere: 45000, bank: 43500 }],
+    installments: [{ payhere: 45000, bank: 43500 }],
     features: [
       'Employee trains directly on company ad account',
       'Includes company funnel audit & SOP manual',
       'Volume rate LKR 40,000/seat for 2+ staff',
-      'Corporate invoice & tax receipt issued',
     ],
   },
 ];
@@ -417,7 +317,6 @@ export interface AgencyPackage {
   price: string;
   cadence: string;
   popular?: boolean;
-  bestFor: string;
   deliverables: string[];
 }
 
@@ -427,12 +326,10 @@ export const AGENCY_LOCAL_PACKAGES: AgencyPackage[] = [
     name: 'Launch & Lead Gen',
     price: 'LKR 35,000',
     cadence: '/mo',
-    bestFor: 'Local SMEs & service businesses starting structured lead generation.',
     deliverables: [
       'Meta Ads management (2 core campaigns)',
       '6 custom AI-enhanced static creatives / mo',
       'Meta Pixel & WhatsApp lead routing setup',
-      'Monthly ROI & CPL summary report',
     ],
   },
   {
@@ -441,12 +338,10 @@ export const AGENCY_LOCAL_PACKAGES: AgencyPackage[] = [
     price: 'LKR 65,000',
     cadence: '/mo',
     popular: true,
-    bestFor: 'Growing Sri Lankan brands scaling multi-channel sales and inbound leads.',
     deliverables: [
       'Meta Ads + Google Search or TikTok Ads',
       '4 edited short-form Reels + 8 static creatives',
       'Conversions API (CAPI) + GA4 event tracking',
-      'Live Looker Studio client dashboard',
     ],
   },
   {
@@ -454,11 +349,9 @@ export const AGENCY_LOCAL_PACKAGES: AgencyPackage[] = [
     name: 'Full-Stack Growth Partner',
     price: 'LKR 120,000+',
     cadence: '/mo',
-    bestFor: 'Established SMEs & e-commerce stores needing end-to-end acquisition.',
     deliverables: [
       'Omnichannel ads (Meta, Google PMax, TikTok, LinkedIn)',
       'Landing page CRO & WhatsApp/CRM automation',
-      'SEO content engine + weekly strategist syncs',
       'Dedicated 3-person Pod + Senior Strategist',
     ],
   },
@@ -470,12 +363,10 @@ export const AGENCY_USD_PACKAGES: AgencyPackage[] = [
     name: 'Growth Starter',
     price: '$750',
     cadence: '/mo',
-    bestFor: 'Seed startups & boutique D2C brands validating paid acquisition.',
     deliverables: [
       'Single-channel management (Meta or Google)',
       '8 AI-assisted direct-response creatives / mo',
       'GA4 + Pixel / CAPI conversion hygiene',
-      'Bi-weekly Loom optimization breakdowns',
     ],
   },
   {
@@ -484,11 +375,9 @@ export const AGENCY_USD_PACKAGES: AgencyPackage[] = [
     price: '$1,450',
     cadence: '/mo',
     popular: true,
-    bestFor: 'Scaling B2B SaaS, e-commerce, and service brands seeking predictable ROAS.',
     deliverables: [
       'Multi-channel management (Meta + Google + TikTok)',
       '14 static & short-form video ad variations / mo',
-      'Weekly creative hook testing & bid scaling',
       'Real-time Looker Studio attribution dashboard',
     ],
   },
@@ -497,11 +386,9 @@ export const AGENCY_USD_PACKAGES: AgencyPackage[] = [
     name: 'Full-Stack Growth Partner',
     price: '$2,500+',
     cadence: '/mo',
-    bestFor: 'High-velocity international teams needing full funnel, CRO & CMO oversight.',
     deliverables: [
       'Full-funnel Meta, Google PMax, LinkedIn & SEO/GEO',
       'Custom CRO landing pages & CRM nurture flows',
-      'Weekly Fractional CMO growth sprints',
       'Dedicated ElevateX Senior Pod',
     ],
   },
@@ -535,8 +422,6 @@ export interface TalentPodTier {
   cadence: string;
   featured?: boolean;
   commitment: string;
-  composition: string;
-  idealFor: string;
   features: string[];
 }
 
@@ -547,13 +432,10 @@ export const TALENT_POD_TIERS: TalentPodTier[] = [
     price: '$950',
     cadence: '/mo',
     commitment: '20 hrs / week · Senior QA included',
-    composition: '1 Vetted AI-Trained Performance Marketer',
-    idealFor: 'Founders who need consistent weekly campaign management, creative testing, and reporting.',
     features: [
       'Pre-vetted from top 15% of Academy graduates',
       'Weekly senior ElevateX strategist QA review',
       'Zero-cost continuous AI & MarTech tool upskilling',
-      '48-hour matching & Slack/Asana onboarding',
     ],
   },
   {
@@ -563,12 +445,9 @@ export const TALENT_POD_TIERS: TalentPodTier[] = [
     cadence: '/mo',
     featured: true,
     commitment: '40 hrs / week · Dedicated operator',
-    composition: '1 Full-Time Growth Specialist + Senior Strategist Oversight',
-    idealFor: 'Growing SaaS and D2C teams replacing $4,500+ US/UK junior marketing hires.',
     features: [
       'Full-time execution across Meta, Google, TikTok & GA4',
       'Senior Strategist escalation & monthly roadmap QA',
-      'Zero-cost ongoing AI workflow & CAPI upskilling',
       'Free 14-day replacement guarantee',
     ],
   },
@@ -578,13 +457,10 @@ export const TALENT_POD_TIERS: TalentPodTier[] = [
     price: '$2,800',
     cadence: '/mo',
     commitment: 'Full-Time Marketer + Part-Time Creative + Senior Lead',
-    composition: 'Complete 3-Function Remote Growth Department',
-    idealFor: 'High-velocity brands scaling creative output, paid media, and CRO simultaneously.',
     features: [
       '40 hrs/wk Media Buyer + 20 hrs/wk Video/Design Creative',
       'Dedicated GTM/Looker Studio attribution setup',
       'Bi-weekly Fractional Growth Lead strategy sync',
-      'Zero-cost tool & platform upskilling included',
     ],
   },
 ];
@@ -595,12 +471,10 @@ export const ADVISORY_RETAINERS = [
     name: 'Growth Advisory Retainer',
     price: 'LKR 45,000',
     cadence: '/mo',
-    scope: 'For founders with an internal junior marketer or agency needing senior direction.',
     deliverables: [
       'Bi-weekly 60-min CMO strategy & metric review calls',
       'Ad account & funnel teardown audits',
       'Monthly campaign testing & budget allocation roadmap',
-      'Async WhatsApp/Slack executive counsel',
     ],
   },
   {
@@ -609,12 +483,10 @@ export const ADVISORY_RETAINERS = [
     price: 'LKR 75,000',
     cadence: '/mo',
     featured: true,
-    scope: 'For scaling Sri Lankan SMEs & tech firms building an internal revenue engine.',
     deliverables: [
       'Weekly 60-min leadership & growth sprint reviews',
       'Full media-buying governance & agency accountability',
       'Marketing team hiring interviews & KPI scorecards',
-      'Quarterly revenue & channel expansion blueprint',
     ],
   },
 ];
@@ -625,100 +497,100 @@ export interface SuccessStory {
   id: string;
   category: StoryCategory;
   categoryLabel: string;
-  cohort: string;
   name: string;
   roleAndCompany: string;
+  avatarUrl: string;
   headlineMetric: string;
   metricContext: string;
-  beforeState: string;
   outcomeSummary: string;
-  stack: string;
+  notionLabel: string;
+  verifiedArtifacts: string[];
 }
 
 export const SUCCESS_STORIES: SuccessStory[] = [
   {
     id: 'story-1',
     category: 'placement',
-    categoryLabel: 'IT Placement',
-    cohort: '12-Week Flagship Diploma',
-    name: 'Kavindu Jayasinghe',
-    roleAndCompany: 'Performance Marketing Analyst · Colombo SaaS Firm',
-    headlineMetric: '48 Hours',
-    metricContext: 'Placed after graduation portfolio review',
-    beforeState: 'Final-year undergrad with zero live ad-account access',
+    categoryLabel: 'Batch 01 Graduate',
+    name: 'Nethmi Perera',
+    roleAndCompany: 'Brand Strategist & Paid Media · Colombo D2C',
+    avatarUrl: AVATAR_ASSETS.creativeStrategist,
+    headlineMetric: '4.2x ROAS',
+    metricContext: 'LKR 240 CPA · Academy Live Budget Lab',
     outcomeSummary:
-      'Built a live Meta CAPI + Looker Studio lead-gen case study with Academy funds and secured a full-time SaaS growth role in 2 days.',
-    stack: 'Meta CAPI · Google Ads · Looker Studio',
+      'Built a live Meta CAPI + Looker Studio lead-gen case study with Academy funds and stepped into a Brand Strategist role.',
+    notionLabel: 'View Live Portfolio',
+    verifiedArtifacts: ['Live Looker Studio ROAS Board', 'Meta CAPI Event Deduplication Log', '3-Min Loom Campaign Audit'],
   },
   {
     id: 'story-2',
     category: 'agency',
     categoryLabel: 'Alumni Agency Win',
-    cohort: '3-Person Pod · ElevateX Digital',
-    name: 'Nethmi Perera & Pod 04',
-    roleAndCompany: 'Lead Media Buyer · Ceylon Wellness D2C Account',
+    name: 'Kavindu Jayasinghe',
+    roleAndCompany: 'Funnel & Landing Page Builder · Ceylon Wellness',
+    avatarUrl: AVATAR_ASSETS.studentSuccessLead,
     headlineMetric: '4.1x ROAS',
-    metricContext: 'Scaled in 60 days from LKR 1.8x baseline',
-    beforeState: 'Client relied on boosted Instagram posts with broken Pixel tracking',
+    metricContext: 'LKR 215 / Sale · Mobile CRO & Paid Funnel',
     outcomeSummary:
-      'Repaired GTM/CAPI deduplication and launched 12 AI static + CapCut Reels variations, cutting cost-per-purchase by 44%.',
-    stack: 'Meta Ads · CapCut Reels · Server CAPI',
+      'Rebuilt the mobile checkout funnel with GTM/CAPI deduplication and launched 12 AI static variations, cutting CPL by 44%.',
+    notionLabel: 'View Live Portfolio',
+    verifiedArtifacts: ['4.1x ROAS Scaling Matrix', 'Mobile Funnel Conversion Audit', 'Server CAPI Attribution Audit'],
   },
   {
     id: 'story-3',
     category: 'placement',
     categoryLabel: 'USD Remote Pod',
-    cohort: 'Bootcamp A + Tracking Lab',
     name: 'Shenal Fernando',
-    roleAndCompany: 'Remote Paid Acquisition Specialist · UK E-Commerce Brand',
-    headlineMetric: '$1,650/mo',
-    metricContext: 'Full-Time Solo Pod with senior strategist QA',
-    beforeState: 'Freelance social media coordinator managing organic calendars',
+    roleAndCompany: 'IT Talent & Remote Growth Pod Lead · UK Brand',
+    avatarUrl: AVATAR_ASSETS.talentPodLead,
+    headlineMetric: '-51% CPL',
+    metricContext: '$1,650/mo Solo Pod · Matched in 48 Hours',
     outcomeSummary:
-      'Transitioned into paid media buying and automated GA4 attribution, matching into a UK retail growth team within 10 days.',
-    stack: 'TikTok Spark Ads · Meta CBO · GA4',
+      'Transitioned into paid media buying and automated GA4 attribution, matching into a UK retail growth team in 48 hours.',
+    notionLabel: 'View Live Portfolio',
+    verifiedArtifacts: ['UK Apparel Spark Ad Win-Rate Log', 'GA4 UTM Governance Sheet', '14-Day CBO Scaling Brief'],
   },
   {
     id: 'story-4',
     category: 'agency',
     categoryLabel: 'Alumni Agency Win',
-    cohort: 'B2B Pod · Global SaaS',
     name: 'Dinithi Wickramasinghe',
-    roleAndCompany: 'Growth Strategist · Singapore Fintech Pilot',
+    roleAndCompany: 'Tracking & GA4 Specialist · Singapore Fintech',
+    avatarUrl: AVATAR_ASSETS.trackingData,
     headlineMetric: '+165% Demos',
-    metricContext: 'Qualified pipeline lift in 90-day pilot',
-    beforeState: 'High-CPC LinkedIn campaigns with unsegmented landing pages',
+    metricContext: '-38% CPL · Google Search & LinkedIn B2B',
     outcomeSummary:
-      'Rebuilt the conversion landing page and paired Google high-intent search with LinkedIn retargeting, dropping CPL by 38%.',
-    stack: 'Google Search · LinkedIn B2B · CRO Funnel',
+      'Installed clean server-side GA4 tracking and paired Google high-intent search with LinkedIn retargeting, dropping CPL by 38%.',
+    notionLabel: 'View Live Portfolio',
+    verifiedArtifacts: ['Fintech CRO Landing Wireframe', 'Google + LinkedIn Retargeting Map', '90-Day Pipeline Lift Report'],
   },
   {
     id: 'story-5',
     category: 'placement',
     categoryLabel: 'IT Placement',
-    cohort: 'B2B Work & Learn Track',
-    name: 'Tharindu Bandara',
-    roleAndCompany: 'Digital Growth Lead · Kandy Hospitality Group',
+    name: 'Amaya De Silva',
+    roleAndCompany: 'Fractional Strategy Lead · Kandy Hospitality Group',
+    avatarUrl: AVATAR_ASSETS.cmoAdvisor,
     headlineMetric: '3.2x Direct',
-    metricContext: 'Direct booking volume growth in 8 weeks',
-    beforeState: 'Heavy reliance on third-party OTA commissions',
+    metricContext: 'LKR 480 / Booking · Google PMax & AI Hooks',
     outcomeSummary:
-      'Trained on the company’s own ad account during Weeks 5–8, launching Google PMax and Meta retargeting to drive direct bookings.',
-    stack: 'Google PMax · Local SEO · WhatsApp CRM',
+      'Trained on the company’s own ad account during Weeks 5–8, launching Google PMax and AI video hooks to drive direct bookings.',
+    notionLabel: 'View Live Portfolio',
+    verifiedArtifacts: ['Google PMax Direct Booking Setup', 'GEO Travel Prompt Schema', 'Internal Hospitality SOP'],
   },
   {
     id: 'story-6',
     category: 'agency',
     categoryLabel: 'Alumni Agency Win',
-    cohort: '3-Person Pod · ElevateX Digital',
-    name: 'Amaya De Silva & Pod 02',
-    roleAndCompany: 'Tracking & Creative Pod · Colombo EdTech Client',
-    headlineMetric: '-51% CPL',
-    metricContext: 'Reduced cost per qualified inquiry in 45 days',
-    beforeState: 'Manual spreadsheet lead handling with 24-hour response lag',
+    name: 'Tharindu Bandara & Pod 02',
+    roleAndCompany: 'Performance Ads Lead · Colombo EdTech Client',
+    avatarUrl: AVATAR_ASSETS.liveMentor,
+    headlineMetric: '3.8x ROAS',
+    metricContext: 'LKR 185 / Lead · Automated Lead Routing',
     outcomeSummary:
       'Connected Meta Lead Forms directly to WhatsApp + Brevo nurture automation with real-time Looker Studio intake tracking.',
-    stack: 'GTM · Zapier · Brevo · Looker Studio',
+    notionLabel: 'View Live Portfolio',
+    verifiedArtifacts: ['Zapier + WhatsApp Instant Router', 'GTM Form Event Container', 'Live Admissions Intake Board'],
   },
 ];
 
@@ -729,7 +601,7 @@ export interface StudentCaseStudy {
   category: CaseStudyCategory;
   categoryLabel: string;
   studentName: string;
-  track: string;
+  avatarUrl: string;
   clientVertical: string;
   roiMetric: string;
   adSpend: string;
@@ -737,7 +609,6 @@ export interface StudentCaseStudy {
   placementOutcome: string;
   challenge: string;
   executionSteps: string[];
-  tools: string;
 }
 
 export const ACADEMY_PLACEMENT_STATS = [
@@ -752,13 +623,13 @@ export const ACADEMY_CASE_STUDIES: StudentCaseStudy[] = [
     id: 'cs-1',
     category: 'paid-social',
     categoryLabel: 'Paid Social ROI',
-    studentName: 'Kavindu Jayasinghe',
-    track: '12-Week Flagship Diploma · Module 03 Lab',
+    studentName: 'Nethmi Perera',
+    avatarUrl: AVATAR_ASSETS.creativeStrategist,
     clientVertical: 'Local Skincare D2C Store',
     roiMetric: '4.2x ROAS',
     adSpend: 'LKR 8,000',
     costPerResult: 'LKR 240 / Order',
-    placementOutcome: 'Hired in 48h · SaaS Marketing Analyst',
+    placementOutcome: 'Hired in 48h · Brand Strategist',
     challenge:
       'Store had previously boosted posts with zero purchase tracking and LKR 620+ cost per inquiry.',
     executionSteps: [
@@ -766,19 +637,18 @@ export const ACADEMY_CASE_STUDIES: StudentCaseStudy[] = [
       'Produced 4 AI static variations and 2 Singlish CapCut UGC hooks',
       'Ran Advantage+ Shopping vs. ABO testing structure over 10 days',
     ],
-    tools: 'Meta CAPI · CapCut · Looker Studio',
   },
   {
     id: 'cs-2',
     category: 'search-geo',
     categoryLabel: 'Search & GEO ROI',
     studentName: 'Dinithi Wickramasinghe',
-    track: '12-Week Flagship Diploma · Module 04 Lab',
+    avatarUrl: AVATAR_ASSETS.trackingData,
     clientVertical: 'Colombo Dental & Aesthetic Clinic',
     roiMetric: '318% ROI',
     adSpend: 'LKR 7,500',
     costPerResult: 'LKR 310 / Booking',
-    placementOutcome: 'Promoted to Pod Lead · Global SaaS',
+    placementOutcome: 'Promoted · Tracking & GA4 Lead',
     challenge:
       'High-intent treatment keywords were missing negative keyword lists, wasting 55% of search spend.',
     executionSteps: [
@@ -786,19 +656,18 @@ export const ACADEMY_CASE_STUDIES: StudentCaseStudy[] = [
       'Optimized mobile booking landing page with WhatsApp click conversion tracking',
       'Added Local SEO schema and Google Business Profile service updates',
     ],
-    tools: 'Google Search Ads · GTM · Local Schema',
   },
   {
     id: 'cs-3',
     category: 'tracking-placement',
     categoryLabel: 'Tracking & Placement',
-    studentName: 'Amaya De Silva',
-    track: 'Bootcamp C + Capstone Pod',
+    studentName: 'Kavindu Jayasinghe',
+    avatarUrl: AVATAR_ASSETS.studentSuccessLead,
     clientVertical: 'Vocational EdTech Institute',
     roiMetric: '-51% CPL',
     adSpend: 'LKR 12,000',
     costPerResult: 'LKR 185 / Lead',
-    placementOutcome: 'Placed · Colombo Tech Agency',
+    placementOutcome: 'Placed · Funnel & CRO Builder',
     challenge:
       'Admissions team lost 40% of Meta Lead Form inquiries due to delayed manual CSV downloads.',
     executionSteps: [
@@ -806,14 +675,13 @@ export const ACADEMY_CASE_STUDIES: StudentCaseStudy[] = [
       'Built Zapier + Brevo + WhatsApp instant auto-responder workflow',
       'Delivered live Looker Studio intake dashboard for weekly admissions calls',
     ],
-    tools: 'GTM · GA4 · Zapier · Looker Studio',
   },
   {
     id: 'cs-4',
     category: 'paid-social',
     categoryLabel: 'Paid Social ROI',
     studentName: 'Shenal Fernando',
-    track: 'Bootcamp A · Meta & TikTok',
+    avatarUrl: AVATAR_ASSETS.talentPodLead,
     clientVertical: 'UK Streetwear Apparel Brand',
     roiMetric: '3.8x ROAS',
     adSpend: '$180 Pilot',
@@ -826,19 +694,18 @@ export const ACADEMY_CASE_STUDIES: StudentCaseStudy[] = [
       'Paired dynamic catalog retargeting with urgency-backed Meta carousel ads',
       'Documented 14-day creative win-rate scorecard in Notion portfolio',
     ],
-    tools: 'TikTok Ads · Meta CBO · Notion Portfolio',
   },
   {
     id: 'cs-5',
     category: 'search-geo',
     categoryLabel: 'Search & GEO ROI',
-    studentName: 'Tharindu Bandara',
-    track: '8-Week B2B Work & Learn',
+    studentName: 'Amaya De Silva',
+    avatarUrl: AVATAR_ASSETS.cmoAdvisor,
     clientVertical: 'Kandy Boutique Hospitality Group',
     roiMetric: '3.2x Direct',
     adSpend: 'LKR 15,000',
     costPerResult: 'LKR 480 / Booking',
-    placementOutcome: 'Retained · Internal Growth Lead',
+    placementOutcome: 'Retained · Growth Lead',
     challenge:
       'Property paid 18%–22% OTA commissions with minimal direct website reservations.',
     executionSteps: [
@@ -846,19 +713,18 @@ export const ACADEMY_CASE_STUDIES: StudentCaseStudy[] = [
       'Embedded GEO FAQ blocks so AI travel assistants cite direct booking perks',
       'Handed over internal SOP manual for weekly seasonal bid adjustments',
     ],
-    tools: 'Google PMax · GEO · WhatsApp CRM',
   },
   {
     id: 'cs-6',
     category: 'tracking-placement',
     categoryLabel: 'Tracking & Placement',
-    studentName: 'Nethmi Perera',
-    track: '12-Week Flagship Diploma · Pod 04',
+    studentName: 'Tharindu Bandara',
+    avatarUrl: AVATAR_ASSETS.liveMentor,
     clientVertical: 'Ceylon Wellness E-Commerce',
     roiMetric: '4.1x ROAS',
     adSpend: 'LKR 18,000',
     costPerResult: 'LKR 215 / Sale',
-    placementOutcome: 'Paid Agency Pod Lead · ElevateX Digital',
+    placementOutcome: 'Paid Media Buyer · ElevateX Digital',
     challenge:
       'iOS attribution loss hid 35% of conversions, causing Meta algorithms to under-deliver.',
     executionSteps: [
@@ -866,8 +732,5 @@ export const ACADEMY_CASE_STUDIES: StudentCaseStudy[] = [
       'Redesigned above-the-fold product offer bundle on mobile checkout',
       'Recorded 3-minute Loom client audit converting client to monthly retainer',
     ],
-    tools: 'Server CAPI · CRO Funnel · Loom Audit',
   },
 ];
-
-

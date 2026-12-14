@@ -71,11 +71,20 @@ export default function App() {
   };
 
   return (
-    <div className="tech-grid relative min-h-screen bg-[#040B1A] text-[#94A3B8]">
-      {/* Subtle Ambient Background Glow */}
+    <div className="relative min-h-screen overflow-x-hidden bg-[#FFFDF9] text-[#475569]">
+      {/* Subtle Drifting Dot Matrix */}
+      <div
+        aria-hidden="true"
+        className="tech-grid animate-grid-drift pointer-events-none fixed inset-x-0 -top-12 -bottom-12 z-0 opacity-65"
+      />
+
+      {/* Luminous Diffused Peach-Amber & Sky-Blue Ambient Mesh Clouds for Frosted Glass Refraction */}
       <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-        <div className="absolute -top-44 left-1/4 h-[500px] w-[500px] rounded-full bg-[#0066FF]/12 blur-[140px]" />
-        <div className="absolute top-28 right-1/4 h-[400px] w-[400px] rounded-full bg-[#00E5FF]/8 blur-[130px]" />
+        <div className="absolute -top-36 -left-24 h-[520px] w-[520px] rounded-full bg-[#FFD28A]/35 blur-[130px]" />
+        <div className="absolute -top-28 right-[4%] h-[540px] w-[540px] rounded-full bg-[#FFAD70]/25 blur-[140px]" />
+        <div className="absolute top-[30%] right-[12%] h-[520px] w-[520px] rounded-full bg-[#93C5FD]/35 blur-[140px]" />
+        <div className="absolute bottom-[12%] left-[8%] h-[460px] w-[460px] rounded-full bg-[#FFC233]/25 blur-[135px]" />
+        <div className="absolute -bottom-32 right-[20%] h-[480px] w-[480px] rounded-full bg-[#BFDBFE]/35 blur-[140px]" />
       </div>
 
       <Navbar currentRoute={route} onNavigate={navigate} />
@@ -83,7 +92,7 @@ export default function App() {
       <main className="relative z-10 min-h-[75vh]">
         <Suspense
           fallback={
-            <div className="mx-auto max-w-7xl px-4 py-20 text-center font-stat text-sm text-[#94A3B8]">
+            <div className="mx-auto max-w-6xl px-6 py-24 text-center font-stat text-sm text-[#475569]">
               Loading ElevateX portal...
             </div>
           }
